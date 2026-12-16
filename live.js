@@ -255,11 +255,16 @@ window.createPerfuBand = async (canvas) => {
   let curvature = -1;
   const sat = (x) => Math.min(1, Math.max(0, x));
   function render(progress, tall, width, tiltX = 0, tiltY = 0) {
-    const phase = Math.min(2, Math.floor(progress)),
-      t = progress - phase;
+    const phase = Math.min(2, Math.floor(progress));
+    const fraction = progress - phase;
+    // Round the camera path near each cut, including multi-chapter jumps.
+    const t = fraction * (0.72 + fraction * (0.84 - 0.56 * fraction));
     const start = phase === 0 && tall ? rise : views[phase];
-    const [x, z, dx, dz, span, lens, roll] = start.map((v, i) => v + t * (views[phase + 1][i] - v));
-    const aspect = tall && phase === 0 ? 1 / 0.96 : 5 / 3;
+    const end = views[phase + 1];
+    const [x, z, dx, dz, , lens, roll] = start.map((v, i) => v + t * (end[i] - v));
+    // Interpolate magnification proportionately to avoid surging into a close-up.
+    const span = start[4] * Math.pow(end[4] / start[4], t);
+    const aspect = tall ? 1 / 0.96 : 5 / 3;
     const w = Math.min(Math.ceil(width * Math.min(devicePixelRatio * 1.25, 2)), tall ? 1180 : 1856);
     const h = Math.round(w / aspect);
     if (canvas.width !== w || canvas.height !== h) {
@@ -267,7 +272,7 @@ window.createPerfuBand = async (canvas) => {
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
-    const u = sat(progress / 0.98);
+    const u = phase === 0 ? t : 1;
     const bend = 0.92 * (1 - u * u * (3 - 2 * u));
     if (bend !== curvature) {
       curvature = bend;
@@ -290,7 +295,7 @@ window.createPerfuBand = async (canvas) => {
     gl.uniform3f(centre, x, 0, z);
     gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
     gl.uniform4f(projection, (span * lens) / 36, lens / 18, (roll * Math.PI) / 180, aspect);
-    gl.uniform1f(split, sat(progress - 2));
+    gl.uniform1f(split, phase === 2 ? t : 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.BLEND);
     gl.disable(gl.CULL_FACE);

@@ -3,12 +3,18 @@
   const steps = 48;
   const stage = document.querySelector(".stage");
   const launch = stage.querySelector(".launch");
-  const heroImage = launch.querySelector(".sweep img");
+  const sweep = launch.querySelector(".sweep");
+  const heroImage = sweep.querySelector("img");
+  const wordmark = launch.querySelector("h1");
+  const pitch = launch.querySelector(".pitch");
   const studio = stage.querySelector(".studio");
   const canvas = studio.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const dots = Array.from(stage.querySelectorAll(".chapter-nav button"));
-  const captions = Array.from(stage.querySelectorAll(".captions section"));
+  const captions = Array.from(stage.querySelectorAll(".captions section"), (section) => ({
+    heading: section.querySelector("h2"),
+    copy: section.querySelector("p"),
+  }));
   const stops = Array.from(document.querySelectorAll(".stops > div"));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const saver = navigator.connection?.saveData;
@@ -32,7 +38,8 @@
   const capacity = navigator.deviceMemory <= 4 || portrait.matches ? 12 : 18;
   // Data saver uses stills. Slow networks skip intermediate views but always
   // request the exact end frame of each shot.
-  const slow = /(^|-)2g|3g/.test(navigator.connection?.effectiveType || "");
+  const network = navigator.connection?.effectiveType || "";
+  const slow = /2g|3g/.test(network);
   const framePath = (index) =>
     "assets/tour/" +
     (tallImage.matches && index < steps ? "rise-" : "frame-") +
@@ -98,7 +105,7 @@
   // Rebuild the short queue on direction changes. Do not decode the whole tour.
   function prime(i) {
     queue = [i];
-    if (!limited()) {
+    if (!limited() && !pending) {
       const stride = slow ? 2 : 1;
       for (let d = 1; d <= 8; d++) {
         queue.push(i + direction * d * stride);
@@ -113,7 +120,10 @@
     pending = false,
     disabled = false,
     tiltX = 0,
-    tiltY = 0;
+    tiltY = 0,
+    aimX = 0,
+    aimY = 0,
+    lastTilt = 0;
   function fallback() {
     render = null;
     pending = false;
@@ -124,7 +134,8 @@
     requestDraw();
   }
   async function prepare() {
-    if (render || pending || disabled || limited() || slow || !window.createPerfuBand) return;
+    // On 3G the single mesh costs less than a complete tour of fallback images.
+    if (render || pending || disabled || limited() || network.endsWith("2g") || !window.createPerfuBand) return;
     pending = true;
     try {
       render = await window.createPerfuBand(live);
@@ -147,22 +158,75 @@
     "pointermove",
     (event) => {
       if (event.pointerType !== "mouse" || !render || limited() || target > 0 || event.buttons) return;
-      tiltX = (event.clientX / innerWidth - 0.5) * 0.115;
-      tiltY = (0.5 - event.clientY / innerHeight) * 0.08;
+      aimX = (event.clientX / innerWidth - 0.5) * 0.115;
+      aimY = (0.5 - event.clientY / innerHeight) * 0.08;
       requestDraw();
     },
     { passive: true },
   );
-  stage.addEventListener("pointerleave", () => {
-    if (tiltX || tiltY) {
-      tiltX = tiltY = 0;
+  function center() {
+    if (aimX || aimY) {
+      aimX = aimY = 0;
       requestDraw();
     }
-  });
+  }
+  stage.addEventListener("pointerleave", center);
+  addEventListener("blur", center);
+
+  // Only the pointer is damped. Scrolling and reversing use the exact camera pose.
+  function trackPointer() {
+    if (shown >= 0.55 || limited()) {
+      tiltX = tiltY = aimX = aimY = lastTilt = 0;
+      return;
+    }
+    if (shown > 0 || (tiltX === aimX && tiltY === aimY)) return;
+    const now = performance.now();
+    const dt = lastTilt ? Math.min(now - lastTilt, 48) : 16;
+    const blend = 1 - Math.exp(-dt / 52);
+    tiltX += (aimX - tiltX) * blend;
+    tiltY += (aimY - tiltY) * blend;
+    if (Math.max(Math.abs(aimX - tiltX), Math.abs(aimY - tiltY)) < 0.00025) {
+      tiltX = aimX;
+      tiltY = aimY;
+      lastTilt = 0;
+    } else {
+      lastTilt = now;
+      requestDraw();
+    }
+  }
+
+  // Crossfade only at the shared first pose. Never trail the moving model.
+  let handoff = [];
+  function present(available, useGPU) {
+    const firstPose = useGPU && shown === 0;
+    if (!firstPose && handoff.length) {
+      handoff.forEach((animation) => animation.cancel());
+      handoff = [];
+    }
+    if (firstPose && live.style.opacity !== "1" && heroImage.animate) {
+      const timing = { duration: 260, easing: "cubic-bezier(.22, .65, .35, 1)" };
+      handoff = [
+        heroImage.animate({ opacity: [1, 0] }, timing),
+        studio.animate({ opacity: [0, 1] }, timing),
+      ];
+    }
+    studio.style.opacity = available ? 1 : 0;
+    live.style.opacity = useGPU ? 1 : 0;
+    canvas.style.opacity = useGPU ? 0 : 1;
+    heroImage.style.opacity = available ? 0 : 1;
+  }
+
+  function placeText(el, diff, range, travel) {
+    const fade = smooth(clamp(Math.abs(diff) / range));
+    el.style.opacity = 1 - fade;
+    el.style.transform = fade && fade < 1 ? "translateY(" + Math.sign(diff) * travel * fade + "px)" : "";
+  }
+
   function draw() {
     raf = 0;
     shown = limited() ? Math.round(target) : target;
     const useGPU = render && !limited();
+    trackPointer();
     const step = slow ? 2 : 1;
     const index = Math.round((shown * steps) / step) * step;
     if (index !== wanted) {
@@ -192,7 +256,7 @@
       launch.inert = chapter !== 0;
     }
     const available = useGPU || (painted >= 0 && shown > 0);
-    const reveal = available ? smooth(clamp(shown * 4)) : 0;
+    const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
     const width = fromWidth + (toWidth - fromWidth) * zoom;
     const y = fromY + (height * 0.485 - fromY) * zoom;
@@ -208,15 +272,14 @@
       ")";
     current.style.setProperty("--fade", 9 * smooth(zoom) + "%");
     studio.style.setProperty("--bloom", reveal);
-    studio.style.opacity = available ? 1 : 0;
-    live.style.opacity = useGPU ? 1 : 0;
-    canvas.style.opacity = useGPU ? 0 : 1;
-    heroImage.style.visibility = available ? "hidden" : "";
-    launch.style.opacity = 1 - reveal;
-    captions.forEach((el, i) => {
+    present(available, useGPU);
+    sweep.style.opacity = 1 - reveal;
+    placeText(wordmark, available ? -shown : 0, 0.44, 20);
+    placeText(pitch, available ? -shown : 0, 0.32, 12);
+    captions.forEach(({ heading, copy }, i) => {
       const diff = i + 1 - shown;
-      el.style.opacity = available ? smooth(clamp(1 - Math.abs(diff) * 2.23)) : 0;
-      el.style.transform = "translateY(" + clamp(diff, -1, 1) * 28 + "px)";
+      placeText(heading, available ? diff : 1, 0.5, 18);
+      placeText(copy, available ? diff : 1, 0.4, 12);
     });
   }
   function requestDraw() {
@@ -235,7 +298,7 @@
   }
   function measure() {
     const first = stops[0].getBoundingClientRect();
-    const hero = stage.querySelector(".sweep").getBoundingClientRect();
+    const hero = sweep.getBoundingClientRect();
     const box = stage.getBoundingClientRect();
     height = first.height;
     offset = first.top + scrollY - document.querySelector("header").getBoundingClientRect().height;
@@ -246,7 +309,7 @@
     requestDraw();
   }
   const resize = new ResizeObserver(measure);
-  [stage, stage.querySelector(".sweep"), stage.querySelector(".pitch")].forEach((el) => resize.observe(el));
+  [stage, sweep, pitch].forEach((el) => resize.observe(el));
   stage.addEventListener("chapterposition", (e) => update(e.detail, true));
   addEventListener(
     "scroll",
@@ -274,6 +337,6 @@
     measure();
   });
   measure();
-  if (!limited() && !slow) prepare();
-  else if (slow && !limited()) prime(0);
+  prepare();
+  if (!pending && !limited()) prime(0);
 })();

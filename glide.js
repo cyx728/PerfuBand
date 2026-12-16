@@ -63,7 +63,7 @@
         return;
       }
       // Immediate pickup and a short, decisive arrival. No following spring.
-      const k = t * (0.82 + t * (1.36 - 1.18 * t));
+      const k = t * (0.72 + t * (1.56 - 1.28 * t));
       position(start + dist * k);
       tween = requestAnimationFrame(tick);
     };

@@ -182,7 +182,7 @@ html[data-theme="light"] #theme .sun {
   align-items: start;
 }
 .essay h2 {
-  font-size: clamp(2.45rem, 4.25vw, 4rem);
+  font-size: calc(clamp(2.45rem, 4.25vw, 4rem) * var(--heading-scale));
   text-wrap: balance;
 }
 .essay p + p {
@@ -243,7 +243,7 @@ html:lang(zh) .launch h2 {
     display: block;
   }
   .essay h2 {
-    font-size: 2.2rem;
+    font-size: calc(2.2rem * var(--heading-scale));
     margin-bottom: 1.6rem;
   }
   .navtools {
@@ -360,11 +360,13 @@ html[data-theme="light"] .studio {
   align-items: center;
   text-align: center;
   justify-content: space-between;
-  opacity: 0;
   padding: 8dvh 4vw 10dvh;
 }
+.captions section > * {
+  opacity: 0;
+}
 .captions h2 {
-  font-size: min(5.7vw, 8.2dvh, 5.8rem);
+  font-size: calc(min(5.7vw, 8.2dvh, 5.8rem) * var(--heading-scale));
   letter-spacing: -0.044em;
 }
 .captions p {
@@ -433,13 +435,13 @@ html[data-theme="light"] .studio {
   margin-top: 4dvh;
 }
 .index .highlights h2 {
-  font-size: clamp(2rem, min(5.3vw, 7.6dvh), 5rem);
+  font-size: calc(clamp(2rem, min(5.3vw, 7.6dvh), 5rem) * var(--heading-scale));
 }
 .index .tile {
   flex-basis: min(42vw, 59dvh, 39rem);
 }
 .index .tile h3 {
-  font-size: clamp(1.55rem, min(3.1vw, 4.4dvh), 2.85rem);
+  font-size: calc(clamp(1.55rem, min(3.1vw, 4.4dvh), 2.85rem) * var(--heading-scale));
   padding: min(3vw, 4.2dvh);
 }
 .index .question > .frame {
@@ -450,7 +452,7 @@ html[data-theme="light"] .studio {
   column-gap: 6%;
 }
 .index .question h2 {
-  font-size: clamp(2.25rem, min(6.25vw, 9dvh), 5.6rem);
+  font-size: calc(clamp(2.25rem, min(6.25vw, 9dvh), 5.6rem) * var(--heading-scale));
   letter-spacing: -0.045em;
 }
 .index .portrait {
@@ -469,7 +471,7 @@ html[data-theme="light"] .studio {
   margin-top: 5dvh;
 }
 .index .portrait h3 {
-  font-size: clamp(1.55rem, min(3.1vw, 4.1dvh), 3rem);
+  font-size: calc(clamp(1.55rem, min(3.1vw, 4.1dvh), 3rem) * var(--heading-scale));
 }
 .index .portrait h3 br {
   display: none;
@@ -491,7 +493,7 @@ html[data-theme="light"] .studio {
   align-items: center;
 }
 .index .finale h2 {
-  font-size: clamp(2.3rem, min(6vw, 7.2dvh), 5.7rem);
+  font-size: calc(clamp(2.3rem, min(6vw, 7.2dvh), 5.7rem) * var(--heading-scale));
 }
 .index .finale img {
   height: min(44dvh, 47vw);
@@ -506,7 +508,7 @@ html[data-theme="light"] .studio {
     flex-basis: min(63vw, 55dvh);
   }
   .captions h2 {
-    font-size: min(7vw, 8dvh);
+    font-size: calc(min(7vw, 8dvh) * var(--heading-scale));
   }
 }
 @media (max-width: 720px) and (orientation: portrait) {
@@ -538,7 +540,7 @@ html[data-theme="light"] .studio {
     padding: 10dvh 6vw 13dvh;
   }
   .captions h2 {
-    font-size: clamp(2.35rem, 10.75vw, 4.5rem);
+    font-size: calc(clamp(2.35rem, 10.75vw, 4.5rem) * var(--heading-scale));
     text-wrap: balance;
     max-width: 10em;
   }
@@ -551,18 +553,18 @@ html[data-theme="light"] .studio {
     flex-basis: min(80vw, 52dvh);
   }
   .index .tile h3 {
-    font-size: min(6.65vw, 3.7dvh);
+    font-size: calc(min(6.65vw, 3.7dvh) * var(--heading-scale));
     padding: 6.4vw;
   }
   .index .highlights h2 {
-    font-size: min(8vw, 5.6dvh);
+    font-size: calc(min(8vw, 5.6dvh) * var(--heading-scale));
   }
   .index .question > .frame {
     display: flex;
     padding-block: 3dvh;
   }
   .index .question h2 {
-    font-size: min(11vw, 6.7dvh);
+    font-size: calc(min(11vw, 6.7dvh) * var(--heading-scale));
   }
   .index .portrait .art {
     width: 100%;
@@ -575,7 +577,7 @@ html[data-theme="light"] .studio {
     margin-top: 2.6dvh;
   }
   .index .portrait h3 {
-    font-size: min(6.8vw, 4dvh);
+    font-size: calc(min(6.8vw, 4dvh) * var(--heading-scale));
   }
   .index .portrait p {
     margin-top: 1.1dvh;
@@ -593,12 +595,12 @@ html[data-theme="light"] .studio {
     margin-block: 2rem;
   }
   .index .finale h2 {
-    font-size: 9.55vw;
+    font-size: calc(9.55vw * var(--heading-scale));
   }
 }
 @media (max-height: 740px) and (orientation: landscape) {
   .index .launch h1 {
-    font-size: 15dvh;
+    font-size: calc(15dvh * var(--heading-scale));
   }
   .index .sweep {
     width: min(92vw, 131dvh);
@@ -645,7 +647,7 @@ html[data-theme="light"] .studio {
     width: 82dvh;
   }
   .captions h2 {
-    font-size: 7.4dvh;
+    font-size: calc(7.4dvh * var(--heading-scale));
   }
   .captions section {
     padding: 4dvh 5vw 4dvh;
@@ -662,14 +664,14 @@ html[data-theme="light"] .studio {
     font-size: 1.05rem;
   }
   .index .highlights h2 {
-    font-size: 1.65rem;
+    font-size: calc(1.65rem * var(--heading-scale));
   }
   .index .question > .frame {
     grid-template-columns: 1.3fr 0.7fr;
   }
   .index .question h2,
   .index .finale h2 {
-    font-size: 1.9rem;
+    font-size: calc(1.9rem * var(--heading-scale));
   }
   .index .lead,
   .index .portrait p,
@@ -739,13 +741,13 @@ html[data-theme="light"] .macro img {
     font-size: 1rem;
   }
   .captions h2 {
-    font-size: min(10vw, 5.8dvh);
+    font-size: calc(min(10vw, 5.8dvh) * var(--heading-scale));
   }
   .studio canvas {
     width: min(128vw, 71dvh);
   }
   .index .launch h1 {
-    font-size: min(17vw, 9.3dvh);
+    font-size: calc(min(17vw, 9.3dvh) * var(--heading-scale));
   }
   .index .sweep {
     width: min(99vw, 54dvh);
@@ -759,8 +761,46 @@ html[data-theme="light"] .macro img {
   overflow-anchor: none;
 }
 .overview.gliding .studio canvas,
-.overview.gliding .captions section {
+.overview.gliding .captions section > * {
   will-change: transform, opacity;
+}
+
+/* Anchor each entrance to its panel in the document. A child view() would
+   follow the short-screen overflow scroller instead of the page transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .index :is(.highlights, .question, .finale) {
+      view-timeline-name: --panel;
+      view-timeline-inset: 0;
+    }
+    .index :is(.highlights, .question, .finale) h2,
+    .index .rail,
+    .index .portrait > div,
+    .index .finale img {
+      animation: panel-arrival ease-out both;
+      animation-timeline: --panel;
+      animation-range: entry 8% entry 84%;
+    }
+    .index .rail,
+    .index .portrait > div,
+    .index .finale img {
+      animation-range: entry 24% entry 98%;
+    }
+    .index .rail,
+    .index .portrait > div {
+      --entry-opacity: 1;
+    }
+    @keyframes panel-arrival {
+      from {
+        opacity: var(--entry-opacity, 0.76);
+        translate: 0 min(2.6dvh, 24px);
+      }
+      to {
+        opacity: 1;
+        translate: none;
+      }
+    }
+  }
 }
 
 /* Seven fixed landing positions. Reader zoom can scroll inside a chapter. */
@@ -832,7 +872,7 @@ html[data-theme="light"] .studio:before {
   padding-block: 3.5dvh;
 }
 .index .finale h2 {
-  font-size: clamp(2rem, min(4.6vw, 6.8dvh), 4.2rem);
+  font-size: calc(clamp(2rem, min(4.6vw, 6.8dvh), 4.2rem) * var(--heading-scale));
 }
 .index .finale .lead {
   margin: 2.2dvh 0 0;
@@ -888,7 +928,7 @@ html[data-theme="light"] .studio:before {
     padding-block: 2dvh;
   }
   .index .finale h2 {
-    font-size: min(8.35vw, 4.9dvh);
+    font-size: calc(min(8.35vw, 4.9dvh) * var(--heading-scale));
   }
   .index .finale .lead {
     font-size: clamp(0.98rem, 2.3dvh, 1.24rem);
@@ -951,7 +991,7 @@ html[data-theme="light"] .studio:before {
     padding-block: 1.35dvh;
   }
   .index .finale h2 {
-    font-size: min(6dvh, 4vw);
+    font-size: calc(min(6dvh, 4vw) * var(--heading-scale));
   }
   .index .finale .lead {
     font-size: 0.88rem;
