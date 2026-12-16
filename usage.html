@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — How to Use</title>
+    <meta
+      name="description"
+      content="Follow a proposed fitting review and preview how to adjust the length of the band."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <script src="site.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="preferences.js" defer></script>
+  </head>
+  <body class="usage paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html" aria-current="page">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="navdemo" data-demo>Try demo</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="fit-opening frame pad">
+        <h1>Start where<br />it hurts.</h1>
+        <p class="lead">
+          A proposed fitting review begins with the wearer’s own description. This walkthrough uses a brace
+          model.
+        </p>
+        <div class="steps">
+          <figure class="art">
+            <img
+              src="assets/fitting.webp"
+              alt="The strip fits against the inside of a curved white brace"
+              draggable="false"
+              fetchpriority="high"
+            /><button
+              class="expand"
+              aria-label="Enlarge the strip fits against the inside of a curved white brace"
+              data-image="fitting"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
+          <ol>
+            <li>
+              <h3>Find the area</h3>
+              <p>
+                The wearer points to a sore patch. The fitter locates the corresponding section of the
+                socket or brace.
+              </p>
+            </li>
+            <li>
+              <h3>Choose the length</h3>
+              <p>
+                Align the strip with the model’s curve. Keep the reader outside the pressure area and choose
+                a mark just beyond the last sensor needed.
+              </p>
+            </li>
+            <li>
+              <h3>Compare nearby points</h3>
+              <p>The fitter would compare the point nearest the sore area with its neighbors.</p>
+            </li>
+            <li>
+              <h3>Repeat the check</h3>
+              <p>
+                After adjusting a pad, the fitter could recheck the same locations and ask the wearer what
+                feels different.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="length" class="mist pad">
+        <div class="frame">
+          <h2>Cut to fit.</h2>
+          <p class="lead">Choose the last sensor to keep.</p>
+          <div id="bench"></div>
+          <p class="note">
+            Layout preview only. The proposed procedure calls for powering off the reader, cutting at a
+            marked line and sealing the exposed edge. Insulation and signal continuity after trimming still
+            need verification.
+          </p>
+        </div>
+      </section>
+      <section class="frame pad">
+        <h2>Compare fitting sessions.</h2>
+        <div class="columns">
+          <figure class="art">
+            <img
+              src="assets/module.webp"
+              alt="The reader and the connection to point 01"
+              draggable="false"
+              loading="lazy"
+            /><button
+              class="expand"
+              aria-label="Enlarge the reader and the connection to point 01"
+              data-image="module"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
+          <div>
+            <p class="lead">The planned Bluetooth interface would keep processing local where possible.</p>
+            <div class="accordion">
+              <details>
+                <summary>
+                  Connect<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>Check the reader’s status and choose the active points.</p>
+              </details>
+              <details>
+                <summary>
+                  View<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  Follow live readings over time, compare neighboring points and flag areas of higher
+                  pressure.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Save and export<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  Save sessions under different wearing conditions. Compare changes and export records for
+                  professional review.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="essay mist">
+        <div class="frame pad">
+          <h2>Back to point 04.</h2>
+          <div>
+            <p>
+              Imagine a wearer who feels a pinch near the rim of a brace. On the model, the fitter lines up
+              point 04 with that spot and records where the strip starts. Points 03 and 05 give them two
+              nearby places to compare.
+            </p>
+            <p>
+              After a pad adjustment, the fitter would line up the strip again and repeat the same movement.
+              Did the wearer feel a change? Did the pressure move toward 03 or 05? Keeping the two answers
+              together would help the fitter decide where to look next.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <a class="advance" href="technology.html"
+          >Follow the signal<span
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+        ></a>
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html" aria-current="page">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

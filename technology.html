@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Technology</title>
+    <meta
+      name="description"
+      content="Explore how each pressure sensor would translate a change in resistance to a reading."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <script src="site.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="preferences.js" defer></script>
+  </head>
+  <body class="technology dark" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html" aria-current="page">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="navdemo" data-demo>Try demo</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="macro frame pad">
+        <h1>From contact<br />to a reading.</h1>
+        <img
+          src="assets/cell.webp"
+          alt="Individual sensing points and their gold traces"
+          draggable="false"
+          fetchpriority="high"
+        />
+      </section>
+      <section class="science charcoal">
+        <div class="frame pad">
+          <h2>Follow the signal.</h2>
+          <div class="circuit">
+            <figure class="art">
+              <img
+                src="assets/electrode.webp"
+                alt="Separated layers showing the interlocking electrode fingers"
+                draggable="false"
+                loading="lazy"
+              /><button
+                class="expand"
+                aria-label="Enlarge separated layers showing the interlocking electrode fingers"
+                data-image="electrode"
+              >
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                  <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+                </svg>
+              </button>
+            </figure>
+            <div class="pipeline">
+              <div class="nodes" role="group" aria-label="Signal path">
+                <button aria-pressed="true" aria-label="Step 1, Contact pressure">1</button
+                ><button aria-pressed="false" aria-label="Step 2, Flexible strip">2</button
+                ><button aria-pressed="false" aria-label="Step 3, Signal acquisition">3</button
+                ><button aria-pressed="false" aria-label="Step 4, Controller">4</button
+                ><button aria-pressed="false" aria-label="Step 5, Calibration">5</button
+                ><button aria-pressed="false" aria-label="Step 6, BLE transfer">6</button
+                ><button aria-pressed="false" aria-label="Step 7, Interface">7</button
+                ><button aria-pressed="false" aria-label="Step 8, Readings">8</button>
+              </div>
+              <div aria-live="polite">
+                <article>
+                  <h3>Contact pressure</h3>
+                  <p>
+                    A socket or brace presses against the body. The amount of pressure can change with
+                    posture, movement and fit.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Flexible strip</h3>
+                  <p>
+                    Up to eight numbered sensing points follow a narrow curve. Each one samples a separate
+                    location.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Signal acquisition</h3>
+                  <p>
+                    A sensing layer would change resistance under load. The front end converts this change
+                    into a signal the controller can read.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Controller</h3>
+                  <p>
+                    The ESP32-S3 SuperMini collects the channels and prepares each signal for processing.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Calibration</h3>
+                  <p>
+                    A calibration function for each point maps its signal to a pressure estimate. Reporting
+                    in kPa requires calibration of pressure and effective area.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>BLE transfer</h3>
+                  <p>
+                    The planned wireless link carries data from the controller to the interface. Continuous
+                    transmission will be tested for delays and lost data.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Interface</h3>
+                  <p>
+                    The proposed interface lets the user connect a device, check its status and choose
+                    active points. Processing and display would stay local where possible.
+                  </p>
+                </article>
+                <article hidden>
+                  <h3>Readings</h3>
+                  <p>
+                    The interface would show changes over time, compare sessions and export records for
+                    review by rehabilitation professionals.
+                  </p>
+                </article>
+              </div>
+              <div class="arrows">
+                <button aria-label="Previous step" disabled>
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+                    <path d="m15 5-7 7 7 7" />
+                  </svg></button
+                ><button aria-label="Next step">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+                    <path d="m9 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="frame pad">
+        <h2>Interlocking electrodes.</h2>
+        <div class="columns">
+          <p class="lead">
+            Each contact has two sets of interlocking electrode fingers. Pressure changes the resistance of
+            a piezoresistive layer above them, creating a signal the circuit can read.
+          </p>
+          <p>The sensing material, circuit and packaging still need prototype testing.</p>
+        </div>
+        <figure class="art landscape">
+          <img
+            src="assets/assembly.webp"
+            alt="An exploded view of the case, battery, circuit board and sensor layers"
+            draggable="false"
+            loading="lazy"
+          /><button
+            class="expand"
+            aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
+            data-image="assembly"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+              <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+            </svg>
+          </button>
+        </figure>
+      </section>
+      <section class="mist">
+        <div class="frame pad">
+          <h2>Calibrated point by point.</h2>
+          <div class="equation" aria-label="P sub i of t equals f sub i of s sub i of t">
+            P<sub>i</sub>(t) = f<sub>i</sub>(s<sub>i</sub>(t))
+          </div>
+          <div class="columns">
+            <p>
+              At time <i>t</i>, the calibration function <i>f<sub>i</sub></i> converts the raw signal
+              <i>s<sub>i</sub></i> into a pressure estimate <i>P<sub>i</sub></i
+              >. Reporting results in kilopascals (kPa) requires calibration of both pressure and effective
+              area.
+            </p>
+            <p>
+              Peak pressure, averages and time under load can guide a review. Only eight locations are
+              sampled. Any estimates between points must be labeled.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="essay mist">
+        <div class="frame pad">
+          <h2>Why calibration depends on the curve.</h2>
+          <div>
+            <p>
+              A strip can bend before any test load touches it. To find out how much that matters, we plan
+              to record a baseline on a flat surface and again on a curved fixture. We would keep the
+              contact area and applied load the same for both trials.
+            </p>
+            <p>
+              We would then raise the load in steps and bring it back down. If a point gives two readings at
+              the same load, the direction of the change matters. That difference, called hysteresis,
+              belongs alongside the calibration curve.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <a class="advance" href="validation.html"
+          >See the test plan<span
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+        ></a>
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html" aria-current="page">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

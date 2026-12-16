@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Business</title>
+    <meta
+      name="description"
+      content="Explore the proposed clinic kit, pricing, customers, costs and funding for PerfuBand."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <script src="site.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="preferences.js" defer></script>
+  </head>
+  <body class="business paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html" aria-current="page">Business</a
+          ><a href="about.html">Team</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="navdemo" data-demo>Try demo</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="frame pad kit">
+        <h1>A fitting kit for clinics.</h1>
+        <div class="kitshot">
+          <img
+            src="assets/reader.webp"
+            alt="The reusable data module"
+            draggable="false"
+            fetchpriority="high"
+          /><img
+            src="assets/sensors.webp"
+            alt="Numbered pads on the clear film"
+            draggable="false"
+            fetchpriority="high"
+          /><img
+            src="assets/sensors.webp"
+            alt="Numbered pads on the clear film"
+            draggable="false"
+            fetchpriority="high"
+          />
+        </div>
+        <p class="lead">
+          One reusable reader, two marked strips and a channel checklist. Prosthetic and orthotic clinics
+          could order a kit directly after a demonstration.
+        </p>
+      </section>
+      <section class="mist">
+        <div class="frame pad">
+          <h2>What would it cost?</h2>
+          <p class="lead">
+            Proposed prices in Chinese yuan. We’ll test them with clinics and compare them with supplier
+            quotes and assembly costs.
+          </p>
+          <div class="quote">
+            <div>
+              <div class="line">
+                <div>
+                  <h3>Evaluation kit</h3>
+                  <p>One reader and two strips</p>
+                </div>
+                <b>¥900</b>
+              </div>
+              <div class="line">
+                <div>
+                  <h3>Extra strips</h3>
+                  <p>¥220 each</p>
+                </div>
+                <div class="stepper">
+                  <button aria-label="Fewer strips" disabled>
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+                      <path d="M5 12h14" />
+                    </svg></button
+                  ><span>0</span
+                  ><button aria-label="More strips">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                      <path d="M5 12h14M12 5v14" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="estimate">
+              <output aria-live="polite">¥900</output>
+              <p>1 reader · 2 strips</p>
+            </div>
+          </div>
+          <p class="note">
+            Illustrative estimate. The proposed kit includes software for viewing and saving readings.
+            Future versions could support multiple readers.
+          </p>
+        </div>
+      </section>
+      <section class="frame pad">
+        <h2>From bench to clinic.</h2>
+        <div class="columns">
+          <div>
+            <p class="lead">
+              A clinic could pay for a bench trial using a spare socket. Its fitter would locate a hidden
+              load and compare the result with the known position.
+            </p>
+            <p>
+              Rehabilitation centers and research teams could also evaluate the kit. Clinical and home use
+              would require further testing.
+            </p>
+          </div>
+          <div class="accordion">
+            <details open>
+              <summary>
+                Wearers and fitters<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                The wearer describes a sore spot. A prosthetist compares nearby points on the socket wall,
+                or an orthotist checks a brace before and after adjusting a pad.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Demand<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                Estimate demand from clinic visits and expected strip use. Track paid evaluations and repeat
+                orders.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Cost per kit<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                Price the sensors, board, battery and case. Include assembly, testing, discarded strips,
+                packaging, shipping and support.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Development funding<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                A student innovation grant could cover prototypes and calibration equipment. Paid clinic
+                trials could fund later evaluation. The budget depends on supplier quotes.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="night">
+        <div class="frame pad">
+          <h2>One row or a full map?</h2>
+          <div class="columns">
+            <p>
+              Fitters use skin checks, touch and the wearer’s feedback. A single force sensor tests one spot
+              at a time. <a href="about.html#ref4">Tekscan F-Socket</a> supports broader pressure mapping
+              and can be trimmed into fingers.
+            </p>
+            <p>
+              PerfuBand trades surface coverage for a narrow row of numbered points. We plan to test each
+              marked length on different curves to see how reliably a fitter can repeat a check.
+            </p>
+          </div>
+          <figure class="art landscape">
+            <img
+              src="assets/arc.webp"
+              alt="PerfuBand following a curved surface"
+              draggable="false"
+              loading="lazy"
+            /><button
+              class="expand"
+              aria-label="Enlarge perfuband following a curved surface"
+              data-image="arc"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section class="essay mist">
+        <div class="frame pad">
+          <h2>Would a clinic order again?</h2>
+          <div>
+            <p>
+              A paid evaluation could tell us whether a clinic is willing to try the kit. A second order
+              would answer a different question. Which fittings made the strip useful enough for the clinic
+              to keep using it?
+            </p>
+            <p>
+              For each evaluation, we would track the number of checks, the strips used or discarded and the
+              time spent on setup. Those figures would let us estimate cost per completed check and compare
+              it with the clinic’s current approach.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <a class="advance" href="about.html"
+          >Meet the team<span
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+        ></a>
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html" aria-current="page">Business</a
+          ><a href="about.html">Team</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Design</title>
+    <meta name="description" content="Inspect the eight sensors, marked cut lines and reusable reader." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <script src="site.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="preferences.js" defer></script>
+  </head>
+  <body class="product paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html" aria-current="page">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="navdemo" data-demo>Try demo</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="design-intro frame pad">
+        <h1>Flexible by design.</h1>
+        <p class="lead">
+          Eight sensors follow the curve of a socket. A single reader collects their signals.
+        </p>
+        <div class="diagram">
+          <img
+            src="assets/demo.webp"
+            alt="Top view of the controller and all eight sensors"
+            draggable="false"
+            fetchpriority="high"
+          />
+          <div class="pins">
+            <button aria-pressed="true" aria-label="Reader">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                <path d="M5 12h14M12 5v14" />
+              </svg></button
+            ><button aria-pressed="false" aria-label="Cut marks">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                <path d="M5 12h14M12 5v14" />
+              </svg></button
+            ><button aria-pressed="false" aria-label="Sensing points">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="callouts" aria-live="polite">
+          <p>
+            <b>Reusable reader.</b> A separate case keeps rigid components away from high-pressure areas.
+          </p>
+          <p hidden>
+            <b>Cut marks.</b> Shorten the far end at a marked gap to keep the points nearest the reader.
+          </p>
+          <p hidden>
+            <b>Independent sensing points.</b> Gold traces connect each contact to its own channel.
+          </p>
+        </div>
+      </section>
+      <section class="turn night" id="reader">
+        <div class="frame pad">
+          <h2>Inside the reader.</h2>
+          <p class="lead">
+            A frosted shell encloses the battery and ESP32-S3 SuperMini. The controller collects signals and
+            sends them over Bluetooth Low Energy.
+          </p>
+          <div class="spin-host"></div>
+        </div>
+      </section>
+      <section class="frame pad">
+        <h2>Layer by layer.</h2>
+        <figure class="art landscape">
+          <img
+            src="assets/assembly.webp"
+            alt="An exploded view of the case, battery, circuit board and sensor layers"
+            draggable="false"
+            loading="lazy"
+          /><button
+            class="expand"
+            aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
+            data-image="assembly"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+              <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+            </svg>
+          </button>
+        </figure>
+        <div class="columns">
+          <p class="lead">The strip can be replaced separately. The reader stays in use.</p>
+          <div class="accordion">
+            <details open>
+              <summary>
+                Sensor layout<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                A flexible linear array follows narrow or curved contact areas. Marked gaps allow the same
+                strip to fit different lengths.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Data acquisition<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                The front end conditions the electrical signals for the ESP32-S3 SuperMini. The circuit and
+                each channel’s calibration still need bench testing.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Wireless interface<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                The proposed interface lets a fitter select points, record changes and compare sessions.
+                Processing readings locally would limit transfers of sensitive data.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Service and cost<svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                Separating the module and strip simplifies replacement. Bench trials will compare cost and
+                performance with single sensors and fixed arrays.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="essay mist">
+        <div class="frame pad">
+          <h2>Why the cut marks matter.</h2>
+          <div>
+            <p>
+              Imagine a curve long enough for five points. If a fitter shortens the strip just after 05, the
+              lines from 01 to 05 still run back to the reader. Each point has a signal line of its own. The
+              five share a return line.
+            </p>
+            <p>
+              That explains the layout. A real cut could still expose a conductor or damage a nearby trace.
+              We plan to compare each retained channel before and after trimming, then repeat the check
+              after bending the sealed edge.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <a class="advance" href="usage.html"
+          >See a fitting review<span
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+        ></a>
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html" aria-current="page">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

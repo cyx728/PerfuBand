@@ -1,0 +1,11 @@
+# Publish only the static site, keeping local source and build outputs outside Git.
+/*
+!/.gitignore
+!/.nojekyll
+!/*.html
+!/*.css
+!/*.js
+!/assets/
+/assets/band.webp
+**/.DS_Store
+**/Thumbs.db
