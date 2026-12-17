@@ -79,12 +79,12 @@ html[data-theme="light"] nav a {
 html[data-theme="light"] nav a:is(:hover, [aria-current]) {
   color: #000;
 }
-html[data-theme="light"] .navdemo,
+html[data-theme="light"] .nav-contact,
 html[data-theme="light"] .cta {
   background: #006b65;
   color: white;
 }
-html[data-theme="light"] :is(.navdemo, .cta):hover {
+html[data-theme="light"] :is(.nav-contact, .cta):hover {
   background: #00544d;
 }
 .brand svg,
@@ -172,7 +172,7 @@ html[data-theme="dark"] #theme .moon,
 html[data-theme="light"] #theme .sun {
   display: none;
 }
-.navdemo {
+.nav-contact {
   margin-left: 0.5rem;
 }
 .essay .frame {
@@ -218,7 +218,7 @@ html:lang(zh) .launch h2 {
     gap: 1.42vw;
     font-size: 0.82rem;
   }
-  .navdemo {
+  .nav-contact {
     padding-inline: 0.85rem;
   }
   .navtools {
@@ -249,7 +249,7 @@ html:lang(zh) .launch h2 {
   .navtools {
     gap: 0;
   }
-  .navdemo {
+  .nav-contact {
     margin-inline: 0.25rem;
   }
   html:lang(zh) td:last-child:before {
@@ -261,7 +261,7 @@ html:lang(zh) .launch h2 {
     font-size: 1.05rem;
     gap: 0.25rem;
   }
-  .navdemo {
+  .nav-contact {
     padding-inline: 0.68rem;
   }
   #theme,
@@ -271,7 +271,7 @@ html:lang(zh) .launch h2 {
   }
 }
 @media (max-width: 345px) {
-  .navdemo {
+  .nav-contact {
     margin: 0;
     padding-inline: 0.52rem;
   }

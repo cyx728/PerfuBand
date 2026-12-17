@@ -257,21 +257,43 @@ function setCount(n) {
     minus.disabled = count === 1;
     plus.disabled = count === 8;
   });
-  if ($(".tryout a"))
-    $(".tryout a").href = $("#bench") ? "#length" : "usage.html?points=" + count + "#length";
 }
 if ($("#bench")) trim($("#bench"));
-$$("[data-demo]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      openSheet(
-        '<div class="tryout"><h2 id="dialog-title">Cut to fit.</h2><p>Choose the last sensor to keep.</p><div class="demo-host"></div><p>Layout preview only. Cut edges still need testing.</p><a class="go">See how it fits ' +
-          icon("next") +
-          "</a></div>",
-      );
-      trim($(".demo-host"));
-    }),
-);
+
+$(".nav-contact").onclick = () => {
+  const address = "perfuband_contact@163.com";
+  openSheet(`<div class="contact">
+    <h2 id="dialog-title">Contact us</h2>
+    <img src="assets/tide.webp" width="3000" height="1200"
+      alt="A flexible eight-point strip curves to the left of the sea-green PerfuBand reader">
+    <div class="contact-email">
+      <a href="mailto:${address}">${address}</a>
+      <button type="button" aria-label="Copy email address">
+        <svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="8" y="8" width="12" height="13" rx="2.5"/>
+          <path d="M15.5 5v-.5A2.5 2.5 0 0 0 13 2H5.5A2.5 2.5 0 0 0 3 4.5v9A2.5 2.5 0 0 0 5.5 16H6"/>
+        </svg>
+      </button>
+    </div>
+    <p class="copy-status" role="status"></p>
+  </div>`);
+  const link = $(".contact-email a", surface);
+  const status = $(".copy-status", surface);
+  $(".contact-email button", surface).onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = "Email address copied";
+    } catch {
+      if (!link.isConnected) return;
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Email address selected. Copy it manually.";
+    }
+  };
+};
 
 function selector(buttons, panels, change) {
   function select(i) {

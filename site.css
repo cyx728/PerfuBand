@@ -126,7 +126,7 @@ a {
     transform 0.2s;
 }
 button:enabled:active,
-.navdemo:active {
+.nav-contact:active {
   transform: scale(0.96);
   transition-duration: 80ms;
 }
@@ -321,7 +321,7 @@ nav a[aria-current] {
 nav a[aria-current] {
   font-weight: 600;
 }
-.navdemo,
+.nav-contact,
 .cta {
   background: var(--mint);
   color: #061815;
@@ -331,7 +331,7 @@ nav a[aria-current] {
   font-size: 0.88rem;
   line-height: 1.35;
 }
-.navdemo:hover,
+.nav-contact:hover,
 .cta:hover {
   background: #b0fff3;
 }
@@ -1129,12 +1129,10 @@ dialog[open] {
   font-size: clamp(1.9rem, 3.2vw, 3rem);
 }
 .viewer,
-.tryout,
 .story-body {
   padding: clamp(1.6rem, 4vw, 3.25rem);
 }
-.viewer,
-.tryout {
+.viewer {
   text-align: center;
 }
 .viewer .segments {
@@ -1159,15 +1157,56 @@ dialog[open] {
   width: min(46vh, 100%, 32rem);
   padding-bottom: 1rem;
 }
-.viewer p,
-.tryout p {
+.viewer p {
   max-width: 34rem;
   margin: 0.8rem auto 0;
   font-size: 1.06rem;
 }
-.tryout .trimmer {
-  margin-top: 1.3rem;
-  padding: 1rem 0 0;
+dialog:has(.contact) {
+  width: 44rem;
+}
+.contact {
+  padding: clamp(3.8rem, 7vh, 4.5rem) clamp(1rem, 4vw, 3rem) 1.2rem;
+  text-align: center;
+}
+.contact img {
+  margin: clamp(1rem, 3dvh, 2rem) auto;
+  max-height: 38dvh;
+  object-fit: contain;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--mint) 13%, transparent), transparent 70%);
+}
+.contact-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 2vw, 1rem);
+}
+.contact-email a {
+  font-size: clamp(0.92rem, 4.4vw, 1.5rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.contact-email a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.contact-email button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--contrast);
+}
+.contact-email button:hover {
+  color: var(--link);
+}
+.copy-status {
+  min-height: 1.6em;
+  margin-top: 0.4rem;
+  font-size: 0.94rem;
 }
 .story-body img {
   height: min(42vh, 28rem);
@@ -1335,7 +1374,7 @@ dialog:has(.surface > img) {
     font-size: 1.18rem;
     gap: 0.35rem;
   }
-  .navdemo {
+  .nav-contact {
     font-size: 0.8rem;
     padding: 0.5rem 0.9rem;
   }
@@ -1541,8 +1580,7 @@ dialog:has(.surface > img) {
   .surface {
     width: 100%;
   }
-  .viewer,
-  .tryout {
+  .viewer {
     padding: 3.8rem 1rem 1.5rem;
   }
   .viewer .segments {
