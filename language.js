@@ -24,8 +24,8 @@ const translations = {
     "裁切线位于测点之间。按设计，靠近读出器的测点会保持连接。切口的可靠性仍需验证。",
   "A reader": "读出器，",
   "you can reuse.": "可以重复使用。",
-  "The removable ESP32-S3 SuperMini reader gathers each signal and handles Bluetooth Low Energy communication.":
-    "可拆卸读出器采用 ESP32-S3 SuperMini，负责采集各路信号，并通过低功耗蓝牙传输数据。",
+  "The reader detaches from the strip. The proposed ESP32-S3 SuperMini would collect the signals and send them over Bluetooth Low Energy.":
+    "读出器可与传感带分离。方案拟采用 ESP32-S3 SuperMini 采集信号，并通过低功耗蓝牙传输数据。",
   "Same spot.": "同一个位置，",
   "Second look.": "再看一次。",
   "After a pad adjustment, the same numbered points could help the wearer and fitter discuss where pressure shifted.":
@@ -51,8 +51,8 @@ const translations = {
   "Conrad Challenge · Health & Nutrition": "康莱德挑战赛 · 健康与营养",
   Main: "主导航",
   Navigation: "导航菜单",
-  "The translucent PerfuBand sensor strip forms a wave beside its frosted reader":
-    "半透明的 PerfuBand 传感带在磨砂读出器旁呈波浪形展开",
+  "A flexible eight-point strip curves to the left of the sea-green PerfuBand reader":
+    "八点传感带从海盐绿 PerfuBand 读出器左侧呈波浪形展开",
   "Previous highlight": "上一个亮点",
   "Next highlight": "下一个亮点",
   Highlights: "产品亮点",
@@ -60,7 +60,8 @@ const translations = {
   "More about Eight points. One flexible strip.": "了解八点柔性传感带",
   "Cutting guides between numbered sensors on a clear strip": "透明传感带上相邻编号测点之间的裁切线",
   "More about A length that fits the curve.": "了解传感带如何贴合不同曲面",
-  "Frosted reader with the USB port and power switch": "磨砂读出器的 USB 接口和电源键",
+  "The sea-green reader with an OLED screen and two buttons":
+    "海盐绿读出器配有 OLED 屏幕和两枚按键",
   "More about A reader you can reuse.": "了解可重复使用的读出器",
   "The strip fits against the inside of a curved white brace": "传感带沿白色弧形支具内壁贴合",
   "More about Same spot. Second look.": "了解如何复查同一位置",
@@ -84,8 +85,8 @@ const translations = {
   "Independent sensing points.": "独立测点。",
   "Gold traces connect each contact to its own channel.": "金色走线将每个触点接入独立的信号通道。",
   "Inside the reader.": "读出器内部。",
-  "A frosted shell encloses the battery and ESP32-S3 SuperMini. The controller collects signals and sends them over Bluetooth Low Energy.":
-    "磨砂外壳内装有电池和 ESP32-S3 SuperMini。控制器采集各路信号，并通过低功耗蓝牙发送数据。",
+  "The 63 × 40 mm reader has an OLED screen and two buttons. Its circuit board and battery sit inside the sea-green case.":
+    "读出器长 63 毫米，宽 40 毫米，配有 OLED 屏幕和两枚按键。海盐绿外壳内是电路板和电池。",
   "Layer by layer.": "逐层展开。",
   "The strip can be replaced separately. The reader stays in use.": "传感带可以单独更换，读出器继续使用。",
   "Sensor layout": "测点布局",
@@ -177,8 +178,8 @@ const translations = {
   "The interface would show changes over time, compare sessions and export records for review by rehabilitation professionals.":
     "界面将展示随时间变化的读数，支持对比和导出记录，供康复专业人员复核。",
   "Interlocking electrodes.": "交错排列的电极。",
-  "Each contact has two sets of interlocking electrode fingers. Pressure changes the resistance of a piezoresistive layer above them, creating a signal the circuit can read.":
-    "每个测点内有两组相互交错的梳状电极。受压时，上方压阻层的电阻发生变化，电路由此获得可读取的信号。",
+  "The proposed sensor uses two sets of interlocking electrodes. Pressure changes the resistance of the layer above them, creating a signal the circuit can read.":
+    "拟议的传感器采用两组交错的梳状电极。受压时，上方压阻层的电阻发生变化，电路由此获得可读取的信号。",
   "The sensing material, circuit and packaging still need prototype testing.":
     "传感材料、电路和封装仍需用原型验证。",
   "Calibrated point by point.": "逐点标定。",
@@ -191,8 +192,10 @@ const translations = {
   "Peak pressure, averages and time under load can guide a review. Only eight locations are sampled. Any estimates between points must be labeled.":
     "峰值压力、平均压力和受压时长可为复查提供参考。传感带只在八个位置采样，测点之间的估计值必须注明。",
   "See the test plan": "查看验证计划",
-  "Separated layers showing the interlocking electrode fingers": "分层展开的叉指电极",
-  "Enlarge separated layers showing the interlocking electrode fingers": "放大查看分层展开的叉指电极",
+  "Exploded view of a sensor face, conductive base and traces":
+    "压感面、导电基座与走线的分层视图",
+  "Enlarge the view of the sensor face, conductive base and traces":
+    "放大查看压感面、导电基座与走线",
   "Signal path": "信号路径",
   "Step 1, Contact pressure": "第 1 步，接触压力",
   "Step 2, Flexible strip": "第 2 步，柔性传感带",
@@ -339,14 +342,15 @@ const translations = {
   "Each point has a separate signal path. The marks in between show where the strip can be shortened.":
     "每个测点都有独立的信号线。循着测点之间的标线，可以按需缩短传感带。",
   "One reusable reader.": "一台读出器，多次使用。",
-  "The reader sits outside the pressure area. A single connector links it to the flexible strip.":
-    "读出器置于受压区域之外，通过一个接口连接柔性传感带。",
-  "Inside the shell, a battery and controller. Along the strip, a pressure-sensitive layer above each pair of electrodes.":
-    "外壳内是电池和控制器。沿着传感带，每对电极上方都覆盖着压敏层。",
+  "The 63 mm reader sits outside the pressure area. A 10-pin connector links it to the strip.":
+    "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",
+  "The lid lifts to reveal the board and battery. Each sensing pad sits above a conductive base.":
+    "上盖下方是电路板和电池。每个测点的压感面下都有导电基座。",
   "Product views": "产品视角",
   "Continue scrolling": "向下浏览",
   "Reader rotation": "旋转读出器",
-  "Rotatable frosted reader": "可旋转查看的磨砂读出器",
+  "Rotatable 63 mm reader":
+    "可旋转查看的 63 毫米读出器",
   "Rotate left": "向左旋转",
   "Rotate right": "向右旋转",
   "Drag to rotate": "拖动旋转",
@@ -358,8 +362,8 @@ const translations = {
     "贴合假肢接受腔或支具内壁的柔性压力传感带。",
   "Eight numbered points. Each has a separate signal path to the reader.":
     "八个编号测点，各自通过独立的信号线连接读出器。",
-  "Rotate the reusable module to see the frosted housing, power switch and USB port.":
-    "旋转读出器，查看磨砂外壳、电源键和 USB 接口。",
+  "Rotate the reader to see the OLED screen, two buttons, USB-C port and strip connector.":
+    "旋转读出器，查看 OLED 屏幕、双按键、USB-C 接口和传感带插口。",
   "A separate battery, controller and flexible strip make the sensor assembly replaceable.":
     "电池、控制器和柔性传感带分开布置，方便单独更换传感组件。",
   "Top view of the reader and strip": "读出器与传感带的俯视图",

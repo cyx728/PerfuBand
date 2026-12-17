@@ -23,21 +23,26 @@ window.createPerfuBand = async (canvas) => {
   out vec3 N, P, V, rest;
   flat out int material;
   void main(){
-    vec3 p = coord / vec3(256.,1024.,4096.) - vec3(56.,24.,2.);
+    vec3 p = coord / vec3(256.,1024.,3072.) - vec3(176.,24.,1.);
     rest=p;
     vec3 n=normal;
     material=int(properties.x);
+    float lift=properties.y*.2;
+    float delay=(1.-lift/41.)*.36;
     if(properties.z>0.5){
-      float u=clamp((p.x+14.)*.5,0.,107.999);
+      // The R2 connector sits on the left edge of the reader. Follow the
+      // neutral axis toward -X, keeping the pin header perfectly straight.
+      // A sensing pad, its rim and printed digits share one rigid tangent.
+      float station=lift>=18. ? 23.7+19.5*round((-p.x-23.7)/19.5) : -p.x;
+      float u=clamp(station*.5,0.,107.999);
       int j=int(u);
       vec4 path=mix(stations[j],stations[j+1],fract(u));
-      mat2 rotation=mat2(path.z,path.w,-path.w,path.z);
-      p.xz=path.xy+rotation*vec2(0.,p.z);
+      mat2 rotation=mat2(path.z,-path.w,path.w,path.z);
+      p.xz=path.xy+rotation*vec2(p.x+2.*u,p.z-6.25);
       n.xz=rotation*n.xz;
+      p.x-=12.*smoothstep(0.,.32,split);
     }
-    float lift=properties.y*.2;
-    float delay=(1.-lift/42.)*.42;
-    p.z+=lift*smoothstep(delay,delay+.58,split);
+    p.z+=lift*smoothstep(delay,delay+.64,split);
     vec3 z=normalize(camera);
     vec3 x=normalize(cross(vec3(0.,0.,1.),z));
     vec3 y=cross(z,x);
@@ -58,93 +63,57 @@ window.createPerfuBand = async (canvas) => {
   uniform float split;
   uniform vec3 colours[30];
   out vec4 result;
-  // Studio soft boxes and a narrow rim reflection in world space.
-  float panel(vec3 r,vec3 axis,vec2 spread) {
-    vec3 right=normalize(cross(axis,vec3(0.,0.,1.)));
-    vec2 k=vec2(dot(right,r),dot(cross(axis,right),r))/spread;
-    return smoothstep(0.,.55,dot(axis,r))*exp(-dot(k*k,k*k));
+  float softbox(vec3 r,vec3 dir,float width){
+    vec3 d=r-normalize(dir);
+    return exp(-dot(d,d)/width);
   }
   void main(){
+    int m=material;
     vec3 n=normalize(N);
     vec3 v=normalize(V);
     if(dot(n,v)<0.) n=-n;
     vec3 r=reflect(-v,n);
-    float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
-    float key=clamp(dot(n,vec3(-.4,-.48,.78)),0.,1.);
-    float front=clamp(n.z*.5+.5,0.,1.);
-    float side=clamp(dot(n,vec3(.85,.24,.46)),0.,1.);
-    vec3 albedo=colours[material];
-    float open=smoothstep(.05,.76,split);
-    vec2 uv=vec2((rest.x+28.)/27.,rest.y/19.);
-    float glare=exp(-pow(abs((uv.x+.62*uv.y+.44+r.x*.62)/.56),4.));
-    float glassEdge=panel(r,normalize(vec3(-.77,.55,.18)),vec2(.83,.16))
-                   +panel(r,normalize(vec3(.22,-.83,.48)),vec2(.86,.095));
-    float keyline=exp(-pow(abs((uv.x+.59*uv.y+.8+r.x*.33)/.15),2.));
-    vec2 lip=abs(rest.xy+vec2(28.,0.))-vec2(22.,14.);
-    float boundary=5.-length(max(lip,0.))-min(max(lip.x,lip.y),0.);
-    float seam=exp(-pow(abs((boundary-1.12)/.32),2.));
-    float groove=exp(-pow(abs((boundary-2.75)/.48),2.));
-    float cap=length(rest.xy-vec2(-11.05,3.38));
-    float screws=length(abs(rest.xy+vec2(28.,0.))-vec2(22.,14.));
-    vec3 col=albedo*(.42+.26*front+.47*key+.2*side);
+    float rim=pow(1.-max(dot(n,v),0.),3.);
+    vec3 base=colours[m];
+    float top=max(0.,dot(n,normalize(vec3(-.45,-.5,1.))));
+    float side=max(0.,dot(n,normalize(vec3(.72,-.5,.25))));
+    float bounce=max(0.,dot(n,normalize(vec3(-.32,.9,.4))));
+    vec3 light=vec3(.39)+top*vec3(.57,.62,.64)+side*.18+bounce*vec3(.11,.21,.24);
+    float silk=softbox(r,vec3(-.4,.65,1.),.17);
+    float key=softbox(r,vec3(.4,-.68,.6),.05);
+    float band=exp(-pow(abs((r.x+.31*r.y-.38+.0016*P.x)/.116),2.));
+    float edge=exp(-pow(abs((r.z-.32)/.066),2.));
+    vec3 spec=vec3(.91,.99,1.)*(.52*silk+.49*key+.52*band+.46*edge+.47*rim);
+    vec3 col=base*light+spec*.23;
     float alpha=1.;
-    float soft=panel(r,normalize(vec3(.2,.82,.75)),vec2(.74,.47));
-    float rim=panel(r,normalize(vec3(-.5,-.68,.48)),vec2(.88,.11));
-    float edge=panel(r,normalize(vec3(.91,.4,.17)),vec2(.37,.43));
-    vec3 spec=vec3(.59,.95,1.)*(soft*.43+rim*.8+fres*.33)+vec3(.93,.94,.84)*edge*.6;
-    if(material==1 || material==2 || material==3) {
-      // Frosted polycarbonate: thicker moulded edge and softbox gradient.
-      float lid=float(material==1);
-      float border=1.-smoothstep(.95,3.6,min(27.-abs(rest.x+28.),19.-abs(rest.y)));
-      float sweep=exp(-pow(abs((rest.x+rest.y*.88+35.+r.x*8.)/16.),2.));
-      float bevel=1.-abs(n.z);
-      float thick=clamp(.7*border+bevel+.45*fres,0.,1.);
-      col=albedo*(.57+.19*front+.36*key);
-      col+=vec3(.024,.093,.11)*sweep+vec3(.03,.13,.125)*thick+spec*(.07+.52*bevel);
-      col*=.73+.3*smoothstep(-.3,.9,n.z);
-      col+=vec3(.13,.28,.28)*glare*(.46+.5*front);
-      col+=vec3(.09,.16,.18)*keyline;
-      col+=vec3(.64,.91,1.)*(glassEdge*.77 + .53*pow(bevel,3.)*rim);
-      col+=vec3(.03,.33,.29)*seam*(.34+glare);
-      col*=1.-.43*groove;
-      col*=.75+.25*smoothstep(3.1,5.2,cap);
-      col*=.52+.48*smoothstep(1.55,3.45,screws);
-      col*=.47+.53*smoothstep(4.3,5.4,rest.z);
-      col+=vec3(.02,.36,.37)*exp(-pow(abs((rest.z-4.95)/.11),2.));
-      col+=vec3(.09,.23,.25)*smoothstep(7.75,9.1,rest.z)*glare;
-      col+=vec3(.1,.24,.21)*smoothstep(.25,1.,split)*lid;
-      alpha=clamp(.68+.24*thick+.09*sweep+.09*(1.-lid)-.13*split,.46,.97);
-      if(material==3){col=vec3(.04,.14,.16)+spec*.12;alpha=.21;}
-    }else if(material==8 || material==9 || material==29 || material==12){
-      float shear=pow(1.-abs(n.z),2.);
-      float wave=exp(-pow(abs((rest.x+rest.y*.6-55.)/29.),2.));
-      col=albedo*(.38+.32*key+.23*front)+spec*.34+vec3(.02,.11,.13)*wave;
-      float silk=exp(-pow(abs((r.x+.39*r.y+.03)/.153),4.));
-      col+=vec3(.10,.24,.23)*silk+vec3(.28,.52,.53)*shear*glassEdge;
-      col+=vec3(.22,.42,.39)*smoothstep(12.96,13.37,abs(rest.y));
-      alpha=(material==8?.32:(material==9?.26:material==12?.55:.24));
-      alpha+=fres*.28+.18*shear;
-      if(material==29 || material==9 || material==8) {
-        vec2 d=vec2(mod(rest.x-21.+11.75,23.5)-11.75,rest.y-2.12);
-        float shadow=1.-smoothstep(5.,7.,length(d));
-        col*=1.-shadow*.33*(1.-split);
-      }
-    }else if(material==10 || material==11 || material==19 || material==20 || material==21){
-      col=albedo*(.65+.28*key+.15*side)+spec*.65;
-    }else if(material==13){
-      vec2 d=vec2(mod(rest.x-21.+11.75,23.5)-11.75,rest.y-2.12);
-      col+=vec3(.04,.14,.15)*smoothstep(3.9,5.65,length(d))+spec*.12;
-      col*=.76+.2*key+.14*dot(d,vec2(-.17,.15));
-      col+=vec3(.26,.43,.42)*exp(-pow(abs((length(d)-5.45)/.075),2.));
-    }else if(material==14 || material==15 || material==16){
-      col=albedo*(.86+.22*key)+spec*.09;
-    }else{col+=spec*.17;}
-    if(rest.x<=0. && rest.z<7.7 && material!=1 && material!=2 && material!=3){
-      col*=mix(vec3(.12,.26,.28),vec3(1.),max(open,smoothstep(14.6,18.5,-rest.y)));
-      col*=.73+.27*front;
-    }
-    if(material==19){
-      col=vec3(.22,.35,.36)*(.28+.39*front)+vec3(.75,.96,.99)*(edge+rim+.38*soft);
+    if(m==10 || m==11 || m==0){
+      // Satin sea-salt housing, with contact shadows around the screen and caps.
+      float glint=exp(-pow(abs((rest.x+rest.y*.65-19.)/23.),2.));
+      col=base*light*(.94+.12*glint)+spec*.18+vec3(.11,.18,.16)*rim;
+      vec2 q=abs(rest.xy-vec2(36.5,0.))-vec2(12.6,8.4);
+      float screen=length(max(q,vec2(0.)));
+      float cap=length(vec2(rest.x-58.5,abs(rest.y)-6.65));
+      if(rest.z>16.) col*=1.-.25*exp(-screen*1.5)-.29*exp(-max(0.,cap-6.)*1.75)*(1.-split);
+      if(m==0) col*=.84+.16*smoothstep(0.,4.,rest.z);
+      if(m==10) alpha=.81+.13*rim;
+      if(m==11) alpha=.57+.25*rim;
+    }else if(m==1||m==3||m==7||m==8||m==23||m==29||m==5){
+      col=base*(.38+.44*top+.23*side+.23*bounce)+spec*.62;
+      if(m==23||m==5)col=vec3(1.,.7,.3)*(.66+.31*top)+spec*.32;
+    }else if(m==12){
+      col=base*.44+vec3(.045,.07,.085)*silk+spec*.035;
+    }else if(m==13||m==15||m==14||m==16||m==20||m==25){
+      col=base*(.98+.04*top);
+    }else if(m==18 || m==19){
+      col=vec3(.20,.56,.54)*(.7+.3*top)+spec*.58+vec3(.11,.25,.29)*rim;
+      alpha=(m==18?.76:.39)+.38*rim+.11*silk;
+      float pad=clamp(round((-rest.x-23.7)/19.5),0.,7.);
+      vec2 q=vec2(-rest.x-23.7-19.5*pad,rest.y-3.3);
+      col*=1.-(1.-split)*.48*(1.-smoothstep(5.1,6.85,length(q)));
+    }else if(m==22 || m==24 || m==9 || m==17 || m==2 || m==6){
+      col=base*(.48+.45*top+.32*side)+spec*.105+vec3(.04,.14,.13)*rim;
+    }else if(m==21){
+      col=base*(.9+.17*top)+vec3(1.,.93,.84)*(.13+.26*band+.35*rim);
     }
     result=vec4(col,clamp(alpha,0.,1.));
   }`;
@@ -163,37 +132,12 @@ window.createPerfuBand = async (canvas) => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform = (name) => gl.getUniformLocation(program, name);
+  // Mesh slot order from R2: 18 reader materials, then 12 strip materials.
   const colours = [
-    "000000",
-    "00555a",
-    "003f46",
-    "65bfc4",
-    "142d34",
-    "17434a",
-    "11232a",
-    "eff7f7",
-    "255d68",
-    "399399",
-    "cf9135",
-    "b67934",
-    "61b2bc",
-    "144545",
-    "e9fdf8",
-    "a4e2da",
-    "82b7ad",
-    "fabc51",
-    "a77034",
-    "86999b",
-    "aabbb9",
-    "c5cecf",
-    "c99147",
-    "125648",
-    "0c3f37",
-    "b03116",
-    "000000",
-    "000000",
-    "000000",
-    "438990",
+    "49a68d","a5e6cd","153a33","7b988c","098161","ffbb52","041012","b9d7cc","83ad9c",
+    "213d38","37b18d","36bd94","001822","7fffce","f86a34","8dffca","f3fff9","036853",
+    "c7e7df","ecf8ef","f5fff9","eba254","023832","99d5ba","075347","fa7441","051214",
+    "037452","123c32","b7dcd2",
   ];
   gl.uniform3fv(
     uniform("colours"),
@@ -246,12 +190,12 @@ window.createPerfuBand = async (canvas) => {
     split = uniform("split");
   const stations = new Float32Array(109 * 4);
   const views = [
-    [45, 21, -0.37, 0.72, 238, 62, 6],
-    [58, 2, 0.34, 2.25, 105, 74, -5],
-    [-13, 4, -0.53, 1.22, 106, 67, 1],
-    [-5, 23, 0.23, 0.49, 127, 81, -2],
+    [-29, 12, 0.36, 0.85, 231, 63, -5],
+    [-57, 6, -0.27, 2.14, 104, 74, 4],
+    [27, 9, -0.36, 1.35, 119, 76, -3],
+    [11, 29, -0.28, 0.64, 176, 83, 1],
   ];
-  const rise = [30, 6, -0.98 / 0.69, 0.89 / 0.69, 173, 45, 1];
+  const rise = [-18, 3, 1.54, 1.34, 176, 54, -1];
   let curvature = -1;
   const sat = (x) => Math.min(1, Math.max(0, x));
   function render(progress, tall, width, tiltX = 0, tiltY = 0) {
@@ -273,21 +217,21 @@ window.createPerfuBand = async (canvas) => {
       gl.viewport(0, 0, w, h);
     }
     const u = phase === 0 ? t : 1;
-    const bend = 0.92 * (1 - u * u * (3 - 2 * u));
+    const bend = 0.93 * (1 - u * u * (3 - 2 * u));
     if (bend !== curvature) {
       curvature = bend;
-      let X = -14,
-        Z = 0;
-      const angle = (s) => bend * Math.sin(2.5 * Math.PI * sat((s - 8) / 190));
+      let X = 0,
+        Z = 6.25;
+      const angle = (s) => bend * Math.sin(2.5 * Math.PI * sat((s - 4) / 166));
       for (let j = 0; j < 109; j++) {
-        const s = -14 + j * 2,
+        const s = j * 2,
           a = angle(s);
         stations[j * 4] = X;
         stations[j * 4 + 1] = Z;
         stations[j * 4 + 2] = Math.cos(a);
         stations[j * 4 + 3] = Math.sin(a);
         const mid = angle(s + 1);
-        X += 2 * Math.cos(mid);
+        X -= 2 * Math.cos(mid);
         Z += 2 * Math.sin(mid);
       }
       gl.uniform4fv(st, stations);
@@ -300,7 +244,7 @@ window.createPerfuBand = async (canvas) => {
     gl.disable(gl.BLEND);
     gl.disable(gl.CULL_FACE);
     for (const part of draws) {
-      if (part.material !== 0) {
+      if (part.material >= 2) {
         gl.enable(gl.BLEND);
         gl.enable(gl.CULL_FACE);
       }

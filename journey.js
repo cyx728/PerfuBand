@@ -260,7 +260,7 @@
     const zoom = clamp(shown);
     const width = fromWidth + (toWidth - fromWidth) * zoom;
     const y = fromY + (height * 0.485 - fromY) * zoom;
-    const pan = portrait.matches ? (width - innerWidth) * 0.43 * clamp(shown - 1) : 0;
+    const pan = portrait.matches ? (innerWidth - width) * 0.33 * clamp(shown - 1) : 0;
     const current = useGPU ? live : canvas;
     current.style.transform =
       "translate(-50%,-50%) translate(" +

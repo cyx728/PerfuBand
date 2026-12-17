@@ -62,7 +62,7 @@ function frame(index) {
 }
 function turntable(host) {
   host.innerHTML = `<div class="spinner"><div class="orbit" role="slider" tabindex="0" aria-label="Reader rotation" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">
-    <img width="1120" height="850" alt="Rotatable frosted reader" draggable="false" src="assets/spin/reader-01.webp">
+    <img width="1120" height="850" alt="Rotatable 63 mm reader" draggable="false" src="assets/spin/reader-01.webp">
     </div><div class="spin-control"><button aria-label="Rotate left">${icon("prev")}</button><span>${icon("orbit")} Drag to rotate</span><button aria-label="Rotate right">${icon("next")}</button></div></div>`;
   const target = $(".orbit", host),
     picture = $("img", host);
@@ -164,7 +164,7 @@ if ($(".spin-host")) turntable($(".spin-host"));
 const scenes = [
   ["System", "tide", "A flexible pressure strip for the inside of a prosthetic socket or brace."],
   ["Strip", "foil", "Eight numbered points. Each has a separate signal path to the reader."],
-  ["Reader", "spin", "Rotate the reusable module to see the frosted housing, power switch and USB port."],
+  ["Reader", "spin", "Rotate the reader to see the OLED screen, two buttons, USB-C port and strip connector."],
   [
     "Layers",
     "assembly",
@@ -241,8 +241,8 @@ function trim(host) {
 }
 function setCount(n) {
   count = Math.max(1, Math.min(n, 8));
-  // Camera spans 260 mm starting at -59. Sensor 01 is at 21 mm, pitch 23.5 mm.
-  const stop = count === 8 ? 100 : (59 + 21 + (count - 0.5) * 23.5) / 2.6;
+  // R2's 260 mm orthographic frame starts at -181. Point 01 is nearest the reader on the right.
+  const stop = count === 8 ? 0 : (181 - 23.7 - (count - 0.5) * 19.5) / 2.6;
   $$(".trimmer").forEach((el) => {
     $(".strip", el).style.setProperty("--cut", stop + "%");
     const label = count + " of 8 points retained";

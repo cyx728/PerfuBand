@@ -36,7 +36,7 @@
   scroll-padding-top: 4rem;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  --heading-scale: 0.94;
+  --heading-scale: 0.88;
   --edge: max(6.5vw, (100vw - 70rem)/2);
   --pad: clamp(5rem, 9vw, 9rem);
   --mint: #80f7e6;
@@ -364,8 +364,8 @@ nav a[aria-current] {
   display: block;
   position: relative;
   width: min(91vw, 140svh, 94rem);
-  margin-top: max(-8.3svh, -5.4vw);
-  margin-bottom: 0;
+  margin-top: max(-6.9svh, -4.45vw);
+  margin-bottom: max(-1.4svh, -0.95vw);
   isolation: isolate;
   transform-origin: 50% 57%;
 }
@@ -380,7 +380,7 @@ nav a[aria-current] {
   content: "";
   position: absolute;
   bottom: 2%;
-  left: 4%;
+  right: 4%;
   width: 32%;
   height: 5%;
   background: radial-gradient(ellipse, #4af7f63b, transparent 65%);
@@ -625,13 +625,13 @@ nav a[aria-current] {
   transform: translate(-50%, 55%) scale(0.96);
 }
 .pins button:nth-child(1) {
-  left: 12%;
+  left: 83.65%;
 }
 .pins button:nth-child(2) {
-  left: 44.33%;
+  left: 26.75%;
 }
 .pins button:nth-child(3) {
-  left: 75.96%;
+  left: 53%;
 }
 .pins button[aria-pressed="true"] {
   color: black;
@@ -769,13 +769,14 @@ details p {
 }
 .strip img {
   aspect-ratio: 3120/540;
-  mask-image: linear-gradient(90deg, black var(--cut), #0002 var(--cut));
+  mask-image: linear-gradient(90deg, #0002 var(--cut), black var(--cut));
 }
 .points {
   position: absolute;
-  inset: 0 auto 0 26.25%;
-  width: 72.3076923%;
+  inset: 0 auto 0 4.25%;
+  width: 60%;
   display: flex;
+  flex-direction: row-reverse;
 }
 .points button {
   position: relative;
@@ -794,7 +795,7 @@ details p {
 .points button[aria-pressed="true"]:not(:last-child):after {
   content: "";
   position: absolute;
-  right: -1px;
+  left: -1px;
   top: 8%;
   bottom: 5%;
   width: 2px;
@@ -1590,7 +1591,7 @@ dialog:has(.surface > img) {
   }
   .sweep:after {
     bottom: 6%;
-    left: 15%;
+    right: 15%;
   }
 }
 @media (max-width: 395px) {
