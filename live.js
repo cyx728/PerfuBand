@@ -1,6 +1,31 @@
 "use strict";
 // A single packed copy of the source assembly. Coordinates use Blender's mm units.
 // The film follows an arc-length parameterized centre line. No image deformation.
+// The home tour and contact dialog have separate cameras but share the download
+// and decompression, even if both are opened before the geometry is ready.
+let assemblyData;
+async function loadAssembly() {
+  const [layout, packed] = await new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.onload = () => {
+      resolve(window.PerfuBandGeometry);
+      delete window.PerfuBandGeometry;
+      script.remove();
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("Assembly loading failed"));
+    };
+    script.src = "assets/band-mesh.js";
+    document.head.append(script);
+  });
+  const bin = atob(packed);
+  const compressed = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; ++i) compressed[i] = bin.charCodeAt(i);
+  const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return { layout, bytes: await new Response(stream).arrayBuffer() };
+}
+
 window.createPerfuBand = async (canvas) => {
   if (!window.WebGL2RenderingContext || !window.DecompressionStream) return null;
   const gl = canvas.getContext("webgl2", {
@@ -143,25 +168,11 @@ window.createPerfuBand = async (canvas) => {
     uniform("colours"),
     new Float32Array(colours.flatMap((hex) => hex.match(/../g).map((k) => parseInt(k, 16) / 255))),
   );
-  const [layout, packed] = await new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.onload = () => {
-      resolve(window.PerfuBandGeometry);
-      delete window.PerfuBandGeometry;
-      script.remove();
-    };
-    script.onerror = () => {
-      script.remove();
-      reject(new Error("Assembly loading failed"));
-    };
-    script.src = "assets/band-mesh.js";
-    document.head.append(script);
+  assemblyData ??= loadAssembly().catch((error) => {
+    assemblyData = null;
+    throw error;
   });
-  const bin = atob(packed);
-  const compressed = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; ++i) compressed[i] = bin.charCodeAt(i);
-  const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const bytes = await new Response(stream).arrayBuffer();
+  const { layout, bytes } = await assemblyData;
   let offset = 0;
   const draws = layout.map(([material, num, count]) => {
     const vao = gl.createVertexArray();
@@ -210,36 +221,76 @@ window.createPerfuBand = async (canvas) => {
     const span = start[4] * Math.pow(end[4] / start[4], t);
     const aspect = tall ? 1 / 0.96 : 5 / 3;
     const w = Math.min(Math.ceil(width * Math.min(devicePixelRatio * 1.25, 2)), tall ? 1180 : 1856);
+    const u = phase === 0 ? t : 1;
+    bendFilm(0.93 * (1 - u * u * (3 - 2 * u)));
+    gl.uniform3f(centre, x, 0, z);
+    gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
+    gl.uniform1f(split, phase === 2 ? t : 0);
+    draw(w, aspect, span, lens, roll);
+  }
+  function bendFilm(bend) {
+    if (bend === curvature) return;
+    curvature = bend;
+    let X = 0,
+      Z = 6.25;
+    const angle = (s) => bend * Math.sin(2.5 * Math.PI * sat((s - 4) / 166));
+    for (let j = 0; j < 109; j++) {
+      const s = j * 2,
+        a = angle(s);
+      stations[j * 4] = X;
+      stations[j * 4 + 1] = Z;
+      stations[j * 4 + 2] = Math.cos(a);
+      stations[j * 4 + 3] = Math.sin(a);
+      const mid = angle(s + 1);
+      X -= 2 * Math.cos(mid);
+      Z += 2 * Math.sin(mid);
+    }
+    gl.uniform4fv(st, stations);
+  }
+
+  // Orbit the complete curved assembly. Keep the reader corners and both edges
+  // of the film in frame when the long axis turns towards the viewer.
+  render.orbit = (yaw, elevation, width, height) => {
+    const [cx, cz, dx, , minSpan, lens, roll] = views[0];
+    const az = Math.atan(dx) - yaw;
+    const sa = Math.sin(az), ca = Math.cos(az);
+    const sp = Math.sin(elevation), cp = Math.cos(elevation);
+    const sr = Math.sin(roll * Math.PI / 180), cr = Math.cos(roll * Math.PI / 180);
+    const aspect = width / height;
+    let span = minSpan;
+    function fit(x, y, z) {
+      const along = (x - cx) * sa - y * ca;
+      const right = (x - cx) * ca + y * sa;
+      const up = (z - cz) * cp - along * sp;
+      const depth = along * cp + (z - cz) * sp;
+      const extent = Math.max(Math.abs(right * cr + up * sr), aspect * Math.abs(up * cr - right * sr));
+      span = Math.max(span, 2 * extent / 0.92 + (36 / lens) * depth);
+    }
+    bendFilm(0.93);
+    for (const y of [-21, 21]) {
+      for (const x of [4, 68]) {
+        fit(x, y, 0);
+        fit(x, y, 20);
+      }
+    }
+    for (let i = 0; i <= 85; i++) {
+      fit(stations[4 * i], 14, stations[4 * i + 1]);
+      fit(stations[4 * i], -14, stations[4 * i + 1]);
+    }
+    gl.uniform3f(centre, cx, 0, cz);
+    gl.uniform3f(camera, sa * cp, -ca * cp, sp);
+    gl.uniform1f(split, 0);
+    draw(Math.min(1440, Math.ceil(width * Math.min(2.5, devicePixelRatio * 1.5))), aspect, span, lens, roll);
+  };
+
+  function draw(w, aspect, span, lens, roll) {
     const h = Math.round(w / aspect);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
-    const u = phase === 0 ? t : 1;
-    const bend = 0.93 * (1 - u * u * (3 - 2 * u));
-    if (bend !== curvature) {
-      curvature = bend;
-      let X = 0,
-        Z = 6.25;
-      const angle = (s) => bend * Math.sin(2.5 * Math.PI * sat((s - 4) / 166));
-      for (let j = 0; j < 109; j++) {
-        const s = j * 2,
-          a = angle(s);
-        stations[j * 4] = X;
-        stations[j * 4 + 1] = Z;
-        stations[j * 4 + 2] = Math.cos(a);
-        stations[j * 4 + 3] = Math.sin(a);
-        const mid = angle(s + 1);
-        X -= 2 * Math.cos(mid);
-        Z += 2 * Math.sin(mid);
-      }
-      gl.uniform4fv(st, stations);
-    }
-    gl.uniform3f(centre, x, 0, z);
-    gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
     gl.uniform4f(projection, (span * lens) / 36, lens / 18, (roll * Math.PI) / 180, aspect);
-    gl.uniform1f(split, phase === 2 ? t : 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.BLEND);
     gl.disable(gl.CULL_FACE);

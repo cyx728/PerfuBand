@@ -11,6 +11,8 @@ const translations = {
   Team: "团队",
   Contact: "联系我们",
   "Contact us": "联系我们",
+  "PerfuBand 3D model": "PerfuBand 3D 整机模型",
+  "Reset view": "重置视角",
   "Copy email address": "复制邮箱地址",
   "Email address copied": "邮箱地址已复制",
   "Email address selected. Copy it manually.": "已选中邮箱地址，请手动复制。",

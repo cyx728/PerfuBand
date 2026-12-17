@@ -260,12 +260,156 @@ function setCount(n) {
 }
 if ($("#bench")) trim($("#bench"));
 
+// Reuse one canvas between openings. The home tour keeps its own camera.
+let contactRenderer;
+async function createContactRenderer() {
+  if (!window.createPerfuBand && window.WebGL2RenderingContext && window.DecompressionStream) {
+    await new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "live.js";
+      script.onload = script.onerror = resolve;
+      document.head.append(script);
+    });
+  }
+  const canvas = document.createElement("canvas");
+  const render = await window.createPerfuBand?.(canvas).catch(() => null);
+  if (render?.orbit) {
+    canvas.addEventListener("webglcontextlost", () => (contactRenderer = null), { once: true });
+    return { canvas, draw: render.orbit };
+  }
+
+  // A single on-demand sheet of the same assembly for browsers without WebGL 2.
+  const sheet = new Image();
+  sheet.src = "assets/assembly-orbit.webp";
+  await sheet.decode();
+  const view = document.createElement("canvas");
+  const ctx = view.getContext("2d");
+  const w = (view.width = sheet.naturalWidth / 6);
+  const h = (view.height = sheet.naturalHeight / 6);
+  return {
+    canvas: view,
+    flat: true,
+    draw(yaw) {
+      const i = ((Math.round(yaw * 18 / Math.PI) % 36) + 36) % 36;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(sheet, (i % 6) * w, Math.floor(i / 6) * h, w, h, 0, 0, w, h);
+    },
+  };
+}
+
+function mountContactModel() {
+  const target = $(".contact-orbit", surface);
+  const controls = $(".spin-control", surface);
+  const [left, reset, right] = $$("button", controls);
+  const initial = Math.atan2(0.85, Math.hypot(0.36, 1));
+  const step = Math.PI / 9;
+  let yaw = 0, pitch = initial, drag, frameId, renderer;
+
+  function paint() {
+    frameId = 0;
+    const w = target.clientWidth, h = target.clientHeight;
+    if (!renderer || !w || !h) return;
+    renderer.draw(yaw, pitch, w, h);
+    target.classList.add("ready");
+    controls.classList.toggle("rotated", yaw !== 0 || pitch !== initial);
+  }
+  function refresh() {
+    if (!frameId) frameId = requestAnimationFrame(paint);
+  }
+  function turn(dx, dy = 0) {
+    yaw = (yaw + dx) % (2 * Math.PI);
+    // Stop just short of each pole to keep the camera's up direction stable.
+    if (!renderer?.flat) pitch = Math.max(-1.45, Math.min(1.45, pitch + dy));
+    refresh();
+  }
+  target.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    target.setPointerCapture(e.pointerId);
+    drag = e;
+  };
+  target.onpointermove = (e) => {
+    if (e.pointerId !== drag?.pointerId) return;
+    turn((e.clientX - drag.clientX) * 2 * Math.PI / target.clientWidth,
+         (e.clientY - drag.clientY) * Math.PI / target.clientHeight);
+    drag = e;
+  };
+  target.onpointerup = target.onpointercancel = target.onlostpointercapture = (e) => {
+    if (e.pointerId === drag?.pointerId) drag = null;
+  };
+  left.onclick = () => turn(-step);
+  right.onclick = () => turn(step);
+  reset.onclick = () => {
+    yaw = 0;
+    pitch = initial;
+    target.focus({ preventScroll: true });
+    refresh();
+  };
+  target.onkeydown = (e) => {
+    switch (e.key) {
+      case "ArrowLeft": turn(-step); break;
+      case "ArrowRight": turn(step); break;
+      case "ArrowUp": turn(0, step / 2); break;
+      case "ArrowDown": turn(0, -step / 2); break;
+      case "Home": reset.click(); break;
+      default: return;
+    }
+    e.preventDefault();
+  };
+
+  const size = new ResizeObserver(refresh);
+  size.observe(target);
+  const lost = () => {
+    target.classList.remove("ready");
+    renderer.canvas.remove();
+    renderer = null;
+    load();
+  };
+  async function load() {
+    contactRenderer ??= createContactRenderer().catch(() => (contactRenderer = null));
+    const result = await contactRenderer;
+    if (!target.isConnected || !dialog.open) return;
+    if (!result) {
+      controls.remove();
+      target.removeAttribute("tabindex");
+      target.removeAttribute("aria-describedby");
+      target.classList.add("static");
+      return;
+    }
+    renderer = result;
+    if (renderer.flat) pitch = initial;
+    renderer.canvas.addEventListener("webglcontextlost", lost, { once: true });
+    target.append(renderer.canvas);
+    refresh();
+  }
+  load();
+  dialog.addEventListener("close", () => {
+    size.disconnect();
+    cancelAnimationFrame(frameId);
+    renderer?.canvas.removeEventListener("webglcontextlost", lost);
+    if (renderer?.canvas.parentNode === target) renderer.canvas.remove();
+  }, { once: true });
+}
+
 $(".nav-contact").onclick = () => {
   const address = "perfuband_contact@163.com";
   openSheet(`<div class="contact">
     <h2 id="dialog-title">Contact us</h2>
-    <img src="assets/tide.webp" width="3000" height="1200"
-      alt="A flexible eight-point strip curves to the left of the sea-green PerfuBand reader">
+    <div class="contact-orbit" tabindex="0" role="group" aria-label="PerfuBand 3D model" aria-describedby="orbit-hint">
+      <img src="assets/tide.webp" width="3000" height="1200" draggable="false"
+        alt="A flexible eight-point strip curves to the left of the sea-green PerfuBand reader">
+    </div>
+    <div class="spin-control">
+      <button type="button" aria-label="Rotate left">${icon("prev")}</button>
+      <div class="orbit-action">
+        <span id="orbit-hint">${icon("orbit")} Drag to rotate</span>
+        <button type="button" class="orbit-reset">
+          <svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 4v6h6M4.4 9.3A8 8 0 1 1 5 16"/>
+          </svg> Reset view
+        </button>
+      </div>
+      <button type="button" aria-label="Rotate right">${icon("next")}</button>
+    </div>
     <div class="contact-email">
       <a href="mailto:${address}">${address}</a>
       <button type="button" aria-label="Copy email address">
@@ -277,6 +421,7 @@ $(".nav-contact").onclick = () => {
     </div>
     <p class="copy-status" role="status"></p>
   </div>`);
+  mountContactModel();
   const link = $(".contact-email a", surface);
   const status = $(".copy-status", surface);
   $(".contact-email button", surface).onclick = async () => {
