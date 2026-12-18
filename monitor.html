@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Live monitor</title>
+    <meta
+      name="description"
+      content="Connect a PerfuBand reader over Bluetooth and download your session data."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="experience.css?v=8" />
+    <link rel="stylesheet" href="monitor.css" />
+    <script src="site.js" defer></script>
+    <script src="language.js?v=8" defer></script>
+    <script src="preferences.js" defer></script>
+    <script src="recordings.js" defer></script>
+    <script src="monitor.js" defer></script>
+  </head>
+  <body class="monitor paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="monitor.html" aria-current="page">Monitor</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="nav-contact" aria-haspopup="dialog">Contact</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="demo-strip" role="status" hidden>Simulation · All readings are generated</div>
+    <main id="main" class="frame">
+      <section id="welcome">
+        <div class="intro">
+          <p class="kicker">PerfuBand &nbsp; / &nbsp; Bluetooth LE</p>
+          <h1>Live monitor</h1>
+          <p class="explain">Connect your reader to see pressure and voltage at each of the eight points.</p>
+          <button id="connect" class="cta">
+            <svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6l13 12-6 5V1l6 5L5 18"/>
+            </svg>
+            Connect via Bluetooth
+          </button>
+          <p id="feedback" role="status"></p>
+          <div id="offer">
+            <span>No reader available?</span>
+            <button class="simulate">Try a simulated device →</button>
+          </div>
+        </div>
+        <div class="illustration"><img src="assets/reader.webp" alt="" /></div>
+      </section>
+      <section id="live" hidden>
+        <div class="split">
+          <h1 id="device-name"></h1>
+          <button id="stop" class="outline">Disconnect</button>
+        </div>
+        <div id="waiting" hidden>
+          <span role="status">No active points. Plug in the strip and press each pad.</span>
+          <button class="simulate">Try a simulated device →</button>
+        </div>
+        <div class="instruments">
+          <div class="plot">
+            <div class="split">
+              <p class="kicker"><span>Point</span> <span id="point"></span></p>
+              <div id="units">
+                <button aria-pressed="true">kPa</button>
+                <button aria-pressed="false">mV</button>
+              </div>
+            </div>
+            <div class="reading"><span id="current"></span> <small id="unit"></small></div>
+            <canvas id="chart" role="img" aria-label="Selected point over the last 30 seconds"></canvas>
+            <div class="split axis"><span>−30 s</span><span>−15 s</span><span>Now</span></div>
+          </div>
+          <div>
+            <div class="split points-title">
+              <h2>Sensor points</h2>
+              <span><span id="count"></span> <span>active</span></span>
+            </div>
+            <div id="points"></div>
+          </div>
+        </div>
+        <p class="note">Pressure is estimated. A point goes idle after 15 seconds without a signal. Press it to reactivate.</p>
+      </section>
+      <section id="archive">
+        <div class="split">
+          <h2>Session history</h2>
+          <button id="download" class="outline" disabled>
+            <svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/>
+            </svg>
+            Download all (.zip)
+          </button>
+        </div>
+        <p class="note">Sessions are saved only in this browser. Each CSV includes voltage and estimated pressure.</p>
+        <p id="warning" role="alert"></p>
+        <p id="empty">No recordings yet.</p>
+        <ul id="sessions"></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="validation.html">Validation</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="monitor.html" aria-current="page">Monitor</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

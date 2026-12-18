@@ -153,6 +153,16 @@ header,
 .navframe {
   gap: clamp(1rem, 3.2vw, 3rem);
 }
+@media (min-width: 896px) {
+  .navframe {
+    width: min(95%, 72rem);
+    gap: clamp(0.5rem, calc(9vw - 4.5rem), 2.5rem);
+  }
+  #pages {
+    gap: clamp(0.6rem, calc(6vw - 2.7rem), 1.8rem);
+    white-space: nowrap;
+  }
+}
 #theme,
 #language {
   display: grid;
