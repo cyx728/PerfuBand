@@ -24,7 +24,8 @@
   const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
   const limited = () => reduce.matches || saver;
   let height, fromWidth, fromY, toWidth, offset;
-  let target = 0,
+  let page = 0,
+    target = 0,
     shown = 0,
     wanted = 0,
     painted = -1,
@@ -246,7 +247,7 @@
       if (wanted && !decoded.size && !loading.size && !failed.has(wanted)) prime(wanted);
       paintNearest();
     }
-    const chapter = Math.round(shown);
+    const chapter = Math.round(page);
     if (chapter !== active) {
       active = chapter;
       dots.forEach((button, i) => {
@@ -286,9 +287,14 @@
     if (!raf) raf = requestAnimationFrame(draw);
   }
   function update(y = scrollY, immediate = false) {
-    const raw = clamp((y - offset) / height, 0, 3);
-    const next = Math.abs(raw - Math.round(raw)) * height < 1 ? Math.round(raw) : raw;
-    if (next !== target) {
+    const raw = clamp((y - offset) / height, 0, stops.length - 1);
+    page = Math.abs(raw - Math.round(raw)) * height < 1 ? Math.round(raw) : raw;
+    // The interactive page scrolls over the sticky stage. Change camera shots
+    // while the stage is faded out, leaving the later tour intervals intact.
+    stage.style.opacity = smooth(clamp((Math.abs(page - 1) - 0.25) / 0.75));
+    stage.inert = Math.round(page) === 1;
+    const next = page < 1 ? 0 : Math.max(1, page - 1);
+    if (next !== target || Math.round(page) !== active) {
       target = next;
       if (immediate) {
         cancelAnimationFrame(raf);

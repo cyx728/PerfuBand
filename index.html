@@ -29,13 +29,13 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css" />
+    <link rel="stylesheet" href="experience.css?v=interactive" />
     <script src="site.js" defer></script>
     <script src="language.js" defer></script>
     <script src="preferences.js" defer></script>
     <script src="live.js" defer></script>
-    <script src="journey.js" defer></script>
-    <script src="glide.js" defer></script>
+    <script src="journey.js?v=interactive" defer></script>
+    <script src="glide.js?v=interactive" defer></script>
   </head>
   <body class="index dark" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -136,6 +136,7 @@
           </div>
           <div class="chapter-nav" role="group" aria-label="Product views">
             <button aria-label="Overview" aria-current="step"></button>
+            <button aria-label="PerfuBand 3D model"></button>
             <button aria-label="Sensing points"></button>
             <button aria-label="Reader"></button>
             <button aria-label="Layers"></button>
@@ -146,8 +147,17 @@
             </svg>
           </button>
         </div>
-        <div class="stops" aria-hidden="true">
+        <div class="stops">
           <div></div>
+          <div class="model-view" id="interactive">
+            <iframe
+              src="assets/perfuband-3d.html"
+              title="PerfuBand 3D model"
+              aria-label="PerfuBand 3D model"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
           <div></div>
           <div></div>
           <div></div>

@@ -8,7 +8,13 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const modal = document.querySelector("dialog");
   const clamp = (i) => Math.max(0, Math.min(pages.length - 1, i));
-  const blocked = () => modal.open || document.querySelector("nav.open");
+  const viewer = document.querySelector(".model-view iframe");
+  const panel = viewer.parentElement;
+  const blocked = () =>
+    modal.open ||
+    document.querySelector("nav.open") ||
+    document.fullscreenElement ||
+    panel.classList.contains("expanded");
   let stops = [],
     selected = 0,
     from = 0,
@@ -52,7 +58,7 @@
       return;
     }
     root.classList.add("gliding");
-    const product = origin <= 3 && i <= 3;
+    const product = pages[origin].matches(".stops > div") && pages[i].matches(".stops > div");
     const distance = Math.abs(dist) / Math.max(1, stops[1]);
     const duration = Math.max(170, Math.min(940, (product ? 650 : 465) * Math.pow(distance, 0.46)));
     const began = performance.now();
@@ -88,7 +94,14 @@
     sign = 0,
     total = 0,
     committed = false;
-  addEventListener(
+  // The iframe has its own window. Use the same gesture thresholds and
+  // wheel momentum lock on both sides of the chapter boundary.
+  const gestures = [];
+  function onGesture(type, handler, options) {
+    gestures.push([type, handler, options]);
+    window.addEventListener(type, handler, options);
+  }
+  onGesture(
     "wheel",
     (e) => {
       if (
@@ -123,7 +136,7 @@
   );
 
   let finger = null;
-  addEventListener(
+  onGesture(
     "touchstart",
     (e) => {
       finger = null;
@@ -138,7 +151,7 @@
     },
     { passive: true },
   );
-  addEventListener(
+  onGesture(
     "touchmove",
     (e) => {
       if (!finger || !e.cancelable || blocked()) return;
@@ -164,14 +177,14 @@
     { passive: false },
   );
   for (const name of ["touchend", "touchcancel"])
-    addEventListener(
+    onGesture(
       name,
       () => {
         finger = null;
       },
       { passive: true },
     );
-  addEventListener("keydown", (e) => {
+  onGesture("keydown", (e) => {
     if (
       e.defaultPrevented ||
       blocked() ||
@@ -199,6 +212,27 @@
     }
     e.preventDefault();
     if (!e.repeat || !tween) step(dir);
+  });
+  function syncViewer() {
+    const light = root.dataset.theme === "light";
+    const origin = location.protocol === "file:" ? "*" : location.origin;
+    viewer.contentWindow.postMessage({ kind: "pf-view", active: true, light, lang: root.lang }, origin);
+  }
+  function attachViewer() {
+    if (viewer.contentDocument) {
+      for (const args of gestures) viewer.contentWindow.addEventListener(...args);
+    }
+    syncViewer();
+  }
+  viewer.addEventListener("load", attachViewer);
+  attachViewer();
+  new MutationObserver(syncViewer).observe(root, { attributeFilter: ["data-theme", "lang"] });
+  addEventListener("message", (event) => {
+    if (event.source !== viewer.contentWindow) return;
+    // The model may finish decoding after the iframe's load event.
+    if (event.data?.kind === "pf-ready") syncViewer();
+    // Mobile browsers without the Fullscreen API can still expand in-page.
+    if (event.data?.kind === "pf-expand") panel.classList.toggle("expanded");
   });
   document
     .querySelectorAll(".chapter-nav button")
