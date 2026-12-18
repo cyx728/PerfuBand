@@ -46,6 +46,7 @@
 }
 html[data-theme="dark"] :is(body, .night, .paper, .charcoal, .mist, .viewer, dialog, footer) {
   --ground: #000;
+  --studio-light: radial-gradient(ellipse 48% 40%, #05282b, transparent);
   --fg: #f5f5f7;
   --muted: #b1b2b8;
   --contrast: #29292d;
@@ -58,6 +59,7 @@ html[data-theme="dark"] :is(.mist, .charcoal, footer) {
 }
 html[data-theme="light"] :is(body, .night, .paper, .charcoal, .mist, .viewer, dialog, footer) {
   --ground: #fff;
+  --studio-light: radial-gradient(ellipse 48% 40%, #c3f0ea87, transparent);
   --fg: #18191c;
   --muted: #54555d;
   --contrast: #e7e8ec;
@@ -328,10 +330,7 @@ html:lang(zh) .launch h2 {
 .model-view {
   position: relative;
   pointer-events: auto;
-  background: radial-gradient(ellipse at 55% 44%, #17383b, #081619 52%, #030709 95%);
-}
-html[data-theme="light"] .model-view {
-  background: radial-gradient(ellipse at 55% 44%, #c7ece8, #eff9f7 55%, #fafcfc);
+  background: var(--studio-light), var(--ground);
 }
 .model-view iframe {
   color-scheme: normal;
@@ -365,10 +364,7 @@ html.overview:has(.model-view.expanded) {
 }
 .studio {
   opacity: 0;
-  background: radial-gradient(ellipse 48% 40%, #05282b, transparent);
-}
-html[data-theme="light"] .studio {
-  background: radial-gradient(ellipse 48% 40%, #c3f0ea87, transparent);
+  background: var(--studio-light);
 }
 .studio canvas {
   display: block;
@@ -861,10 +857,7 @@ html[data-theme="light"] .index .studio {
   position: absolute;
   inset: 0;
   opacity: var(--bloom, 0);
-  background: radial-gradient(ellipse 48% 40%, #05282b, transparent);
-}
-html[data-theme="light"] .studio:before {
-  background: radial-gradient(ellipse 48% 40%, #c3f0ea87, transparent);
+  background: var(--studio-light);
 }
 .studio canvas {
   mask-image: linear-gradient(

@@ -4,6 +4,74 @@
 // The home tour and contact dialog have separate cameras but share the download
 // and decompression, even if both are opened before the geometry is ready.
 let assemblyData;
+
+// Both renderers use the same display-space palette and softbox lighting.
+// OLED slots 13 and 14 share an emitter colour, even at peak pressure.
+window.PerfuBandFinish = {
+  // Mesh slot order from R2: 18 reader materials, then 12 strip materials.
+  colours: [
+    "49a68d","a5e6cd","153a33","7b988c","098161","ffbb52","041012","b9d7cc","83ad9c",
+    "213d38","37b18d","36bd94","001822","7fffce","7fffce","8dffca","f3fff9","036853",
+    "c7e7df","ecf8ef","f5fff9","eba254","023832","99d5ba","075347","fa7441","051214",
+    "037452","123c32","b7dcd2",
+  ],
+  shader: `
+  float softbox(vec3 r,vec3 dir,float width){
+    vec3 d=r-normalize(dir);
+    return exp(-dot(d,d)/width);
+  }
+  vec4 shadePart(int m, vec3 N, vec3 P, vec3 V, vec3 rest, float split){
+    vec3 n=normalize(N);
+    vec3 v=normalize(V);
+    if(dot(n,v)<0.) n=-n;
+    vec3 r=reflect(-v,n);
+    float rim=pow(1.-max(dot(n,v),0.),3.);
+    vec3 base=colours[m];
+    float top=max(0.,dot(n,normalize(vec3(-.45,-.5,1.))));
+    float side=max(0.,dot(n,normalize(vec3(.72,-.5,.25))));
+    float bounce=max(0.,dot(n,normalize(vec3(-.32,.9,.4))));
+    vec3 light=vec3(.39)+top*vec3(.57,.62,.64)+side*.18+bounce*vec3(.11,.21,.24);
+    float silk=softbox(r,vec3(-.4,.65,1.),.17);
+    float key=softbox(r,vec3(.4,-.68,.6),.05);
+    float band=exp(-pow(abs((r.x+.31*r.y-.38+.0016*P.x)/.116),2.));
+    float edge=exp(-pow(abs((r.z-.32)/.066),2.));
+    vec3 spec=vec3(.91,.99,1.)*(.52*silk+.49*key+.52*band+.46*edge+.47*rim);
+    vec3 col=base*light+spec*.23;
+    float alpha=1.;
+    if(m==10 || m==11 || m==0){
+      // Satin sea-salt housing, with contact shadows around the screen and caps.
+      float glint=exp(-pow(abs((rest.x+rest.y*.65-19.)/23.),2.));
+      col=base*light*(.94+.12*glint)+spec*.18+vec3(.11,.18,.16)*rim;
+      vec2 q=abs(rest.xy-vec2(36.5,0.))-vec2(12.6,8.4);
+      float screen=length(max(q,vec2(0.)));
+      float cap=length(vec2(rest.x-58.5,abs(rest.y)-6.65));
+      if(rest.z>16.) col*=1.-.25*exp(-screen*1.5)-.29*exp(-max(0.,cap-6.)*1.75)*(1.-split);
+      if(m==0) col*=.84+.16*smoothstep(0.,4.,rest.z);
+      if(m==10) alpha=.81+.13*rim;
+      if(m==11) alpha=.57+.25*rim;
+    }else if(m==1||m==3||m==7||m==8||m==23||m==29||m==5){
+      col=base*(.38+.44*top+.23*side+.23*bounce)+spec*.62;
+      if(m==23||m==5)col=vec3(1.,.7,.3)*(.66+.31*top)+spec*.32;
+    }else if(m==12){
+      col=base*.44+vec3(.045,.07,.085)*silk+spec*.035;
+    }else if(m==13||m==15||m==14||m==16||m==20||m==25){
+      col=base*(.98+.04*top);
+    }else if(m==18 || m==19){
+      col=vec3(.20,.56,.54)*(.7+.3*top)+spec*.58+vec3(.11,.25,.29)*rim;
+      alpha=(m==18?.76:.39)+.38*rim+.11*silk;
+      float pad=clamp(round((-rest.x-23.7)/19.5),0.,7.);
+      vec2 q=vec2(-rest.x-23.7-19.5*pad,rest.y-3.3);
+      col*=1.-(1.-split)*.48*(1.-smoothstep(5.1,6.85,length(q)));
+    }else if(m==22 || m==24 || m==9 || m==17 || m==2 || m==6){
+      col=base*(.48+.45*top+.32*side)+spec*.105+vec3(.04,.14,.13)*rim;
+    }else if(m==21){
+      col=base*(.9+.17*top)+vec3(1.,.93,.84)*(.13+.26*band+.35*rim);
+    }
+    return vec4(col,clamp(alpha,0.,1.));
+  }
+  `,
+};
+
 async function loadAssembly() {
   const [layout, packed] = await new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -88,59 +156,9 @@ window.createPerfuBand = async (canvas) => {
   uniform float split;
   uniform vec3 colours[30];
   out vec4 result;
-  float softbox(vec3 r,vec3 dir,float width){
-    vec3 d=r-normalize(dir);
-    return exp(-dot(d,d)/width);
-  }
+  ${window.PerfuBandFinish.shader}
   void main(){
-    int m=material;
-    vec3 n=normalize(N);
-    vec3 v=normalize(V);
-    if(dot(n,v)<0.) n=-n;
-    vec3 r=reflect(-v,n);
-    float rim=pow(1.-max(dot(n,v),0.),3.);
-    vec3 base=colours[m];
-    float top=max(0.,dot(n,normalize(vec3(-.45,-.5,1.))));
-    float side=max(0.,dot(n,normalize(vec3(.72,-.5,.25))));
-    float bounce=max(0.,dot(n,normalize(vec3(-.32,.9,.4))));
-    vec3 light=vec3(.39)+top*vec3(.57,.62,.64)+side*.18+bounce*vec3(.11,.21,.24);
-    float silk=softbox(r,vec3(-.4,.65,1.),.17);
-    float key=softbox(r,vec3(.4,-.68,.6),.05);
-    float band=exp(-pow(abs((r.x+.31*r.y-.38+.0016*P.x)/.116),2.));
-    float edge=exp(-pow(abs((r.z-.32)/.066),2.));
-    vec3 spec=vec3(.91,.99,1.)*(.52*silk+.49*key+.52*band+.46*edge+.47*rim);
-    vec3 col=base*light+spec*.23;
-    float alpha=1.;
-    if(m==10 || m==11 || m==0){
-      // Satin sea-salt housing, with contact shadows around the screen and caps.
-      float glint=exp(-pow(abs((rest.x+rest.y*.65-19.)/23.),2.));
-      col=base*light*(.94+.12*glint)+spec*.18+vec3(.11,.18,.16)*rim;
-      vec2 q=abs(rest.xy-vec2(36.5,0.))-vec2(12.6,8.4);
-      float screen=length(max(q,vec2(0.)));
-      float cap=length(vec2(rest.x-58.5,abs(rest.y)-6.65));
-      if(rest.z>16.) col*=1.-.25*exp(-screen*1.5)-.29*exp(-max(0.,cap-6.)*1.75)*(1.-split);
-      if(m==0) col*=.84+.16*smoothstep(0.,4.,rest.z);
-      if(m==10) alpha=.81+.13*rim;
-      if(m==11) alpha=.57+.25*rim;
-    }else if(m==1||m==3||m==7||m==8||m==23||m==29||m==5){
-      col=base*(.38+.44*top+.23*side+.23*bounce)+spec*.62;
-      if(m==23||m==5)col=vec3(1.,.7,.3)*(.66+.31*top)+spec*.32;
-    }else if(m==12){
-      col=base*.44+vec3(.045,.07,.085)*silk+spec*.035;
-    }else if(m==13||m==15||m==14||m==16||m==20||m==25){
-      col=base*(.98+.04*top);
-    }else if(m==18 || m==19){
-      col=vec3(.20,.56,.54)*(.7+.3*top)+spec*.58+vec3(.11,.25,.29)*rim;
-      alpha=(m==18?.76:.39)+.38*rim+.11*silk;
-      float pad=clamp(round((-rest.x-23.7)/19.5),0.,7.);
-      vec2 q=vec2(-rest.x-23.7-19.5*pad,rest.y-3.3);
-      col*=1.-(1.-split)*.48*(1.-smoothstep(5.1,6.85,length(q)));
-    }else if(m==22 || m==24 || m==9 || m==17 || m==2 || m==6){
-      col=base*(.48+.45*top+.32*side)+spec*.105+vec3(.04,.14,.13)*rim;
-    }else if(m==21){
-      col=base*(.9+.17*top)+vec3(1.,.93,.84)*(.13+.26*band+.35*rim);
-    }
-    result=vec4(col,clamp(alpha,0.,1.));
+    result=shadePart(material,N,P,V,rest,split);
   }`;
   const program = gl.createProgram();
   for (const [kind, src] of [
@@ -157,13 +175,7 @@ window.createPerfuBand = async (canvas) => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform = (name) => gl.getUniformLocation(program, name);
-  // Mesh slot order from R2: 18 reader materials, then 12 strip materials.
-  const colours = [
-    "49a68d","a5e6cd","153a33","7b988c","098161","ffbb52","041012","b9d7cc","83ad9c",
-    "213d38","37b18d","36bd94","001822","7fffce","f86a34","8dffca","f3fff9","036853",
-    "c7e7df","ecf8ef","f5fff9","eba254","023832","99d5ba","075347","fa7441","051214",
-    "037452","123c32","b7dcd2",
-  ];
+  const { colours } = window.PerfuBandFinish;
   gl.uniform3fv(
     uniform("colours"),
     new Float32Array(colours.flatMap((hex) => hex.match(/../g).map((k) => parseInt(k, 16) / 255))),
