@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Gallery</title>
+    <meta name="description" content="Prototype photographs and 3D renders of PerfuBand." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg?v=r4" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css?v=r4" />
+    <link rel="stylesheet" href="experience.css?v=gallery1" />
+    <link rel="stylesheet" href="gallery.css?v=1" />
+    <script src="site.js?v=r4" defer></script>
+    <script src="language.js?v=gallery1" defer></script>
+    <script src="gallery.js?v=1" defer></script>
+    <script src="preferences.js?v=r4" defer></script>
+  </head>
+  <body class="gallery paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a><a href="usage.html">How to Use</a
+          ><a href="technology.html">Technology</a><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="video.html">Video</a
+          ><a href="gallery.html" aria-current="page">Gallery</a><a href="monitor.html">Monitor</a><a href="downloads.html">Downloads</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="nav-contact" aria-haspopup="dialog">Contact</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="gallery-head">
+        <h1>Gallery</h1>
+        <div class="gallery-filters" role="group" aria-label="Filter images">
+          <button value="" aria-pressed="true">All</button>
+          <button value="photos" aria-pressed="false">Photos</button>
+          <button value="renders" aria-pressed="false">Renders</button>
+        </div>
+      </div>
+      <div id="collection">
+        <a href="assets/assembly.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/assembly-sm.webp" width="1920" height="1440" alt="Exploded view of the reader and a pressure sensor" decoding="async" />
+        </a>
+        <a href="assets/gallery/p4589.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4589-sm.webp" width="1620" height="2160" alt="Prototype with its display wired to the open case" decoding="async" />
+        </a>
+        <a href="assets/video-cover.webp" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/video-cover-sm.webp" width="2400" height="1350" alt="The reader and eight sensing pads" decoding="async" />
+        </a>
+        <a href="assets/gallery/p4607.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4607-sm.webp" width="1920" height="1080" alt="Two sensing pads connected to a working display" decoding="async" />
+        </a>
+        <a href="assets/cell.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/cell-sm.webp" width="1600" height="1500" alt="Numbered contacts on the flexible strip" decoding="async" />
+        </a>
+        <a href="assets/gallery/p4583.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4583-sm.webp" width="2160" height="1620" alt="Inside the 3D-printed enclosure" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/rise.webp?v=r4" data-kind="renders" data-series="rise" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/rise-sm.webp" width="1500" height="1440" alt="The flexible strip viewed from the reader end" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4532.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4532-sm.webp" width="1080" height="1920" alt="First circuit assembly in a clear case" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/module.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/module-sm.webp" width="1920" height="1281" alt="Reader buttons, display and connector" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4582.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4582-sm.webp" width="1620" height="2160" alt="Round pressure sensors before wiring" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/arc.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/arc-sm.webp" width="1920" height="1080" alt="Side view of the curved strip" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4531.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4531-sm.webp" width="1620" height="2160" alt="Preparing the circuit board and wires" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/electrode.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/electrode-sm.webp" width="1920" height="1920" alt="Layers of a single sensing pad" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4588.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4588-sm.webp" width="1620" height="2160" alt="Display board and hand-soldered connections" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/tide.webp?v=r4" data-kind="renders" data-series="orbit" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/tide-sm.webp" width="3000" height="1200" alt="Reader and strip in profile" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4536.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4536-sm.webp" width="1920" height="1080" alt="Early prototype showing its startup screen" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/detail.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/detail-sm.webp" width="2000" height="1250" alt="Close-up of the OLED startup logo" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4585.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4585-sm.webp" width="2160" height="1620" alt="Fitting the buttons and circuit board" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/fitting.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/fitting-sm.webp" width="1440" height="1920" alt="Sensing pads along the inside of a brace" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4610.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4610-sm.webp" width="1620" height="2160" alt="Soldering leads to the strip connector" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/tour/frame-049.webp?v=r4" data-kind="renders" data-series="tour" class="render-backdrop filmstrip" aria-haspopup="dialog">
+          <img src="assets/gallery/frame-049-sm.webp" width="1600" height="960" alt="Traces running between four sensing pads" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4539.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4539-sm.webp" width="1080" height="1920" alt="Indicator light on the open prototype" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/reader.webp?v=r4" data-kind="renders" data-series="spin" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/reader-sm.webp" width="1650" height="1200" alt="Reader with blue and black buttons" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4590.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4590-sm.webp" width="2160" height="1620" alt="Three button modules on the cutting mat" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/sensors.webp?v=r4" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/sensors-sm.webp" width="1900" height="980" alt="Eight sensing pads on the curved film" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4543.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4543-sm.webp" width="2160" height="1620" alt="Circuit boards and components on the workbench" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/tour/frame-120.webp?v=r4" data-kind="renders" data-series="layers" class="render-backdrop filmstrip" aria-haspopup="dialog">
+          <img src="assets/gallery/frame-120-sm.webp" width="1120" height="672" alt="Removing the lid of the reader" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4584.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4584-sm.webp" width="2160" height="1620" alt="Outer surfaces of the printed case and lid" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/afo.webp?v=heat1" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/afo-sm.webp" width="1500" height="2220" alt="Ankle-foot brace viewed from above" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4535.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4535-sm.webp" width="2160" height="1620" alt="Clear prototype case with a single pressure sensor" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/curve-r4.webp?v=heat1" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/curve-r4-sm.webp" width="2000" height="1200" alt="Curved sensor array for a brace" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4587.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4587-sm.webp" width="1620" height="2160" alt="Side view of the stacked boards" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/foil.webp?v=r4" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/foil-sm.webp" width="2000" height="1250" alt="Flexible film around the third sensing pad" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4608.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4608-sm.webp" width="1920" height="1080" alt="Back of the two wired pressure sensors" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/demo.webp?v=r4" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/demo-sm.webp" width="3120" height="540" alt="Full length of the eight-point strip laid flat" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4529.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4529-sm.webp" width="1080" height="1056" alt="Heating plate on the workbench" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/socket.webp?v=heat1" data-kind="renders" class="render-backdrop" aria-haspopup="dialog">
+          <img src="assets/gallery/socket-sm.webp" width="1500" height="2220" alt="Interior of the prosthetic socket" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4538.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4538-sm.webp" width="1920" height="1080" alt="Inside the transparent prototype" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/trim.webp?v=r4" data-kind="renders" aria-haspopup="dialog">
+          <img src="assets/gallery/trim-sm.webp" width="1920" height="1281" alt="Spacing between sensing pads four to seven" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4591.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4591-sm.webp" width="2160" height="1620" alt="Side profile of the yellow switch" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4540.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4540-sm.webp" width="1080" height="1920" alt="Wiring beneath the hinged display" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4586.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4586-sm.webp" width="2160" height="1620" alt="Close-up of connector wiring in the case" decoding="async" loading="lazy" />
+        </a>
+        <a href="assets/gallery/p4537.webp" data-kind="photos" aria-haspopup="dialog">
+          <img src="assets/gallery/p4537-sm.webp" width="1920" height="1080" alt="Display on the USB-powered prototype" decoding="async" loading="lazy" />
+        </a>
+      </div>
+    </main>
+    <footer>
+      <div class="frame">
+        <div class="sitemap">
+          <a href="index.html">Overview</a><a href="product.html">Design</a
+          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+          ><a href="business.html">Business</a
+          ><a href="about.html">Team</a><a href="video.html">Video</a><a href="gallery.html" aria-current="page">Gallery</a><a href="monitor.html">Monitor</a><a href="downloads.html">Downloads</a><a href="about.html#references">References</a>
+        </div>
+        <p>
+          PerfuBand is a student design concept. Images include prototype photos and 3D renders. Clinical performance has
+          yet to be evaluated.
+        </p>
+        <div class="signoff">
+          <a class="brand" href="index.html"
+            ><svg
+              viewBox="0 0 38 32"
+              width="32"
+              height="28"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="3.7"
+            >
+              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+            >PerfuBand</a
+          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+          ><a href="#top" aria-label="Back to top"
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+              <path d="m5 15 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <dialog id="loupe" aria-labelledby="caption">
+      <button class="dismiss" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="24" height="24" class="i" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
+      <div class="photo-stage"></div>
+      <div class="photo-tools">
+        <button class="prev" aria-label="Previous image">
+          <svg viewBox="0 0 24 24" width="24" height="24" class="i" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <div class="photo-info">
+          <span id="caption" aria-live="polite"></span>
+          <span id="number"></span>
+          <input type="range" id="scrub" aria-label="Browse render frames" hidden />
+        </div>
+        <button class="next" aria-label="Next image">
+          <svg viewBox="0 0 24 24" width="24" height="24" class="i" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

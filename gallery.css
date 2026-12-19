@@ -1,0 +1,207 @@
+.gallery main {
+  width: min(92%, 86rem);
+  margin: auto;
+  padding-block: clamp(2.25rem, 5vw, 5rem) clamp(3rem, 7vw, 7rem);
+}
+.gallery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.45rem, 3vw, 2.8rem);
+}
+.gallery-filters {
+  display: flex;
+  border-radius: 2rem;
+  padding: 4px;
+  background: var(--secondary-surface);
+}
+.gallery-filters button {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.55rem 1.3rem;
+  border-radius: inherit;
+}
+.gallery-filters button:hover {
+  color: var(--fg);
+}
+.gallery-filters button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--ground);
+}
+#collection {
+  --columns: 3;
+  position: relative;
+  columns: var(--columns);
+  gap: clamp(10px, 1.3vw, 22px);
+}
+#collection a {
+  display: block;
+  border-radius: clamp(12px, 1.45vw, 24px);
+  overflow: hidden;
+  background: var(--secondary-surface);
+  cursor: zoom-in;
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+#collection.arranged a {
+  position: absolute;
+  margin: 0;
+}
+#collection img {
+  height: 100%;
+  object-fit: contain;
+}
+#collection .render-backdrop,
+#loupe .render-backdrop {
+  background: radial-gradient(ellipse at 50% 8%, #627387, #303c4a 60%, #1b242e);
+}
+html[data-theme="light"] :is(#collection, #loupe) .render-backdrop {
+  background: linear-gradient(160deg, #f2f4f7, #c8d4df);
+}
+#collection .render-backdrop img {
+  padding: 4%;
+}
+#collection .filmstrip img {
+  padding: 0;
+}
+#collection [data-series]::after {
+  content: "";
+  position: absolute;
+  top: clamp(8px, 1vw, 16px);
+  right: clamp(8px, 1vw, 16px);
+  width: clamp(26px, 2.5vw, 36px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #16191d87 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E") center / 60% no-repeat;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #collection img {
+    transition: transform 0.45s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+  #collection a:hover img {
+    transform: scale(1.035);
+  }
+}
+@media (min-width: 1560px) {
+  #collection {
+    --columns: 4;
+  }
+}
+@media (max-width: 760px) {
+  #collection {
+    --columns: 2;
+  }
+  .gallery-filters button {
+    font-size: 0.86rem;
+    padding: 0.56rem 0.9rem;
+  }
+}
+@media (max-width: 480px) {
+  .gallery-head {
+    gap: 0.5rem;
+  }
+  .gallery-filters button {
+    padding-inline: 0.75rem;
+  }
+  .gallery main {
+    padding-top: 1.6rem;
+  }
+}
+#loupe {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  border-radius: 0;
+  color: #fff;
+}
+#loupe[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: max(4rem, env(safe-area-inset-top)) 4vw max(1.5rem, env(safe-area-inset-bottom));
+}
+#loupe::backdrop {
+  background: #07080af2;
+}
+#loupe button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #ffffff24;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#loupe button:hover {
+  background: #ffffff40;
+}
+#loupe .dismiss {
+  position: absolute;
+  right: 1rem;
+  top: max(0.6rem, env(safe-area-inset-top));
+}
+.photo-stage {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  place-items: center;
+  grid-template: 100% / 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.photo-stage img,
+.photo-stage canvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.8rem;
+  object-fit: contain;
+}
+.photo-stage .render-backdrop {
+  padding: min(2vw, 2vh);
+}
+.photo-tools {
+  margin: auto;
+  width: min(100%, 44rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.photo-info {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  font-size: clamp(0.88rem, 1.4vw, 1rem);
+}
+#number {
+  color: #b1b2b8;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+#scrub {
+  width: min(40vw, 18rem);
+  margin: 0;
+  height: 2rem;
+  accent-color: var(--blue-light);
+}
+@media (max-height: 480px) {
+  #loupe[open] {
+    padding: 0.7rem 4vw;
+    gap: 0.4rem;
+  }
+  .photo-info {
+    gap: 0;
+  }
+  #scrub {
+    height: 1.5rem;
+  }
+}
