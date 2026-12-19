@@ -1113,6 +1113,15 @@ html[data-theme="light"] .index .studio {
 .studio .realtime {
   opacity: 0;
 }
+.studio .brace-fit {
+  position: absolute;
+  top: 48.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: auto;
+  max-width: none;
+  opacity: 0;
+}
 .index .finale {
   display: flex;
   flex-direction: column;

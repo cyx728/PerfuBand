@@ -29,12 +29,12 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
-    <link rel="stylesheet" href="experience.css?v=video1" />
+    <link rel="stylesheet" href="experience.css?v=brace01" />
     <script src="site.js?v=r4" defer></script>
-    <script src="language.js?v=video1" defer></script>
+    <script src="language.js?v=brace01" defer></script>
     <script src="preferences.js?v=r4" defer></script>
-    <script src="live.js?v=r4sim02" defer></script>
-    <script src="journey.js?v=r4" defer></script>
+    <script src="live.js?v=brace01" defer></script>
+    <script src="journey.js?v=brace01" defer></script>
     <script src="glide.js?v=viewerhelp1" defer></script>
   </head>
   <body class="index dark" id="top">
@@ -90,7 +90,7 @@
       <div class="chapter-controls" role="navigation" aria-label="Page navigation">
         <div class="chapter-nav">
           <button aria-label="Overview"></button>
-          <button aria-label="Sensing points"></button>
+          <button aria-label="Brace pressure"></button>
           <button aria-label="Reader"></button>
           <button aria-label="Layers"></button>
           <button aria-label="PerfuBand 3D model"></button>
@@ -129,12 +129,14 @@
           <div class="studio" aria-hidden="true">
             <canvas class="frames" width="1600" height="960"></canvas>
             <canvas class="realtime" width="1600" height="960"></canvas>
+            <img class="brace-fit" src="assets/brace-fit.webp?v=brace01" width="2000" height="1200"
+              alt="" decoding="async" fetchpriority="low" />
           </div>
           <div class="captions">
             <section>
-              <h2>Eight points. One strip.</h2>
+              <h2>Where does it press?</h2>
               <p>
-                Each point has a separate signal path. The model previews cuts between sensing points.
+                PerfuBand curves along the inside of your brace so you can compare pressure at up to eight points.
               </p>
             </section>
             <section>
@@ -153,7 +155,7 @@
         </div>
         <div class="stops">
           <div></div>
-          <div></div>
+          <div id="brace"></div>
           <div></div>
           <div></div>
           <div class="model-view" id="interactive">

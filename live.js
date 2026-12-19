@@ -44,7 +44,7 @@ window.createPerfuBand = async (canvas) => {
   uniform vec3 centre, camera;
   uniform vec4 projection;
   uniform vec4 inspection;
-  uniform float split, pull;
+  uniform float split, pull, fitting;
   uniform vec2 press;
   out vec3 N, P, V, rest;
   flat out int material, part;
@@ -63,6 +63,23 @@ window.createPerfuBand = async (canvas) => {
       p.xz=path.xy+rotation*vec2(p.x-u*2.,p.z-6.8);
       n.xz=rotation*n.xz;
       p.x+=pull;
+      if(fitting>0.){
+        // Wrap the film around the 90 mm brace. Each rigid pad rotates
+        // about its centre while the flexible traces follow the arc.
+        float s=lift>=17.?54.5+30.*round((rest.x-54.5)/30.):rest.x;
+        float a=(s-142.)*fitting/90.;
+        float radius=90./fitting-.35;
+        mat2 arc=mat2(cos(a),sin(a),-sin(a),cos(a));
+        vec2 axis=vec2(142.,6.8+radius);
+        p.xz=axis+arc*(p.xz-vec2(s,axis.y));
+        n.xz=arc*n.xz;
+        float b=1.57079633*fitting;
+        mat2 stand=mat2(cos(b),sin(b),-sin(b),cos(b));
+        p.yz=stand*(p.yz-vec2(0.,6.8))+vec2(39.65*fitting,6.8);
+        n.yz=stand*n.yz;
+      }
+    }else if(fitting>0.){
+      p.x-=160.*smoothstep(0.,.65,fitting);
     }
     if(part==2)p.z-=press.x;
     if(part==3)p.z-=press.y;
@@ -235,11 +252,12 @@ window.createPerfuBand = async (canvas) => {
     centre = uniform("centre"),
     camera = uniform("camera"),
     projection = uniform("projection"),
-    split = uniform("split");
+    split = uniform("split"),
+    fitting = uniform("fitting");
   const stations = new Float32Array(141 * 4);
   const views = [
     [72,20,-.33,1.28,320,67,9],
-    [103,7,.14,2.14,133,74,-6],
+    [142,5.8,0,.52,268,78,-4],
     [-24,9,.31,1.63,134,76,4],
     [-7,34,.36,.68,202,83,0],
   ];
@@ -252,11 +270,15 @@ window.createPerfuBand = async (canvas) => {
   }
   let curvature = -1;
   const sat = (x) => Math.min(1, Math.max(0, x));
-  function render(progress, tall, width, tiltX = 0, tiltY = 0) {
+  function render(progress, tall, width, tiltX = 0, tiltY = 0, fit = 0) {
     const phase = Math.min(2, Math.floor(progress));
     const fraction = progress - phase;
     // Round the camera path near each cut, including multi-chapter jumps.
-    const t = fraction * (0.72 + fraction * (0.84 - 0.56 * fraction));
+    // Hold the matched camera while the rendered brace fades into view.
+    const t = phase === 0 ? fit
+      : phase === 1 ? 1 - fit
+      : fraction * (0.72 + fraction * (0.84 - 0.56 * fraction));
+    gl.uniform1f(fitting, fit < .001 ? 0 : fit);
     const start = phase === 0 && tall ? rise : views[phase];
     const end = views[phase + 1];
     const [x, z, dx, dz, , lens, roll] = start.map((v, i) => v + t * (end[i] - v));

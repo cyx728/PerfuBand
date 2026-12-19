@@ -8,6 +8,8 @@
   const wordmark = launch.querySelector("h1");
   const pitch = launch.querySelector(".pitch");
   const studio = stage.querySelector(".studio");
+  const brace = studio.querySelector(".brace-fit");
+  brace.addEventListener("load", requestDraw);
   const canvas = studio.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const captions = Array.from(stage.querySelectorAll(".captions section"), (section) => ({
@@ -195,7 +197,7 @@
 
   // Crossfade only at the shared first pose. Never trail the moving model.
   let handoff = [];
-  function present(available, useGPU) {
+  function present(available, useGPU, seated) {
     const firstPose = useGPU && shown === 0;
     if (!firstPose && handoff.length) {
       handoff.forEach((animation) => animation.cancel());
@@ -209,8 +211,9 @@
       ];
     }
     studio.style.opacity = available ? 1 : 0;
-    live.style.opacity = useGPU ? 1 : 0;
-    canvas.style.opacity = useGPU ? 0 : 1;
+    live.style.opacity = useGPU ? 1 - seated : 0;
+    canvas.style.opacity = useGPU ? 0 : 1 - seated;
+    brace.style.opacity = seated;
     heroImage.style.opacity = available ? 0 : 1;
   }
 
@@ -224,35 +227,44 @@
     raf = 0;
     shown = limited() ? Math.round(target) : target;
     const useGPU = render && !limited();
+    const proximity = clamp(1 - Math.abs(shown - 1));
+    // The real-time strip reaches the rendered pose before the brace appears.
+    // With only the flat fallback frames, allow more time for the dissolve.
+    const fit = smooth(clamp(proximity / .78));
+    const fade = useGPU ? (proximity - .78) / .2 : (proximity - .48) / .46;
+    const seated = brace.complete && brace.naturalWidth ? smooth(clamp(fade)) : 0;
     trackPointer();
     const step = slow ? 2 : 1;
     const index = Math.round((shown * steps) / step) * step;
     if (index !== wanted) {
       direction = index > wanted ? 1 : -1;
       wanted = index;
-      if (!useGPU) prime(index);
+      if (!useGPU && seated < 1) prime(index);
     }
-    if (useGPU) {
+    if (useGPU && seated < 1) {
       const tilt = 1 - smooth(clamp(shown * 1.9));
       try {
-        render(shown, tallImage.matches, Math.max(fromWidth, toWidth), tilt * tiltX, tilt * tiltY);
+        render(shown, tallImage.matches, Math.max(fromWidth, toWidth), tilt * tiltX, tilt * tiltY, fit);
       } catch (error) {
         fallback();
         return;
       }
-    } else {
+    } else if (seated < 1) {
       if (wanted && !decoded.size && !loading.size && !failed.has(wanted)) prime(wanted);
       paintNearest();
     }
-    const available = useGPU || (painted >= 0 && shown > 0);
+    const available = useGPU || seated === 1 || (painted >= 0 && shown > 0);
     const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
     const layers = portrait.matches ? smooth(clamp(shown - 2)) : 0;
-    const width = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .09 * layers);
-    const y = fromY + (height * 0.485 - fromY) * zoom;
+    const fitWidth = Math.min(innerWidth * 1.07, height * 1.16);
+    brace.style.width = fitWidth + "px";
+    const originalWidth = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .09 * layers);
+    const width = originalWidth + (fitWidth - originalWidth) * fit;
+    const y = fromY + (height * 0.485 - fromY) * Math.max(zoom, fit);
     // The R4 reader sits on the left. Leave room on its right for the detached plug.
     const pan = portrait.matches
-      ? Math.max(0, width - innerWidth) * (0.22 - 0.47 * layers) * clamp(shown - 1)
+      ? Math.max(0, width - innerWidth) * (0.22 - 0.47 * layers) * clamp(shown - 1) * (1 - fit)
       : 0;
     const current = useGPU ? live : canvas;
     current.style.transform =
@@ -263,9 +275,9 @@
       "px) scale(" +
       width / toWidth +
       ")";
-    current.style.setProperty("--fade", 9 * smooth(zoom) + "%");
+    current.style.setProperty("--fade", 9 * smooth(zoom) * (1 - fit) + "%");
     studio.style.setProperty("--bloom", reveal);
-    present(available, useGPU);
+    present(available, useGPU, seated);
     sweep.style.opacity = 1 - reveal;
     placeText(wordmark, available ? -shown : 0, 0.44, 20);
     placeText(pitch, available ? -shown : 0, 0.32, 12);

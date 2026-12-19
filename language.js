@@ -398,9 +398,10 @@ const translations = {
     "放大查看透明传感带上测点之间的裁切线",
   "The student team behind the PerfuBand concept, our design principles and research sources.":
     "了解提出 PerfuBand 概念的学生团队、设计原则和研究资料。",
-  "Eight points. One strip.": "八个测点，一条传感带。",
-  "Each point has a separate signal path. The model previews cuts between sensing points.":
-    "每个测点都有独立的信号线。模型可预览测点之间的裁切位置。",
+  "Brace pressure": "支具压力",
+  "Where does it press?": "哪里受压最重？",
+  "PerfuBand curves along the inside of your brace so you can compare pressure at up to eight points.":
+    "PerfuBand 沿支具内壁弯曲贴合，帮你测量并比较多达 8 个位置的压力。",
   "One reusable reader.": "一台读出器，多次使用。",
   "The 63 mm reader sits outside the pressure area. A 10-pin connector links it to the strip.":
     "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",
