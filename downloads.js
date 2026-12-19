@@ -1,10 +1,10 @@
 "use strict";
 Object.assign(translations, {
   "PerfuBand — Download Center": "PerfuBand — 下载中心",
-  "Download PerfuBand manuals in English or Chinese and the original ESP32-S3 firmware.":
-    "下载 PerfuBand 中英文手册和 ESP32-S3 原版应用固件。",
+  "Download PerfuBand manuals in English or Chinese and the ESP32-S3 firmware.":
+    "下载 PerfuBand 中英文手册和 ESP32-S3 应用固件。",
   "Download Center": "下载中心",
-  "Firmware ↓": "原固件 ↓",
+  "Firmware ↓": "固件 ↓",
   "Manual language": "手册语言",
   "Print color": "印刷颜色",
   "PDF format": "PDF 版式",
@@ -23,10 +23,10 @@ Object.assign(translations, {
   "Download PDF": "下载 PDF",
   "8 pages": "8 页", "16 pages": "16 页", "24 pages": "24 页",
   "2 sheets": "2 张纸", "4 sheets": "4 张纸", "6 sheets": "6 张纸",
-  "Original firmware": "原版固件",
-  "For the ESP32-S3 reader running MicroPython 1.25. The ZIP includes the source, precompiled module and startup file.":
-    "适用于已安装 MicroPython 1.25 的 ESP32-S3 读出器。压缩包包含应用源码、预编译模块和开机启动文件。",
-  "Download ZIP · 44 KB": "下载 ZIP · 44 KB",
+  "Reader firmware": "读出器固件",
+  "For ESP32-S3 with MicroPython 1.25. Tap both buttons to rotate, or hold both for 3 seconds to rescan. Includes source, compiled module and startup file.":
+    "适用于已安装 MicroPython 1.25 的 ESP32-S3 读出器。双键短按旋转，长按 3 秒重新识别。压缩包包含源码、预编译模块和启动文件。",
+  "Download ZIP · 45 KB": "下载 ZIP · 45 KB",
   "GitHub repository ↗": "GitHub 仓库 ↗",
 });
 
@@ -35,14 +35,14 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2456160, 5295009, 5322294],
-    "EN-BW-A5": [154555, 426112, 452505],
-    "ZH-Color-A5": [2520625, 5388839, 5452333],
-    "ZH-BW-A5": [218876, 519829, 582480],
-    "EN-Color-A4-Booklet": [2451516, 5287484, 5302204],
-    "EN-BW-A4-Booklet": [149941, 418619, 432417],
-    "ZH-Color-A4-Booklet": [2516430, 5382275, 5433338],
-    "ZH-BW-A4-Booklet": [214711, 513297, 563481],
+    "EN-Color-A5": [2456111, 5295121, 5322326],
+    "EN-BW-A5": [154506, 426240, 452521],
+    "ZH-Color-A5": [2520428, 5389232, 5452029],
+    "ZH-BW-A5": [218663, 520206, 582176],
+    "EN-Color-A4-Booklet": [2451467, 5287596, 5302274],
+    "EN-BW-A4-Booklet": [149892, 418747, 432465],
+    "ZH-Color-A4-Booklet": [2516233, 5382668, 5433066],
+    "ZH-BW-A4-Booklet": [214498, 513674, 563209],
   };
   function refresh() {
     const { edition, ink, paper } = form.elements;

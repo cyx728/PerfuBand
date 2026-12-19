@@ -22,8 +22,8 @@ Object.assign(translations, {
     "按住 08 约半秒后松开。看到 8/8 后，依次轻按 01 至 08，确认每个测点对应的横条都有变化。",
   "Press the last connected pad. Pressing 03 enables 01–03 and leaves the other five at N/A. The range stays active after release. Press a more distant pad to extend it.":
     "按压已接入的最远测点。例如按压 03 后，01 至 03 有效，其余五路显示 N/A。松开后范围保持不变。按压更远的测点可以扩大范围。",
-  "To shorten the range, restart or select Rescan on the local page, then press the new end pad. A broken wire inside the range can read zero, so test each pad individually.":
-    "缩短范围时，重启或在本地管理页点“重新识别”，再按新的末端测点。有效范围内的断线也可能显示零，请逐路按压检查。",
+  "To shorten the range, release all pads. Hold both buttons for 3 seconds or select Rescan on the local page. After two blue flashes, press the new last pad. Test each pad separately, as a broken wire can read zero.":
+    "要缩短范围，先松开所有测点。双键同按 3 秒，或在本地管理页点“重新识别”。蓝灯闪两次后，按压新的最远测点。断线也可能显示零，请逐路按压检查。",
   "Using a shorter strip": "使用较短的传感条",
   "Bench prototype. Pressure values are estimates. The default threshold is for demonstration only. Do not use these readings to guide treatment or adjust medical equipment.":
     "本设备为台架原型，压力读数是估算值。默认阈值仅供演示，请勿据此决定治疗或调整医疗器具。",
@@ -41,8 +41,8 @@ Object.assign(translations, {
   "Two buttons, six actions.": "两个按键，六种操作。",
   "Wait 0.3 seconds after a tap. Double-tap quickly. For a hold, press for about 0.75 seconds and release.":
     "单击后等 0.3 秒。双击时快速连按两下。长按约 0.75 秒后松开。",
-  "Press both buttons to rotate the display 90° clockwise. Release both before pressing again. Four presses return to the start. Rotation leaves logging on. Restarting restores the original orientation.":
-    "双键同按，屏幕顺时针旋转 90°。两键都松开后才能再转，四次回到原方向。旋转不影响记录，重启后恢复开机方向。",
+  "Tap both buttons together and release to rotate the screen 90° clockwise. Holding both for 3 seconds resets strip detection and clears the live graph. The screen stays in its current orientation. Settings and minute records are preserved. Release both buttons before repeating.":
+    "双键短按松开后，屏幕顺时针旋转 90°。双键同按 3 秒重置传感带检测。实时曲线清空，屏幕方向、设置和分钟记录保留。再次操作前请松开两键。",
   "On the information screens, tap SW2 to switch between Wi-Fi and Bluetooth. Tap SW1 to exit.":
     "进入信息页后，单击 SW2 切换 Wi-Fi 与蓝牙信息，单击 SW1 退出。",
   "Read the display and light.": "看懂屏幕与指示灯。",

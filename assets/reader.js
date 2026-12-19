@@ -5,7 +5,7 @@ const PerfuBandReader = (() => {
   const CURVE = [[102000,27],[69600,30],[50100,40],[36900,50],[21600,70],[15400,100],[11500,150],[8630,200],[7410,250],[6470,300],[5100,400],[4160,500],[3320,700],[2590,1000],[1880,1500],[1530,2000]];
   const FULL_P = 1548, SUPPLY_MV = 3300, HISTORY = 120, LIMIT = 20;
   const DETECT_MV = 120, FRAME_MS = 100;
-  const HOLD_MS = 750, DOUBLE_MS = 300, DEBOUNCE_MS = 20;
+  const RESCAN_MS = 3000, HOLD_MS = 750, DOUBLE_MS = 300, DEBOUNCE_MS = 20;
   const pad = i => String(i + 1).padStart(2, "0");
   function pressure10(mv) {
     if (mv == null) return null;
@@ -30,6 +30,11 @@ const PerfuBandReader = (() => {
       this.password = "DEMO-ONLY";
       this.ip = "192.168.4.1";
       this.records = 0;
+      this.range = null; // Auto-connect intact pads until the first manual rescan.
+      this.flashAt = null;
+      this.clearReadings();
+    }
+    clearReadings() {
       this.count = this.head = 0;
       this.mv = Array(8).fill(null);
       this.p = Array(8).fill(null);
@@ -37,7 +42,30 @@ const PerfuBandReader = (() => {
       this.updateLight();
     }
     // The model knows which pads are intact. Zero is an unloaded pad, null is absent.
+    rescan(now) {
+      this.info = this.range = 0;
+      this.flashAt = now;
+      this.clearReadings();
+      this.onRescan?.();
+    }
+    led(now) {
+      if (this.flashAt !== null) {
+        const phase = Math.floor((now - this.flashAt) / 140);
+        if (phase < 5) return phase % 2 ? [0,0,32] : [0,0,0];
+        this.flashAt = null;
+      }
+      return this.rgb;
+    }
     setStrip(values) {
+      if (this.range !== null) {
+        if (values.every(v => v == null)) this.range = null;
+        else {
+          const last = values.findLastIndex(v => v >= DETECT_MV);
+          if (!this.range && last >= 0) this.focus = last;
+          this.range = Math.max(this.range,last+1);
+          values = values.map((v,i) => i < this.range ? v : null);
+        }
+      }
       this.mv = values;
       this.p = values.map(pressure10);
       this.count = values.filter(v => v != null).length;
@@ -99,10 +127,15 @@ const PerfuBandReader = (() => {
     }
     reset() {
       this.keys = [1, 2].map(id => ({id, down:false, held:false, pending:null}));
-      this.rotating = false;
+      this.chord = false;
+      this.deadline = null;
     }
     tick(now) {
       const m = this.m;
+      if (this.deadline !== null && now >= this.deadline) {
+        this.deadline = null;
+        m.rescan(now);
+      }
       for (const a of this.keys) {
         if (m.info) a.pending = null;
         if (!a.down && a.pending !== null && now - a.pending > DOUBLE_MS) {
@@ -121,12 +154,12 @@ const PerfuBandReader = (() => {
       if (a.down) return;
       a.start = now;
       a.down = true;
-      a.held = this.rotating;
+      a.held = this.chord;
       a.second = a.pending !== null;
       a.pending = null;
-      if (!this.rotating && this.keys.every(k => k.down && !k.held)) {
-        this.rotating = true;
-        this.m.rotation = (this.m.rotation + 1) % 4;
+      if (!this.chord && this.keys.every(k => k.down && !k.held)) {
+        this.chord = true;
+        this.deadline = now + RESCAN_MS;
         for (const k of this.keys) { k.held = true; k.pending = null; }
       }
     }
@@ -135,8 +168,10 @@ const PerfuBandReader = (() => {
       if (!a.down) return;
       if (!cancelled) this.tick(now);
       a.down = false;
-      if (this.rotating) {
-        this.rotating = this.keys.some(k => k.down);
+      if (this.chord) {
+        if (!cancelled && this.deadline !== null) this.m.rotation = (this.m.rotation + 1) % 4;
+        this.deadline = null;
+        this.chord = this.keys.some(k => k.down);
         return;
       }
       if (cancelled || a.held) return;

@@ -1,9 +1,10 @@
 "use strict";
 // The GL texture, magnifier and reader dialog share a single physical display.
-function readerPanel(canvas, onChange) {
+function readerPanel(canvas, onChange, onRescan) {
   const {Monitor, Keys, frame, reading, source, FRAME_MS, DOUBLE_MS, HOLD_MS} = PerfuBandReader;
   const $ = s => document.querySelector(s);
   const m = new Monitor(), keys = new Keys(m);
+  m.onRescan = onRescan;
   const monitor = $("#monitor"), panel = $("#reader-panel");
   const image = $("#monitor canvas"), large = $(".enlarged canvas");
   const ctx = image.getContext("2d"), copy = large.getContext("2d");
@@ -48,10 +49,10 @@ function readerPanel(canvas, onChange) {
       lastFrame = pixels;
     }
     if ((force || changed) && panel.open) copy.drawImage(image,0,0);
-    const rgb = m.rgb.join(","), label = description();
+    const led = m.led(now), rgb = led.join(","), label = description();
     if (force || changed || lastRGB !== rgb || lastLabel !== label) {
       lastRGB = rgb; lastLabel = label;
-      const color = m.status === "NA" ? "#367fff" : "rgb("+m.rgb.map(v=>Math.round(255*v/32)).join(",")+")";
+      const color = m.status === "NA" && led[2] ? "#367fff" : "rgb("+led.map(v=>Math.round(255*v/32)).join(",")+")";
       document.documentElement.style.setProperty("--led",color);
       monitor.setAttribute("aria-label",say("Simulated OLED","模拟屏幕")+" · "+label);
       large.setAttribute("aria-label",label);
@@ -74,7 +75,7 @@ function readerPanel(canvas, onChange) {
       for (let i=0; i<missing; i++) m.pushHistory();
       historyFrame = current;
     }
-    if (boot || m.info || m.plot) paint();
+    if (boot || m.info || m.plot || !m.count || m.flashAt !== null) paint();
   }
   function running() {
     clearInterval(frameTimer);
@@ -106,7 +107,7 @@ function readerPanel(canvas, onChange) {
     clearTimeout(wake);
     const now = performance.now();
     keys.tick(now);
-    let next = Infinity;
+    let next = keys.deadline ?? Infinity;
     for (const a of keys.keys) {
       if (a.down && !a.held && !m.info) next = Math.min(next,a.start+HOLD_MS);
       if (a.pending !== null) next = Math.min(next,a.pending+DOUBLE_MS+1);
@@ -173,8 +174,22 @@ function readerPanel(canvas, onChange) {
     down(1,"rotate1"); down(2,"rotate2");
     up("rotate1"); up("rotate2");
   }
-  $("#turn-display").onclick = pressBoth;
-  for (const button of chords) button.onclick = pressBoth;
+  for (const button of [$("#turn-display"), ...chords]) {
+    button.oncontextmenu = e => e.preventDefault();
+    button.onpointerdown = e => {
+      if (e.button !== 0 || !enabled || held.size) return;
+      e.preventDefault();
+      button.setPointerCapture(e.pointerId);
+      down(1,"both1:"+e.pointerId);
+      down(2,"both2:"+e.pointerId);
+    };
+    function release(e) {
+      up("both1:"+e.pointerId,e.type !== "pointerup");
+      up("both2:"+e.pointerId,e.type !== "pointerup");
+    }
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = release;
+    button.onclick = e => { if (!e.detail && !e.pointerType) pressBoth(); };
+  }
   $("#limit").oninput = e => {
     m.limit = e.target.valueAsNumber;
     $(".threshold output").textContent = m.limit+" kPa";
@@ -216,9 +231,9 @@ function readerPanel(canvas, onChange) {
     $("#reader-title").textContent = settings.title;
     $("#reader-off").textContent = say("Reassemble to use the buttons.","组装后可操作按键。");
     $("#close-reader").setAttribute("aria-label",say("Close","关闭"));
-    $("#turn-display").textContent = say("SW1 + SW2 · Rotate display 90°","双键同按 · 屏幕旋转 90°");
+    $("#turn-display").textContent = say("Tap both to rotate 90° · Hold 3 s to rescan","双键短按旋转 90° · 长按 3 秒重新识别");
     for (const button of chords) {
-      button.title = say("Press both buttons · Rotate display 90°","双键同按 · 屏幕旋转 90°");
+      button.title = say("Tap to rotate 90° · Hold 3 s to rescan","双键短按旋转 90° · 长按 3 秒重新识别");
       button.setAttribute("aria-label",button.title);
     }
     $(".threshold span").textContent = say("CMP threshold","CMP 阈值");
@@ -239,13 +254,13 @@ function readerPanel(canvas, onChange) {
       return node;
     }));
     const guide = zh ? [
-      ["按键","Q、W 对应 1、2 号键。点两键间隙可同时按下。"],
+      ["按键","Q、W 对应 1、2 号键。按住两键间隙 3 秒，蓝灯闪两次后点最远测点。"],
       ["视角","拖动旋转，右键拖动或用手掌工具平移。"],
       ["缩放","拖动滑杆缩放，点百分比恢复原始视图。"],
       ["测点","点按测点或编号，切换模拟负载。"],
       ["裁切","横跨条带划线。可撤销上一次裁切或全部还原。"]
     ] : [
-      ["Keys","Use Q and W for 1 and 2. Tap the gap to press both."],
+      ["Keys","Use Q and W or hold the gap for 3 s. After two blue flashes, tap the last pad."],
       ["View","Drag to rotate. Right-drag or use the hand tool to pan."],
       ["Zoom","Drag the slider. Tap the percentage to reset zoom and pan."],
       ["Sensors","Tap a pad or its number to change the simulated load."],

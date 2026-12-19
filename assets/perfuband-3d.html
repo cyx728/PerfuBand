@@ -137,7 +137,7 @@ body:has(>canvas.moving) #projected{display:none}
  background:transparent;backdrop-filter:none;border:0;border-radius:0;box-shadow:none
 }
 #projected [data-chord]{border-radius:0}
-[data-chord]{touch-action:manipulation}
+[data-chord],#turn-display{touch-action:none;user-select:none;-webkit-touch-callout:none}
 :is(.key-pair,#projected):has([data-chord]:is(:hover,:focus-visible)) [data-sw]{
  box-shadow:0 0 0 2px #9ec8ffbd,0 0 12px #2974ff65
 }
@@ -247,8 +247,8 @@ body:has(>canvas.moving) #projected{display:none}
 </nav>
 </footer>
 <script>const embedded=window!==window.parent;document.documentElement.classList.toggle('emb',embedded);if(embedded && location.hash==='#light')document.documentElement.classList.add('light');</script>
-<script src="reader.js?v=autostrip1"></script>
-<script src="reader-panel.js?v=viewerhelp1"></script>
+<script src="reader.js?v=chord3"></script>
+<script src="reader-panel.js?v=chord3"></script>
 <script src="inspection.js?v=autostrip1"></script>
 <script src="../live.js?v=autostrip1"></script>
 <script>
@@ -293,6 +293,9 @@ const reader=readerPanel(cn,()=>{
  const status=[m.info,m.focus,m.count,m.pressure,m.plot,m.status,m.overall,m.compare,m.limit,...m.mv].join()
  if(status!==lastStatus){lastStatus=status;labels()}
  redraw()
+},()=>{
+ levels.fill(0)
+ labels()
 })
 function samplePads(){
  reader.setInputs(levels.map((level,i)=>state.link&&!state.open&&enabled(i)?millivolts[level]:null))
@@ -353,7 +356,7 @@ function draw(v){
  const view=render.inspect({
    focus:[x,z],aspect,span:span*1.07,orbit:orbiting()&&Math.abs(v.dx)>.01,yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
    bend:.94*v.home,unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:powered,
-   screen:reader.image,rgb:m.rgb,selected:v.sense>.4&&enabled(m.focus)?m.focus:-1,
+   screen:reader.image,rgb:m.led(performance.now()),selected:v.sense>.4&&enabled(m.focus)?m.focus:-1,
    amount:.3+.7*levels[m.focus]/3,keys:reader.keys.keys.map(k=>k.down ? .65 : 0)
  })
  reader.position(view)
@@ -428,6 +431,7 @@ function labels(){
  if(m.info)message=label('Simulated network · SW1 exits · SW2 switches Wi-Fi / BLE','模拟网络 · SW1 退出 · SW2 切换 Wi-Fi / 蓝牙')
  else if(!state.link)message=label('Strip unplugged · Select Connect to reattach','压力带已拔出，选择“连接”可重新接入')
  else if(!count)message=label('Restore the strip to test a pad','还原条带后可继续按压测点')
+ else if(!m.count&&!trimming)message=label('Press the last pad to set the range','按最远测点重新识别')
  else if(!trimming){
    const unit=m.pressure?' kPa':' mV'
    const value=PerfuBandReader.reading((m.pressure?m.p:m.mv)[m.focus],m.pressure)
