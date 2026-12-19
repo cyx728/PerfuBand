@@ -35,13 +35,13 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2456127, 5295121, 5322326],
-    "EN-BW-A5": [154522, 426240, 452521],
-    "ZH-Color-A5": [2520444, 5389232, 5452029],
+    "EN-Color-A5": [2456111, 5295121, 5322326],
+    "EN-BW-A5": [154506, 426240, 452521],
+    "ZH-Color-A5": [2520428, 5389232, 5452029],
     "ZH-BW-A5": [218663, 520206, 582176],
-    "EN-Color-A4-Booklet": [2451483, 5287596, 5302274],
-    "EN-BW-A4-Booklet": [149908, 418747, 432465],
-    "ZH-Color-A4-Booklet": [2516249, 5382668, 5433066],
+    "EN-Color-A4-Booklet": [2451467, 5287596, 5302274],
+    "EN-BW-A4-Booklet": [149892, 418747, 432465],
+    "ZH-Color-A4-Booklet": [2516233, 5382668, 5433066],
     "ZH-BW-A4-Booklet": [214498, 513674, 563209],
   };
   function refresh() {
