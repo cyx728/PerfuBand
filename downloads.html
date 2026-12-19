@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PerfuBand — Download Center</title>
+    <meta
+      name="description"
+      content="Download PerfuBand manuals in English or Chinese and the original ESP32-S3 firmware."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/mark.svg?v=r4" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark",
+          language = "en";
+        try {
+          theme = localStorage.getItem("pb.theme") || theme;
+          language = localStorage.getItem("pb.lang") || language;
+        } catch {}
+        if (location.protocol === "file:") {
+          const params = new URLSearchParams(location.search);
+          theme = params.get("theme") || theme;
+          language = params.get("lang") || language;
+        }
+        root.dataset.theme = theme === "light" ? "light" : "dark";
+        root.lang = language === "zh-CN" ? "zh-CN" : "en";
+      })();
+    </script>
+    <link rel="stylesheet" href="site.css?v=r4" />
+    <link rel="stylesheet" href="experience.css?v=downloads02" />
+    <link rel="stylesheet" href="downloads.css?v=1" />
+    <script src="site.js?v=r4" defer></script>
+    <script src="language.js?v=downloads02" defer></script>
+    <script src="downloads.js?v=1" defer></script>
+    <script src="preferences.js?v=r4" defer></script>
+  </head>
+  <body class="downloads paper" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navframe">
+        <a class="brand" href="index.html"
+          ><svg
+            viewBox="0 0 38 32"
+            width="32"
+            height="28"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3.7"
+          >
+            <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+            <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+          >PerfuBand</a
+        >
+        <nav id="pages" aria-label="Main">
+          <a href="index.html">Overview</a><a href="product.html">Design</a><a href="usage.html">How to Use</a
+          ><a href="technology.html">Technology</a><a href="validation.html">Validation</a
+          ><a href="business.html">Business</a><a href="about.html">Team</a
+          ><a href="monitor.html">Monitor</a><a href="downloads.html" aria-current="page">Downloads</a>
+        </nav>
+        <div class="navtools">
+          <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
+          <button id="theme" aria-label="Switch to light mode">
+            <svg class="i sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+              />
+            </svg>
+            <svg class="i moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M20.7 15.6A9.4 9.4 0 0 1 8.4 3.3a9.4 9.4 0 1 0 12.3 12.3Z" />
+            </svg>
+          </button>
+          <button class="nav-contact" aria-haspopup="dialog">Contact</button>
+          <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="pages">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-menu">
+              <path d="M3 9h18M3 15h18" /></svg
+            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="chapters">
+      <section aria-labelledby="library-title">
+        <div class="frame pad">
+          <div class="library-head">
+            <h1 id="library-title">Download Center</h1>
+            <a href="#firmware">Firmware ↓</a>
+          </div>
+          <form id="editions">
+            <fieldset>
+              <legend class="sr">Manual language</legend>
+              <label><input type="radio" name="edition" value="EN" checked /><span lang="en">English</span></label>
+              <label><input type="radio" name="edition" value="ZH" /><span lang="zh-CN">中文</span></label>
+            </fieldset>
+            <fieldset>
+              <legend class="sr">Print color</legend>
+              <label><input type="radio" name="ink" value="Color" checked /><span><i class="swatch color"></i>Color</span></label>
+              <label><input type="radio" name="ink" value="BW" /><span><i class="swatch"></i>Black &amp; white</span></label>
+            </fieldset>
+            <fieldset>
+              <legend class="sr">PDF format</legend>
+              <label><input type="radio" name="paper" value="A5" checked /><span>A5 reading</span></label>
+              <label><input type="radio" name="paper" value="A4-Booklet" /><span>A4 booklet</span></label>
+            </fieldset>
+          </form>
+          <p id="printing" hidden>Print at 100% on landscape A4, double-sided. Flip on the short edge, then nest and fold the sheets.</p>
+          <div class="shelf" aria-live="polite">
+            <article data-stem="PerfuBand-QSG">
+              <div class="jacket">
+                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-QSG-EN-Color-A5.png" alt="" width="630" height="893" /></div>
+              </div>
+              <h2 id="quick-title">Quick Start Guide</h2>
+              <p>Connect the strip and take your first reading.</p>
+              <div class="book-action">
+                <a class="cta" id="quick-download" aria-labelledby="quick-download quick-title" href="assets/manuals/v0.2/PerfuBand-QSG-EN-Color-A5.pdf" download hreflang="en" type="application/pdf">
+                  <svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>Download PDF
+                </a>
+                <span><span data-length>8 pages</span> · <span data-size>2.46 MB</span></span>
+              </div>
+            </article>
+            <article data-stem="PerfuBand">
+              <div class="jacket">
+                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-EN-Color-A5.png" alt="" width="630" height="893" /></div>
+              </div>
+              <h2 id="user-title">User Manual</h2>
+              <p>Use the controls, connect over Bluetooth and export sessions.</p>
+              <div class="book-action">
+                <a class="cta" id="user-download" aria-labelledby="user-download user-title" href="assets/manuals/v0.2/PerfuBand-EN-Color-A5.pdf" download hreflang="en" type="application/pdf">
+                  <svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>Download PDF
+                </a>
+                <span><span data-length>16 pages</span> · <span data-size>5.30 MB</span></span>
+              </div>
+            </article>
+            <article data-stem="PerfuBand-TM">
+              <div class="jacket">
+                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.png" alt="" width="630" height="893" /></div>
+              </div>
+              <h2 id="tech-title">Technical Manual</h2>
+              <p>Trace the wiring, decode Bluetooth data and build the firmware.</p>
+              <div class="book-action">
+                <a class="cta" id="tech-download" aria-labelledby="tech-download tech-title" href="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.pdf" download hreflang="en" type="application/pdf">
+                  <svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>Download PDF
+                </a>
+                <span><span data-length>24 pages</span> · <span data-size>5.32 MB</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="mist" id="firmware" aria-labelledby="firmware-title">
+        <div class="frame pad firmware-body">
+          <img src="assets/reader.webp?v=r4" alt="" width="1650" height="1200" />
+          <div>
+            <h2 id="firmware-title">Original firmware <span>v0.2</span></h2>
+            <p>For the ESP32-S3 reader running MicroPython 1.25. The ZIP includes the source, precompiled module and startup file.</p>
+            <div class="firmware-links">
+              <a class="cta" href="https://github.com/cyx728/PerfuBand-Firmware/releases/download/v0.2/PerfuBand-Firmware-v0.2.zip">
+                <svg class="i" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>Download ZIP · 44 KB
+              </a>
+              <a href="https://github.com/cyx728/PerfuBand-Firmware" target="_blank" rel="noopener">GitHub repository ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="frame">
+          <a class="advance" href="index.html"
+            >Discover PerfuBand<span
+              ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+                <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+          ></a>
+          <div class="sitemap">
+            <a href="index.html">Overview</a><a href="product.html">Design</a
+            ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+            ><a href="validation.html">Validation</a><a href="business.html">Business</a
+            ><a href="about.html">Team</a><a href="monitor.html">Monitor</a
+            ><a href="downloads.html" aria-current="page">Downloads</a><a href="about.html#references">References</a>
+          </div>
+          <p>
+            PerfuBand is a student design concept. All product images are 3D renders. Clinical performance
+            has yet to be evaluated.
+          </p>
+          <div class="signoff">
+            <a class="brand" href="index.html"
+              ><svg
+                viewBox="0 0 38 32"
+                width="32"
+                height="28"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="3.7"
+              >
+                <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+                <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+              >PerfuBand</a
+            ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+            ><a href="#top" aria-label="Back to top"
+              ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+                <path d="m5 15 7-7 7 7" /></svg
+            ></a>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <div class="sheet">
+        <button class="exit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-close">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <div class="surface"></div>
+      </div>
+    </dialog>
+    <template id="symbols"
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-next">
+        <path d="m9 5 7 7-7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-prev">
+        <path d="m15 5-7 7 7 7" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+        <path d="M5 12h14M12 5v14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-minus">
+        <path d="M5 12h14" /></svg
+      ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-orbit">
+        <path d="M5 16c-5-2-5-7 5-8 9-1 16 5 10 8-3 2-9 2-12 1m3-3-3 3 3 3" /></svg
+    ></template>
+  </body>
+</html>

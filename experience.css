@@ -3,7 +3,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-55-Regular-zh.woff?v=team1") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-55-Regular-zh.woff?v=downloads02") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -11,7 +11,7 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-65-Medium-zh.woff?v=team1") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-65-Medium-zh.woff?v=downloads02") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -19,7 +19,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-75-SemiBold-zh.woff?v=team1") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-75-SemiBold-zh.woff?v=downloads02") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -27,7 +27,7 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-85-Bold-zh.woff?v=team1") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-85-Bold-zh.woff?v=downloads02") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 /* Shared surfaces. The translucent product and the type use the same polarity. */
@@ -159,7 +159,7 @@ header,
     gap: clamp(0.5rem, calc(9vw - 4.5rem), 2.5rem);
   }
   #pages {
-    gap: clamp(0.6rem, calc(6vw - 2.7rem), 1.8rem);
+    gap: clamp(.62rem, calc(6vw - 3.1rem), 1.55rem);
     white-space: nowrap;
   }
 }
@@ -223,6 +223,13 @@ html:lang(zh) .launch h2 {
   .navtools {
     gap: 0;
   }
+}
+/* Keep the nine desktop links and controls in one row above the menu breakpoint. */
+@media (min-width: 896px) and (max-width: 1060px) {
+  .navframe { width: 97%; gap: .5rem; }
+  .navframe .brand { font-size: 1.13rem; }
+  #pages { font-size: .78rem; gap: clamp(.6rem, calc(7vw - 3.3rem), 1.25rem); }
+  .nav-contact { margin-left: .15rem; }
 }
 @media (max-width: 895px) {
   :root {

@@ -1,5 +1,7 @@
 // Each key is the corresponding English text in the page or interface.
 const translations = {
+  "Downloads": "下载中心",
+  "All manuals and firmware →": "全部手册与固件 →",
   "Monitor": "实时监测",
   "Open the live Bluetooth monitor →": "打开蓝牙实时监测 →",
   "PerfuBand — Live monitor": "PerfuBand — 实时监测",
