@@ -21,7 +21,7 @@ const translations = {
   "Now": "现在",
   "Sensor points": "传感器测点",
   "active": "活跃",
-  "Pressure is estimated. Press the farthest point to enable it and all preceding points until reset.": "压力为估算值。按压最远测点后，从 C0 到该测点保持有效，直到重新识别或重启。",
+  "Pressure is estimated. Press the farthest point to enable it and all preceding points until reset.": "压力为估算值。按压最远测点后，从 01 到该测点保持有效，直到重新识别或重启。",
   "Session history": "历史记录",
   "Download all (.zip)": "全部下载 (.zip)",
   "The reader saves one average per minute for about 28 days. Bluetooth syncs this log to this browser. Live sessions are stored separately.": "读出器每分钟保存一条均值，循环保留约 28 天。蓝牙连接后自动同步到当前浏览器。实时记录按连接场次单独保存。",

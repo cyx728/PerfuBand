@@ -11,6 +11,7 @@
   const set = (element, text) => {
     if (element.textContent !== String(text)) element.textContent = text;
   };
+  const channel = i => String(i + 1).padStart(2, "0");
   const zh = () => document.documentElement.lang === "zh-CN";
   const tr = (en, cn) => zh() ? cn : en;
   let review, syncState;
@@ -184,7 +185,7 @@
     const values = last[3].map(value);
     el("waiting").hidden = !!last[2];
     set(el("count"), values.filter(n => n !== null).length + " / 8");
-    set(el("point"), selected);
+    set(el("point"), channel(selected));
     set(el("current"), format(values[selected]));
     set(el("unit"), voltage ? "mV" : "kPa");
     points.forEach((button, i) => {
@@ -419,9 +420,9 @@
   new ResizeObserver(drawReview).observe(el("past"));
 
   for (let i = 0; i < 8; i++) {
-    el("review-point").add(new Option("C" + i));
+    el("review-point").add(new Option(channel(i)));
     const button = document.createElement("button");
-    button.innerHTML = "<b>C" + i + "</b><i></i><span></span>";
+    button.innerHTML = "<b>" + channel(i) + "</b><i></i><span></span>";
     button.onclick = () => { selected = i; render(); };
     points.push(button);
     el("points").append(button);

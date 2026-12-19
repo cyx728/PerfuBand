@@ -155,7 +155,10 @@ class Recordings {
     const entries = [];
     const encoder = new TextEncoder();
     const header = ["utc", "source", "sequence", "active_mask"];
-    for (let n = 0; n < 8; n++) header.push("C" + n + "_mV", "C" + n + "_est_kPa");
+    for (let n = 1; n <= 8; n++) {
+      const id = String(n).padStart(2, "0");
+      header.push(id + "_mV", id + "_est_kPa");
+    }
     for (const { id, source, count, unknown } of sessions) {
       const batches = await this.batches(id);
       const fields = unknown ? ["seconds_since_boot", ...header.slice(1)] : header;
