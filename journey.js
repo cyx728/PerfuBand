@@ -9,7 +9,8 @@
   const pitch = launch.querySelector(".pitch");
   const studio = stage.querySelector(".studio");
   const brace = studio.querySelector(".brace-fit");
-  brace.addEventListener("load", requestDraw);
+  const strip = brace.querySelector(".curve");
+  strip.addEventListener("load", requestDraw);
   const canvas = studio.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const captions = Array.from(stage.querySelectorAll(".captions section"), (section) => ({
@@ -214,6 +215,7 @@
     live.style.opacity = useGPU ? 1 - seated : 0;
     canvas.style.opacity = useGPU ? 0 : 1 - seated;
     brace.style.opacity = seated;
+    if (brace.inert !== (seated < 1)) brace.inert = seated < 1;
     heroImage.style.opacity = available ? 0 : 1;
   }
 
@@ -232,7 +234,7 @@
     // With only the flat fallback frames, allow more time for the dissolve.
     const fit = smooth(clamp(proximity / .78));
     const fade = useGPU ? (proximity - .78) / .2 : (proximity - .48) / .46;
-    const seated = brace.complete && brace.naturalWidth ? smooth(clamp(fade)) : 0;
+    const seated = strip.complete && strip.naturalWidth ? smooth(clamp(fade)) : 0;
     trackPointer();
     const step = slow ? 2 : 1;
     const index = Math.round((shown * steps) / step) * step;
@@ -257,8 +259,8 @@
     const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
     const layers = portrait.matches ? smooth(clamp(shown - 2)) : 0;
-    const fitWidth = Math.min(innerWidth * 1.07, height * 1.16);
-    brace.style.width = fitWidth + "px";
+    const fitWidth = Math.min(innerWidth * 1.02, height * (height < 410 ? .84 : 1.04));
+    brace.style.setProperty("--fit-width", fitWidth + "px");
     const originalWidth = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .09 * layers);
     const width = originalWidth + (fitWidth - originalWidth) * fit;
     const y = fromY + (height * 0.485 - fromY) * Math.max(zoom, fit);

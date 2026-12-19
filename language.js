@@ -165,8 +165,8 @@ const translations = {
   "PerfuBand — How to Use": "PerfuBand — 使用方式",
   "Start where": "从疼的地方",
   "it hurts.": "开始。",
-  "A proposed fitting review begins with the wearer’s own description. This walkthrough uses a brace model.":
-    "设想中的适配复查，从听佩戴者描述不适开始。以下用支具模型演示。",
+  "Start with the wearer’s description. Compare nearby points inside an ankle-foot brace or a prosthetic socket.":
+    "先听佩戴者描述不适的位置，再比较踝足支具或假肢接受腔内相邻测点的压力。",
   "Find the area": "找到对应区域",
   "The wearer points to a sore patch. The fitter locates the corresponding section of the socket or brace.":
     "佩戴者指出疼痛部位，适配师在接受腔或支具内找到对应区域。",
@@ -398,10 +398,20 @@ const translations = {
     "放大查看透明传感带上测点之间的裁切线",
   "The student team behind the PerfuBand concept, our design principles and research sources.":
     "了解提出 PerfuBand 概念的学生团队、设计原则和研究资料。",
-  "Brace pressure": "支具压力",
+  "Pressure distribution": "压力分布",
+  "Fitting examples": "适配示例",
+  "Ankle-foot brace": "踝足支具",
+  "Prosthetic socket": "假肢接受腔",
+  "Pause pressure demo": "暂停压力演示",
+  "Play pressure demo": "播放压力演示",
+  "Enlarge pressure demo": "放大压力演示",
+  "Simulated pressure": "模拟压力",
+  "Low": "低",
+  "High": "高",
+  "Peak": "最高点",
   "Where does it press?": "哪里受压最重？",
-  "PerfuBand curves along the inside of your brace so you can compare pressure at up to eight points.":
-    "PerfuBand 沿支具内壁弯曲贴合，帮你测量并比较多达 8 个位置的压力。",
+  "PerfuBand measures pressure at up to eight points inside an ankle-foot brace or a prosthetic socket.":
+    "PerfuBand 贴合踝足支具或假肢接受腔的内壁，可同时测量多达 8 个位置的压力。",
   "One reusable reader.": "一台读出器，多次使用。",
   "The 63 mm reader sits outside the pressure area. A 10-pin connector links it to the strip.":
     "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",
