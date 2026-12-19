@@ -276,63 +276,83 @@ const translations = {
   "From contact": "从接触",
   "to a reading.": "到读数。",
   "Follow the signal.": "追踪信号路径。",
-  "Contact pressure": "接触压力",
-  "A socket or brace presses against the body. The amount of pressure can change with posture, movement and fit.":
-    "接受腔或支具与人体接触时会产生压力。姿势、动作和贴合程度都可能改变压力。",
-  "Flexible strip": "柔性传感带",
-  "Up to eight numbered sensing points follow a narrow curve. Each one samples a separate location.":
-    "最多八个编号测点沿狭窄的曲面排列，分别采集对应位置的信号。",
-  "Signal acquisition": "信号采集",
-  "A sensing layer would change resistance under load. The front end converts this change into a signal the controller can read.":
-    "传感层的电阻随受力变化。前端电路把变化转换成控制器可读取的信号。",
-  Controller: "控制器",
-  "The ESP32-S3 SuperMini collects the channels and prepares each signal for processing.":
-    "ESP32-S3 SuperMini 汇集各通道的数据，为后续处理做准备。",
-  Calibration: "标定",
-  "A calibration function for each point maps its signal to a pressure estimate. Reporting in kPa requires calibration of pressure and effective area.":
-    "每个测点用独立的标定函数把信号换算为压力估计值。以千帕为单位显示之前，还需标定压力和有效受力面积。",
-  "BLE transfer": "低功耗蓝牙传输",
-  "The planned wireless link carries data from the controller to the interface. Continuous transmission will be tested for delays and lost data.":
-    "拟通过无线连接把数据从控制器传到应用界面。连续传输时的延迟和丢包情况仍需测试。",
-  Interface: "应用界面",
-  "The proposed interface lets the user connect a device, check its status and choose active points. Processing and display would stay local where possible.":
-    "规划中的界面支持连接设备、查看状态和选择测点。数据处理和显示将尽量在本地完成。",
-  Readings: "读数",
-  "The interface would show changes over time, compare sessions and export records for review by rehabilitation professionals.":
-    "界面将展示随时间变化的读数，支持对比和导出记录，供康复专业人员复核。",
-  "Interlocking electrodes.": "交错排列的电极。",
-  "The proposed sensor uses two sets of interlocking electrodes. Pressure changes the resistance of the layer above them, creating a signal the circuit can read.":
-    "拟议的传感器采用两组交错的梳状电极。受压时，上方压阻层的电阻发生变化，电路由此获得可读取的信号。",
-  "The sensing material, circuit and packaging still need prototype testing.":
-    "传感材料、电路和封装仍需用原型验证。",
-  "Calibrated point by point.": "逐点标定。",
-  "At time": "在",
-  ", the calibration function": "时刻，标定函数",
-  "converts the raw signal": "将原始信号",
-  "into a pressure estimate": "换算为压力估计值",
-  ". Reporting results in kilopascals (kPa) requires calibration of both pressure and effective area.":
-    "。以千帕（kPa）为单位报告结果之前，还需标定压力和有效受力面积。",
-  "Peak pressure, averages and time under load can guide a review. Only eight locations are sampled. Any estimates between points must be labeled.":
-    "峰值压力、平均压力和受压时长可为复查提供参考。传感带只在八个位置采样，测点之间的估计值必须注明。",
+  "Follow eight FSR402 signals through the PerfuBand reader and try the voltage-to-pressure calculation in firmware v0.2.":
+    "了解 PerfuBand 读出器如何处理八路 FSR402 信号，试算 v0.2 固件如何将电压换算为压强。",
+  "Step 1, Contact force": "第 1 步，接触力",
+  "Step 2, Eight signal lines": "第 2 步，八路独立信号",
+  "Step 3, Voltage divider": "第 3 步，分压电路",
+  "Step 4, Sequential sampling": "第 4 步，逐路采样",
+  "Step 5, Active range": "第 5 步，识别测点范围",
+  "Step 6, Pressure estimate": "第 6 步，压强估算",
+  "Step 7, On the reader": "第 7 步，本机显示",
+  "Step 8, In the browser": "第 8 步，网页读数",
+  "Contact force": "接触力",
+  "Each of the eight numbered pads contains a short-tail FSR402. When a brace or socket presses harder on a pad, its electrical resistance falls.":
+    "传感带的八个编号测点各有一片短脚 FSR402 压敏电阻。支具或假肢接受腔压得越紧，对应测点的阻值就越低。",
+  "Eight signal lines": "八路独立信号",
+  "The pads share a 3.3 V supply on pin 01 of the ten-pin connector. Pins 03 through 10 return one signal per pad to the reader.":
+    "十针插座的 01 脚为八个测点共用的 3.3 V 电源。每个测点各有一根信号线，依次通过 03 至 10 脚接回读出器。",
+  "Voltage divider": "分压电路",
+  "Each signal line connects to ground through its own 6.8 kΩ resistor. As the sensor resistance falls, the voltage at the junction rises.":
+    "每根信号线都通过一颗独立的 6.8 kΩ 电阻接地。传感器阻值下降时，两颗电阻之间的电压随之升高。",
+  "Sequential sampling": "逐路采样",
+  "The ESP32-S3 scans eight ADC1 inputs in sequence, aiming for one scan every 25 ms. On each input it discards the first reading, then averages six more and rounds to the nearest millivolt.":
+    "ESP32-S3 依次扫描 ADC1 的八路输入，目标是每 25 ms 扫描一轮。切换通道后，固件丢弃首个读数，将随后六次采样的均值四舍五入到整数毫伏。",
+  "Active range": "识别测点范围",
+  "A new pad qualifies after three consecutive readings of at least 120 mV. If pad 03 qualifies first, pads 01–03 stay active even after release. This also lets the reader work with a shorter strip.":
+    "新测点连续三次读到至少 120 mV 后，读出器就能识别它。例如，若先识别到 03 号，01 至 03 号都会启用，松手后仍保持有效。裁短的传感带也能这样确定范围。",
+  "Pressure estimate": "压强估算",
+  "Firmware v0.2 converts millivolts back to resistance. It estimates force between two points on the FSR402 curve, then divides by the assumed contact area to estimate pressure.":
+    "v0.2 固件先把毫伏值换算成阻值，再根据 FSR402 曲线上相邻的两个数据点插值估算受力，最后用力除以假定的接触面积，得到压强估计值。",
+  "On the reader": "本机显示",
+  "The 128 × 64 OLED shows readings in mV or kPa. The indicator can compare a selected pad, the highest reading in CMP mode or the mean in MAP mode against a demonstration threshold.":
+    "128 × 64 的 OLED 屏可显示毫伏值或千帕值。指示灯可将单个测点的压强、CMP 模式的最大压强或 MAP 模式的平均压强与演示阈值比较。",
+  "In the browser": "网页读数",
+  "The reader hosts a local control page on its Wi-Fi hotspot. The Bluetooth monitor on this site receives millivolts, calculates pressure and can retrieve records saved while disconnected.":
+    "读出器通过 Wi-Fi 热点提供本地控制页。本站的蓝牙监测页接收各路毫伏值并换算压强，还能读取断开连接期间保存在设备上的记录。",
+  "How much pressure does 1650 mV represent?": "1650 mV 对应多大的压强？",
+  "At half the supply voltage, the sensor and pull-down resistances are equal. The firmware estimates 21.9 kPa. Move the slider to try another voltage.":
+    "当分压点电压为电源电压的一半时，传感器与下拉电阻的阻值相等，固件估算的压强为 21.9 kPa。拖动滑杆，试试其他电压。",
+  "One FSR402 between 3.3 V and the ADC input, with a 6.8 kilohm resistor from the input to ground":
+    "单路分压电路，FSR402 接在 3.3 V 电源和 ADC 输入之间，6.8 千欧电阻从输入端接地",
+  "Sensor resistance": "传感器阻值",
+  "Estimated pressure": "估算压强",
+  "Simulated input": "模拟输入电压",
+  "Example voltages": "示例电压",
+  "Why can an active pad show zero? Three consecutive readings at 120 mV can activate it, but the force curve still gives zero at 206 mV. At 207 mV the estimate rises to 2.1 kPa.":
+    "为什么已识别的测点会显示零？连续三次读到 120 mV 即可触发识别，但即使电压升到 206 mV，曲线给出的压强仍为零。升至 207 mV 时，估算值才达到 2.1 kPa。",
+  "From voltage to resistance": "从电压反推阻值",
+  "For a positive input V in millivolts, the firmware rounds resistance R down to whole ohms. At 1650 mV the result is 6800 Ω. At zero volts the calculation is undefined, so the display above omits resistance.":
+    "输入电压 V 以毫伏为单位。电压大于零时，固件将计算出的阻值 R 向下取整到欧姆。代入 1650 mV，得到 6800 Ω。电压为零时无法反推阻值，演示中以短横线表示。",
+  "From force to pressure": "从受力估算压强",
+  "On the sensor curve, 7410 Ω corresponds to 250 gf and 6470 Ω to 300 gf. Linear interpolation at 6800 Ω gives a force F of about 282.45 gf. Rounding to tenths gives a pressure P of 21.9 kPa.":
+    "曲线上，7410 Ω 对应 250 克力，6470 Ω 对应 300 克力。对 6800 Ω 做线性插值，得到力 F 约为 282.45 克力。换算后保留一位小数，压强 P 为 21.9 kPa。",
+  "The conversion assumes uniform loading across a 12.7 mm diameter circle. The curve is an approximation from the manufacturer’s graph. The firmware caps the display at 154.8 kPa. Each pad still needs individual calibration.":
+    "换算假设直径 12.7 mm 的圆形区域均匀受力。固件采用的曲线近似取自厂商图表，显示上限为 154.8 kPa。每个测点仍需单独标定。",
+  "What gets recorded?": "读出器记录了什么？",
+  "Live readings over Bluetooth": "蓝牙实时读数",
+  "The reader aims to send a 20-byte Bluetooth Low Energy frame every 100 ms. It carries a format version, a channel mask, a sequence number and eight millivolt readings. A missing reading has a separate code, so the browser can distinguish it from a valid zero.":
+    "读出器以 100 ms 为目标间隔，通过低功耗蓝牙发送 20 字节的数据帧。每帧包含格式版本、通道掩码、序号和八路毫伏值。缺失读数有专用编码，网页能将其与有效的零值区分开。",
+  "The eight channels are sampled in sequence. Display updates, flash writes and network traffic can delay a frame.":
+    "八路信号依次采样。屏幕刷新、闪存写入和网络通信都可能使数据帧延迟。",
+  "One offline record per minute": "离线记录，每分钟一条",
+  "While powered, the reader stores each pad’s mean voltage once a minute. It counts zeros and skips missing readings. For example, 1600 mV, a missing sample and 1700 mV average to 1650 mV. Converting this mean to pressure cannot recover a brief peak.":
+    "只要保持供电，读出器就会每分钟记录各路的平均电压。零值计入平均，缺失值跳过。例如，三次读数为 1600 mV、缺失、1700 mV，均值是 1650 mV。由平均电压换算出的压强无法还原短时峰值。",
+  "Flash holds up to 40,320 rows, about 28 days of continuous recording. On reconnection the browser retrieves up to 64 rows at a time, stores them locally and can export them as CSV files in a ZIP archive.":
+    "闪存最多保存 40,320 条记录，约合连续运行 28 天。重连后，浏览器每批最多同步 64 条，保存在本机，并可将 CSV 文件打包为 ZIP 导出。",
+  "Checking the prototype on the bench.": "怎样在台架上验证？",
+  "To check the wiring, press pad 08, then load each pad separately. Only the corresponding voltage should rise appreciably. An active range of eight alone cannot confirm correct wiring. In particular, pads 07 and 08 connect to GPIO9 and GPIO8 in that order.":
+    "核对接线时，先按压 08 号，再逐点加载。每次应只有相应通道的电压明显上升。即使显示八路全部启用，也不能证明接线正确。尤其要核对 07、08 号分别连接 GPIO9、GPIO8。",
+  "For calibration, keep the contact area, position and dwell time fixed. Record the reference force and raw millivolts as the load rises and falls. These checks are for a bench prototype. Pressure estimates and demonstration thresholds should not guide treatment or adjustments to a medical device.":
+    "逐路标定时，固定压头位置、接触面积和停留时间，分别记录加载与卸载时的参考力和原始毫伏值。当前设备是台架原型，压强估算值和演示阈值不能用于决定治疗方案或调整医疗器具。",
+  "Read the v0.2 Technical Manual (PDF) →": "阅读 v0.2 技术手册（PDF）→",
   "Exploded view of a sensor face, conductive base and traces":
     "压感面、导电基座与走线的分层视图",
   "Enlarge the view of the sensor face, conductive base and traces":
     "放大查看压感面、导电基座与走线",
   "Signal path": "信号路径",
-  "Step 1, Contact pressure": "第 1 步，接触压力",
-  "Step 2, Flexible strip": "第 2 步，柔性传感带",
-  "Step 3, Signal acquisition": "第 3 步，信号采集",
-  "Step 4, Controller": "第 4 步，控制器",
-  "Step 5, Calibration": "第 5 步，标定",
-  "Step 6, BLE transfer": "第 6 步，低功耗蓝牙传输",
-  "Step 7, Interface": "第 7 步，应用界面",
-  "Step 8, Readings": "第 8 步，读数",
   "Previous step": "上一步",
   "Next step": "下一步",
-  "P sub i of t equals f sub i of s sub i of t":
-    "测点 i 在时刻 t 的压力估计值等于标定函数作用于该点的原始信号",
-  "Explore how each pressure sensor would translate a change in resistance to a reading.":
-    "了解各个压力传感器如何把电阻变化转化为读数。",
   "What we’ll test.": "如何验证？",
   "The 3D layout is complete. Next we’ll test the sensors, cut edges, wireless link and fit on simulated limbs and braces.":
     "三维布局已完成。下一步将在模拟肢体和支具上，测试传感器、裁切边缘、无线连接与贴合情况。",
@@ -548,11 +568,6 @@ const translations = {
     "假设佩戴者觉得支具边缘有一处夹得疼。适配师在模型上把 04 号测点对准那个位置，记下传感带的起点。旁边的 03 和 05 号测点可以用来对照。",
   "After a pad adjustment, the fitter would line up the strip again and repeat the same movement. Did the wearer feel a change? Did the pressure move toward 03 or 05? Keeping the two answers together would help the fitter decide where to look next.":
     "调整衬垫后，适配师会重新对齐传感带，并重复相同的动作。佩戴者的感受变了吗？压力有没有向 03 或 05 号测点转移？把两个答案放在一起，有助于判断下一步应检查哪里。",
-  "Why calibration depends on the curve.": "曲面为什么会影响标定？",
-  "A strip can bend before any test load touches it. To find out how much that matters, we plan to record a baseline on a flat surface and again on a curved fixture. We would keep the contact area and applied load the same for both trials.":
-    "即使还没有施加试验载荷，传感带也可能已经弯曲。为了弄清这会带来多大影响，我们计划分别在平面和弧形夹具上记录基线，让两次试验的接触面积和施加载荷保持一致。",
-  "We would then raise the load in steps and bring it back down. If a point gives two readings at the same load, the direction of the change matters. That difference, called hysteresis, belongs alongside the calibration curve.":
-    "接着逐级加载，再逐级卸载。如果同一测点在相同载荷下出现两个读数，说明读数与加载方向有关。这种差异称为迟滞，应该和标定曲线一起呈现。",
   "How would a blind test work?": "怎样做一次盲测？",
   "One team member would place a concealed load at a randomly chosen point on a socket model. Another would use the readings to identify the point and record a choice before seeing the answer.":
     "一名队员随机选择接受腔模型上的一个测点，在那里施加隐藏载荷。另一名队员只能根据读数判断位置，在揭晓答案前记录自己的选择。",

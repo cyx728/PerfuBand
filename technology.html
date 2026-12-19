@@ -6,7 +6,7 @@
     <title>PerfuBand — Technology</title>
     <meta
       name="description"
-      content="Explore how each pressure sensor would translate a change in resistance to a reading."
+      content="Follow eight FSR402 signals through the PerfuBand reader and try the voltage-to-pressure calculation in firmware v0.2."
     />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="assets/mark.svg?v=r4" />
@@ -29,11 +29,14 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
-    <link rel="stylesheet" href="experience.css?v=shared1" />
+    <link rel="stylesheet" href="experience.css?v=tm1" />
     <link rel="stylesheet" href="assets/katex/formulas.css?v=tex1" />
+    <link rel="stylesheet" href="technology.css?v=tm1" />
     <script src="site.js?v=shared1" defer></script>
-    <script src="language.js?v=shared1" defer></script>
+    <script src="language.js?v=tm1" defer></script>
     <script src="preferences.js?v=r4" defer></script>
+    <script src="assets/reader.js?v=tm1" defer></script>
+    <script src="technology.js?v=tm1" defer></script>
   </head>
   <body class="technology dark" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -124,70 +127,47 @@
             </figure>
             <div class="pipeline">
               <div class="nodes" role="group" aria-label="Signal path">
-                <button aria-pressed="true" aria-label="Step 1, Contact pressure">1</button
-                ><button aria-pressed="false" aria-label="Step 2, Flexible strip">2</button
-                ><button aria-pressed="false" aria-label="Step 3, Signal acquisition">3</button
-                ><button aria-pressed="false" aria-label="Step 4, Controller">4</button
-                ><button aria-pressed="false" aria-label="Step 5, Calibration">5</button
-                ><button aria-pressed="false" aria-label="Step 6, BLE transfer">6</button
-                ><button aria-pressed="false" aria-label="Step 7, Interface">7</button
-                ><button aria-pressed="false" aria-label="Step 8, Readings">8</button>
+                <button aria-pressed="true" aria-label="Step 1, Contact force">1</button>
+                <button aria-pressed="false" aria-label="Step 2, Eight signal lines">2</button>
+                <button aria-pressed="false" aria-label="Step 3, Voltage divider">3</button>
+                <button aria-pressed="false" aria-label="Step 4, Sequential sampling">4</button>
+                <button aria-pressed="false" aria-label="Step 5, Active range">5</button>
+                <button aria-pressed="false" aria-label="Step 6, Pressure estimate">6</button>
+                <button aria-pressed="false" aria-label="Step 7, On the reader">7</button>
+                <button aria-pressed="false" aria-label="Step 8, In the browser">8</button>
               </div>
               <div aria-live="polite">
                 <article>
-                  <h3>Contact pressure</h3>
-                  <p>
-                    A socket or brace presses against the body. The amount of pressure can change with
-                    posture, movement and fit.
-                  </p>
+                  <h3>Contact force</h3>
+                  <p>Each of the eight numbered pads contains a short-tail FSR402. When a brace or socket presses harder on a pad, its electrical resistance falls.</p>
                 </article>
                 <article hidden>
-                  <h3>Flexible strip</h3>
-                  <p>
-                    Up to eight numbered sensing points follow a narrow curve. Each one samples a separate
-                    location.
-                  </p>
+                  <h3>Eight signal lines</h3>
+                  <p>The pads share a 3.3 V supply on pin 01 of the ten-pin connector. Pins 03 through 10 return one signal per pad to the reader.</p>
                 </article>
                 <article hidden>
-                  <h3>Signal acquisition</h3>
-                  <p>
-                    A sensing layer would change resistance under load. The front end converts this change
-                    into a signal the controller can read.
-                  </p>
+                  <h3>Voltage divider</h3>
+                  <p>Each signal line connects to ground through its own 6.8 kΩ resistor. As the sensor resistance falls, the voltage at the junction rises.</p>
                 </article>
                 <article hidden>
-                  <h3>Controller</h3>
-                  <p>
-                    The ESP32-S3 SuperMini collects the channels and prepares each signal for processing.
-                  </p>
+                  <h3>Sequential sampling</h3>
+                  <p>The ESP32-S3 scans eight ADC1 inputs in sequence, aiming for one scan every 25 ms. On each input it discards the first reading, then averages six more and rounds to the nearest millivolt.</p>
                 </article>
                 <article hidden>
-                  <h3>Calibration</h3>
-                  <p>
-                    A calibration function for each point maps its signal to a pressure estimate. Reporting
-                    in kPa requires calibration of pressure and effective area.
-                  </p>
+                  <h3>Active range</h3>
+                  <p>A new pad qualifies after three consecutive readings of at least 120 mV. If pad 03 qualifies first, pads 01–03 stay active even after release. This also lets the reader work with a shorter strip.</p>
                 </article>
                 <article hidden>
-                  <h3>BLE transfer</h3>
-                  <p>
-                    The planned wireless link carries data from the controller to the interface. Continuous
-                    transmission will be tested for delays and lost data.
-                  </p>
+                  <h3>Pressure estimate</h3>
+                  <p>Firmware v0.2 converts millivolts back to resistance. It estimates force between two points on the FSR402 curve, then divides by the assumed contact area to estimate pressure.</p>
                 </article>
                 <article hidden>
-                  <h3>Interface</h3>
-                  <p>
-                    The proposed interface lets the user connect a device, check its status and choose
-                    active points. Processing and display would stay local where possible.
-                  </p>
+                  <h3>On the reader</h3>
+                  <p>The 128 × 64 OLED shows readings in mV or kPa. The indicator can compare a selected pad, the highest reading in CMP mode or the mean in MAP mode against a demonstration threshold.</p>
                 </article>
                 <article hidden>
-                  <h3>Readings</h3>
-                  <p>
-                    The interface would show changes over time, compare sessions and export records for
-                    review by rehabilitation professionals.
-                  </p>
+                  <h3>In the browser</h3>
+                  <p>The reader hosts a local control page on its Wi-Fi hotspot. The Bluetooth monitor on this site receives millivolts, calculates pressure and can retrieve records saved while disconnected.</p>
                 </article>
               </div>
               <div class="arrows">
@@ -205,70 +185,91 @@
           </div>
         </div>
       </section>
-      <section>
+      <section id="calibration">
         <div class="frame pad">
-          <h2>Interlocking electrodes.</h2>
-          <div class="columns">
-            <p class="lead">
-              The proposed sensor uses two sets of interlocking electrodes. Pressure changes the resistance of
-              the layer above them, creating a signal the circuit can read.
-            </p>
-            <p>The sensing material, circuit and packaging still need prototype testing.</p>
+          <h2>How much pressure does 1650 mV represent?</h2>
+          <p class="lead">At half the supply voltage, the sensor and pull-down resistances are equal. The firmware estimates 21.9 kPa. Move the slider to try another voltage.</p>
+          <div class="divider-demo">
+            <svg class="wiring" viewBox="0 0 320 230" role="img" aria-label="One FSR402 between 3.3 V and the ADC input, with a 6.8 kilohm resistor from the input to ground">
+              <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M102 32h36m-18 0v20m0 42v45m0 42v16m-14 0h28m-23 6h18m-13 6h8"/>
+                <rect x="111" y="52" width="18" height="42" rx="2"/>
+                <path d="M99 93l42-40m-9 1 9-1-1 9"/>
+                <rect x="111" y="139" width="18" height="42" rx="2"/>
+                <path stroke="var(--link)" d="M120 116h127m-8-7 8 7-8 7"/>
+              </g>
+              <g fill="currentColor" text-anchor="middle">
+                <text x="120" y="22">3.3 V</text>
+                <text x="56" y="79">FSR402</text>
+                <text x="56" y="166">6.8 kΩ</text>
+                <text x="279" y="122">ADC1</text>
+              </g>
+              <g fill="var(--link)">
+                <circle cx="120" cy="116" r="5"/>
+                <text id="node-mv" x="190" y="103" text-anchor="middle">1650 mV</text>
+              </g>
+            </svg>
+            <div class="simulator">
+              <div class="results">
+                <div>Sensor resistance<strong id="ohms">6800 Ω</strong></div>
+                <div>Estimated pressure<strong id="kpa">21.9 kPa</strong></div>
+              </div>
+              <label for="voltage">Simulated input <output id="mv" for="voltage">1650 mV</output></label>
+              <input id="voltage" type="range" min="0" max="3300" step="1" value="1650" />
+              <div class="presets" role="group" aria-label="Example voltages">
+                <button data-mv="206" aria-pressed="false">206 mV</button>
+                <button data-mv="207" aria-pressed="false">207 mV</button>
+                <button data-mv="1650" aria-pressed="true">1650 mV</button>
+              </div>
+            </div>
           </div>
-          <figure class="art landscape">
-            <img
-              src="assets/assembly.webp?v=r4"
-              alt="An exploded view of the case, battery, circuit board and sensor layers"
-              draggable="false"
-              loading="lazy"
-            /><button
-              class="expand"
-              aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
-              data-image="assembly"
-            >
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
-              </svg>
-            </button>
-          </figure>
+          <p class="note">Why can an active pad show zero? Three consecutive readings at 120 mV can activate it, but the force curve still gives zero at 206 mV. At 207 mV the estimate rises to 2.1 kPa.</p>
+          <div class="columns maths">
+            <div>
+              <h3>From voltage to resistance</h3>
+              <div class="equation">
+                <span data-tex="R = 6800\,\frac{3300-V}{V}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mn>6800</mn><mtext> </mtext><mfrac><mrow><mn>3300</mn><mo>−</mo><mi>V</mi></mrow><mi>V</mi></mfrac></mrow><annotation encoding="application/x-tex">R = 6800\,\frac{3300-V}{V}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord">6800</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3300</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span>
+              </div>
+              <p>For a positive input V in millivolts, the firmware rounds resistance R down to whole ohms. At 1650 mV the result is 6800 Ω. At zero volts the calculation is undefined, so the display above omits resistance.</p>
+            </div>
+            <div>
+              <h3>From force to pressure</h3>
+              <div class="equation">
+                <span data-tex="P = \frac{\mathrm{round}(0.77414\,F)}{10}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mn>0.77414</mn><mtext> </mtext><mi>F</mi><mo stretchy="false">)</mo></mrow><mn>10</mn></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{\mathrm{round}(0.77414\,F)}{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">round</span></span><span class="mopen">(</span><span class="mord">0.77414</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span>
+              </div>
+              <p>On the sensor curve, 7410 Ω corresponds to 250 gf and 6470 Ω to 300 gf. Linear interpolation at 6800 Ω gives a force F of about 282.45 gf. Rounding to tenths gives a pressure P of 21.9 kPa.</p>
+            </div>
+          </div>
+          <p class="note">The conversion assumes uniform loading across a 12.7 mm diameter circle. The curve is an approximation from the manufacturer’s graph. The firmware caps the display at 154.8 kPa. Each pad still needs individual calibration.</p>
         </div>
       </section>
-      <section class="mist" id="calibration">
+      <section class="mist" id="recording">
         <div class="frame pad">
-          <h2>Calibrated point by point.</h2>
-          <div class="equation" aria-label="P sub i of t equals f sub i of s sub i of t">
-            <span data-tex="P_i(t) = f_i(s_i(t))"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_i(t) = f_i(s_i(t))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">))</span></span></span></span></span></span>
-          </div>
+          <h2>What gets recorded?</h2>
           <div class="columns">
-            <p>
-              At time <span data-tex="t"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span>, the calibration function
-              <span data-tex="f_i"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> converts the raw signal
-              <span data-tex="s_i"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> into a pressure estimate
-              <span data-tex="P_i"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>. Reporting results in kilopascals (kPa) requires calibration of both pressure and effective
-              area.
-            </p>
-            <p>
-              Peak pressure, averages and time under load can guide a review. Only eight locations are
-              sampled. Any estimates between points must be labeled.
-            </p>
+            <div>
+              <h3>Live readings over Bluetooth</h3>
+              <p>The reader aims to send a 20-byte Bluetooth Low Energy frame every 100 ms. It carries a format version, a channel mask, a sequence number and eight millivolt readings. A missing reading has a separate code, so the browser can distinguish it from a valid zero.</p>
+              <p>The eight channels are sampled in sequence. Display updates, flash writes and network traffic can delay a frame.</p>
+              <a class="go" href="monitor.html">Open the live Bluetooth monitor →</a>
+            </div>
+            <div>
+              <h3>One offline record per minute</h3>
+              <p>While powered, the reader stores each pad’s mean voltage once a minute. It counts zeros and skips missing readings. For example, 1600 mV, a missing sample and 1700 mV average to 1650 mV. Converting this mean to pressure cannot recover a brief peak.</p>
+              <p>Flash holds up to 40,320 rows, about 28 days of continuous recording. On reconnection the browser retrieves up to 64 rows at a time, stores them locally and can export them as CSV files in a ZIP archive.</p>
+            </div>
           </div>
         </div>
       </section>
-      <section class="essay">
+      <section class="essay" id="verification">
         <div class="frame pad">
-          <h2>Why calibration depends on the curve.</h2>
+          <h2>Checking the prototype on the bench.</h2>
           <div>
-            <p>
-              A strip can bend before any test load touches it. To find out how much that matters, we plan
-              to record a baseline on a flat surface and again on a curved fixture. We would keep the
-              contact area and applied load the same for both trials.
-            </p>
-            <p>
-              We would then raise the load in steps and bring it back down. If a point gives two readings at
-              the same load, the direction of the change matters. That difference, called hysteresis,
-              belongs alongside the calibration curve.
-            </p>
+            <p>To check the wiring, press pad 08, then load each pad separately. Only the corresponding voltage should rise appreciably. An active range of eight alone cannot confirm correct wiring. In particular, pads 07 and 08 connect to GPIO9 and GPIO8 in that order.</p>
+            <p>For calibration, keep the contact area, position and dwell time fixed. Record the reference force and raw millivolts as the load rises and falls. These checks are for a bench prototype. Pressure estimates and demonstration thresholds should not guide treatment or adjustments to a medical device.</p>
           </div>
+          <a class="go manual-en" href="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.pdf">Read the v0.2 Technical Manual (PDF) →</a>
+          <a class="go manual-zh" href="assets/manuals/v0.2/PerfuBand-TM-ZH-Color-A5.pdf">Read the v0.2 Technical Manual (PDF) →</a>
         </div>
       </section>
     </main>

@@ -1,0 +1,106 @@
+html:lang(en) .manual-zh,
+html:lang(zh) .manual-en {
+  display: none;
+}
+.divider-demo {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: var(--gap);
+  margin-block: var(--gap);
+  padding: clamp(1.1rem, 3vw, 3rem);
+  background: var(--secondary-surface);
+  border-radius: 1.6rem;
+}
+.wiring {
+  width: min(100%, 24rem);
+  justify-self: center;
+  font-size: 17px;
+  font-weight: 500;
+}
+.simulator {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: var(--space);
+  margin-bottom: var(--space);
+  color: var(--muted);
+}
+.results strong {
+  display: block;
+  font-size: clamp(1.25rem, 2.45vw, 2.2rem);
+  letter-spacing: -0.025em;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+}
+#kpa, #mv {
+  color: var(--link);
+}
+.simulator label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+#voltage {
+  display: block;
+  margin: 0 0 0.5rem;
+  width: 100%;
+  height: 2.75rem;
+  accent-color: var(--link);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.presets {
+  display: flex;
+  gap: 0.5rem;
+}
+.presets button {
+  min-height: 2.75rem;
+  padding: 0.4rem clamp(0.6rem, 2vw, 1.5rem);
+  background: var(--contrast);
+  border-radius: 2rem;
+  font-weight: 500;
+}
+.presets [aria-pressed="true"] {
+  color: white;
+  background: var(--brand-blue);
+}
+.presets button:hover {
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+.chapters .maths {
+  border-block: 1px solid var(--divider);
+  padding-block: var(--gap);
+}
+.maths .equation {
+  font-size: clamp(1rem, 2.25vw, 1.85rem);
+  margin-block: var(--gap);
+}
+@media (max-width: 760px) {
+  .divider-demo {
+    grid-template-columns: 1fr;
+  }
+  .wiring {
+    width: min(100%, 18rem);
+  }
+  .maths .equation {
+    font-size: clamp(1.1rem, 5.75vw, 1.6rem);
+  }
+}
+@media (max-width: 480px) {
+  .results, .presets button {
+    font-size: clamp(0.78rem, 3.55vw, 1rem);
+  }
+  .results strong {
+    font-size: clamp(1rem, 5.25vw, 1.4rem);
+  }
+  .presets button {
+    flex: 1;
+    padding-inline: 0;
+  }
+}
