@@ -514,6 +514,8 @@ html:has(.chapters) {
 }
 .model-view h2 {
   position: absolute;
+  display: flex;
+  align-items: center;
   top: 5%;
   left: 4%;
   z-index: 1;
@@ -521,11 +523,47 @@ html:has(.chapters) {
   letter-spacing: -0.035em;
   pointer-events: none;
 }
+#model-help {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  margin-left: .08em;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  opacity: .72;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+}
+#model-help svg {
+  width: clamp(22px, .75em, 30px);
+  height: auto;
+}
+#model-help:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+#model-help:focus-visible { outline: 2px solid currentColor; }
+html:has(#model-help[aria-expanded="true"]) .chapter-controls {
+  visibility: hidden;
+}
+@media (min-width: 551px) and (max-width: 1150px) {
+  /* The modal and the heading can occupy the same space on narrow screens. */
+  .model-view:not(.expanded):has(#model-help[aria-expanded="true"]) iframe {
+    position: relative;
+    z-index: 2;
+  }
+}
 @media (max-width: 740px), (max-height: 590px) {
   .model-view h2 {
     top: 1.8%;
     line-height: 34px;
   }
+  #model-help { margin-block: -4px; }
 }
 @media (max-width: 550px) {
   .model-view {

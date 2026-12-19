@@ -187,17 +187,36 @@ function readerPanel(canvas, onChange) {
     const b = panel.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) panel.close();
   };
-  settings.onclick = () => {
+  let fromHeading = false;
+  function announcePanel() {
+    if (window !== parent) parent.postMessage({
+      kind: "pf-help-state", open: panel.open, restoreFocus: fromHeading
+    }, location.protocol === "file:" ? "*" : location.origin);
+  }
+  function openPanel(heading) {
+    if (panel.open) return;
+    fromHeading = heading;
     panel.showModal();
+    panel.scrollTop = 0;
+    $("#close-reader").focus({preventScroll: true});
     copy.drawImage(image,0,0);
-  };
+    announcePanel();
+  }
+  settings.onclick = () => openPanel(false);
+  panel.addEventListener("close", announcePanel);
+  window.addEventListener("message", ({source, data}) => {
+    if (source !== parent || data?.kind !== "pf-help") return;
+    if (data.open) openPanel(true);
+    else panel.close();
+  });
   function language(chinese) {
     zh = chinese;
-    settings.title = say("Reader settings and controls","读出器设置与按键说明");
+    settings.title = say("Buttons and controls","按键与操作说明");
     settings.setAttribute("aria-label",settings.title);
-    $("#reader-title").textContent = say("Reader simulator","读出器模拟")+" · v0.2";
+    $("#reader-title").textContent = settings.title;
+    $("#reader-off").textContent = say("Reassemble to use the buttons.","组装后可操作按键。");
     $("#close-reader").setAttribute("aria-label",say("Close","关闭"));
-    $("#turn-display").textContent = say("SW1 + SW2 · Rotate","双键旋转 90°");
+    $("#turn-display").textContent = say("SW1 + SW2 · Rotate display 90°","双键同按 · 屏幕旋转 90°");
     for (const button of chords) {
       button.title = say("Press both buttons · Rotate display 90°","双键同按 · 屏幕旋转 90°");
       button.setAttribute("aria-label",button.title);
@@ -218,6 +237,25 @@ function readerPanel(canvas, onChange) {
       const node = document.createElement(i === 1 || i === 2 ? "b" : "span");
       node.textContent = s;
       return node;
+    }));
+    const guide = zh ? [
+      ["按键","Q、W 对应 1、2 号键。点两键间隙可同时按下。"],
+      ["视角","拖动旋转，右键拖动或用手掌工具平移。"],
+      ["缩放","拖动滑杆缩放，点百分比恢复原始视图。"],
+      ["测点","点按测点或编号，切换模拟负载。"],
+      ["裁切","横跨条带划线。可撤销上一次裁切或全部还原。"]
+    ] : [
+      ["Keys","Use Q and W for 1 and 2. Tap the gap to press both."],
+      ["View","Drag to rotate. Right-drag or use the hand tool to pan."],
+      ["Zoom","Drag the slider. Tap the percentage to reset zoom and pan."],
+      ["Sensors","Tap a pad or its number to change the simulated load."],
+      ["Trim","Draw across the strip. Undo one cut or restore the strip."]
+    ];
+    $("#model-guide").replaceChildren(...guide.flatMap(([name, text]) => {
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = name;
+      dd.textContent = text;
+      return [dt, dd];
     }));
     monitor.setAttribute("aria-label",say("Simulated OLED","模拟屏幕")+" · "+description());
   }
@@ -248,11 +286,11 @@ function readerPanel(canvas, onChange) {
     if (monitor.hidden === value) monitor.hidden = !value;
     if (enabled === value) return;
     enabled = value;
-    settings.disabled = !value;
+    $("#turn-display").disabled = $("#limit").disabled = !value;
+    $("#reader-off").hidden = value;
     for (const b of sw) b.disabled = !value;
     for (const b of chords) b.disabled = !value;
-    if (!value) panel.close();
-    else {
+    if (value) {
       splashEnd = performance.now() + SPLASH_MS;
       paint(true);
     }

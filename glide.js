@@ -12,8 +12,19 @@
   const clamp = (i) => Math.max(0, Math.min(pages.length - 1, i));
   const viewer = document.querySelector(".model-view iframe");
   const panel = viewer.parentElement;
+  const help = document.querySelector("#model-help");
+  const viewerOrigin = location.protocol === "file:" ? "*" : location.origin;
+  let helpRequested = false;
+  function requestHelp() {
+    viewer.contentWindow.postMessage({kind: "pf-help", open: helpRequested}, viewerOrigin);
+  }
+  help.addEventListener("click", () => {
+    helpRequested = !helpRequested;
+    requestHelp();
+  });
   const blocked = () =>
     modal.open ||
+    helpRequested ||
     document.querySelector("nav.open") ||
     document.fullscreenElement ||
     panel.classList.contains("expanded");
@@ -230,8 +241,9 @@
   });
   function syncViewer() {
     const light = root.dataset.theme === "light";
-    const origin = location.protocol === "file:" ? "*" : location.origin;
-    viewer.contentWindow.postMessage({ kind: "pf-view", active: true, light, lang: root.lang }, origin);
+    help.title = root.lang === "zh-CN" ? "按键与操作说明" : "Buttons and controls";
+    help.setAttribute("aria-label", help.title);
+    viewer.contentWindow.postMessage({ kind: "pf-view", active: true, light, lang: root.lang }, viewerOrigin);
   }
   function attachViewer() {
     if (viewer.contentDocument) {
@@ -245,7 +257,15 @@
   addEventListener("message", (event) => {
     if (event.source !== viewer.contentWindow) return;
     // The model may finish decoding after the iframe's load event.
-    if (event.data?.kind === "pf-ready") syncViewer();
+    if (event.data?.kind === "pf-ready") {
+      syncViewer();
+      if (helpRequested) requestHelp();
+    }
+    if (event.data?.kind === "pf-help-state") {
+      helpRequested = event.data.open;
+      help.setAttribute("aria-expanded", String(helpRequested));
+      if (!helpRequested && event.data.restoreFocus) help.focus({preventScroll: true});
+    }
     // Mobile browsers without the Fullscreen API can still expand in-page.
     if (event.data?.kind === "pf-expand") panel.classList.toggle("expanded");
   });
