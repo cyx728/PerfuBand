@@ -29,13 +29,13 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css?v=8" />
+    <link rel="stylesheet" href="experience.css?v=chapters" />
     <script src="site.js" defer></script>
-    <script src="language.js?v=8" defer></script>
+    <script src="language.js?v=chapters" defer></script>
     <script src="preferences.js" defer></script>
     <script src="live.js?v=sea-glass" defer></script>
-    <script src="journey.js?v=interactive" defer></script>
-    <script src="glide.js?v=interactive" defer></script>
+    <script src="journey.js?v=chapters" defer></script>
+    <script src="glide.js?v=chapters" defer></script>
   </head>
   <body class="index dark" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -87,6 +87,23 @@
       </div>
     </header>
     <main id="main">
+      <div class="chapter-controls" role="navigation" aria-label="Page navigation">
+        <div class="chapter-nav">
+          <button aria-label="Overview"></button>
+          <button aria-label="Sensing points"></button>
+          <button aria-label="Reader"></button>
+          <button aria-label="Layers"></button>
+          <button aria-label="PerfuBand 3D model"></button>
+          <button aria-label="Highlights"></button>
+          <button aria-label="Locating pressure"></button>
+          <button aria-label="Before and after"></button>
+        </div>
+        <button class="down" aria-label="Next section">
+          <svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 9 7 7 7-7" />
+          </svg>
+        </button>
+      </div>
       <div class="journey">
         <div class="stage">
           <section class="launch">
@@ -134,22 +151,14 @@
               </p>
             </section>
           </div>
-          <div class="chapter-nav" role="group" aria-label="Product views">
-            <button aria-label="Overview" aria-current="step"></button>
-            <button aria-label="PerfuBand 3D model"></button>
-            <button aria-label="Sensing points"></button>
-            <button aria-label="Reader"></button>
-            <button aria-label="Layers"></button>
-          </div>
-          <button class="down" aria-label="Continue scrolling">
-            <svg class="i" width="27" height="27" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m5 9 7 7 7-7" />
-            </svg>
-          </button>
         </div>
         <div class="stops">
           <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
           <div class="model-view" id="interactive">
+            <h2>Explore in 3D.</h2>
             <iframe
               src="assets/perfuband-3d.html?v=sea-glass"
               title="PerfuBand 3D model"
@@ -158,9 +167,6 @@
               allowfullscreen
             ></iframe>
           </div>
-          <div></div>
-          <div></div>
-          <div></div>
         </div>
       </div>
       <section class="highlights charcoal pad">

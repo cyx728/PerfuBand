@@ -5,6 +5,8 @@
   const root = document.documentElement;
   const header = document.querySelector("header");
   const pages = [...document.querySelectorAll(".stops>div,.highlights,.question,.finale")];
+  const dots = [...document.querySelectorAll(".chapter-nav button")];
+  const nextButton = document.querySelector(".chapter-controls .down");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const modal = document.querySelector("dialog");
   const clamp = (i) => Math.max(0, Math.min(pages.length - 1, i));
@@ -16,6 +18,7 @@
     document.fullscreenElement ||
     panel.classList.contains("expanded");
   let stops = [],
+    current = -1,
     selected = 0,
     from = 0,
     tween = 0,
@@ -25,12 +28,23 @@
     const top = header.getBoundingClientRect().bottom;
     stops = pages.map((el) => Math.round(scrollY + el.getBoundingClientRect().top - top));
   }
-  function closest() {
-    return stops.reduce((a, y, i) => (Math.abs(y - scrollY) < Math.abs(stops[a] - scrollY) ? i : a), 0);
+  function closest(y = scrollY) {
+    return stops.reduce((a, stop, i) => (Math.abs(stop - y) < Math.abs(stops[a] - y) ? i : a), 0);
+  }
+  // Track the actual visible section for gestures, links and native scrolling.
+  function showProgress(i) {
+    if (i === current) return;
+    dots[current]?.removeAttribute("aria-current");
+    dots[i].setAttribute("aria-current", "step");
+    current = i;
+    const last = current === pages.length - 1;
+    nextButton.classList.toggle("back", last);
+    nextButton.setAttribute("aria-label", last ? "Back to top" : "Next section");
   }
   const stage = document.querySelector(".stage");
   function position(y) {
     window.scrollTo({ top: y, behavior: "instant" });
+    showProgress(closest(y));
     // Render at this frame's exact fraction, without waiting a second RAF
     // or quantizing the camera to whole document pixels.
     stage.dispatchEvent(new CustomEvent("chapterposition", { detail: y }));
@@ -234,16 +248,38 @@
     // Mobile browsers without the Fullscreen API can still expand in-page.
     if (event.data?.kind === "pf-expand") panel.classList.toggle("expanded");
   });
-  document
-    .querySelectorAll(".chapter-nav button")
-    .forEach((b, i) => b.addEventListener("click", () => seek(i)));
-  document.querySelector(".down").addEventListener("click", () => step(1));
+  dots.forEach((button, i) => button.addEventListener("click", () => seek(i)));
+  nextButton.addEventListener("click", () => {
+    const i = tween ? selected : closest();
+    seek(i === pages.length - 1 ? 0 : i + 1);
+  });
+  // A tap on the guided presentation advances one pose. The interactive
+  // viewer and the later sections are siblings, with their own click targets.
+  let tap;
+  stage.addEventListener("pointerdown", (e) => {
+    tap = null;
+    if (!e.isPrimary || e.button !== 0 || tween || blocked() || stage.inert) return;
+    if (e.target.closest("a,button,input,select,textarea,[contenteditable]")) return;
+    tap = { x: e.clientX, y: e.clientY };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+  });
+  stage.addEventListener("pointercancel", () => (tap = null));
+  stage.addEventListener("click", (e) => {
+    const start = tap;
+    tap = null;
+    if (!start || e.defaultPrevented || tween || blocked() || stage.inert) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !window.getSelection().isCollapsed) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) <= 8) step(1);
+  });
   document.querySelector(".signoff a[href='#top']")?.addEventListener("click", (e) => {
     e.preventDefault();
     seek(0);
   });
   function snap() {
-    if (tween || blocked()) return;
+    // A resize can fire scrollend before the new stop offsets are measured.
+    if (measureFrame || tween || blocked()) return;
     const best = closest();
     if (Math.abs(scrollY - stops[best]) > 0.75) seek(best);
     else selected = from = best;
@@ -251,16 +287,19 @@
   function reflow() {
     cancelAnimationFrame(measureFrame);
     measureFrame = requestAnimationFrame(() => {
+      measureFrame = 0;
       measure();
       land(selected);
     });
   }
   measure();
   selected = from = closest();
+  showProgress(selected);
   addEventListener(
     "scroll",
     () => {
-      if (tween) return;
+      if (measureFrame || tween) return;
+      showProgress(closest());
       clearTimeout(settleTimer);
       settleTimer = setTimeout(snap, 95);
     },

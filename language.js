@@ -388,8 +388,11 @@ const translations = {
     "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",
   "The lid lifts to reveal the board and battery. Each sensing pad sits above a conductive base.":
     "上盖下方是电路板和电池。每个测点的压感面下都有导电基座。",
-  "Product views": "产品视角",
-  "Continue scrolling": "向下浏览",
+  "Page navigation": "页面导航",
+  "Next section": "下一屏",
+  "Explore in 3D.": "探索 3D 模型",
+  "Locating pressure": "定位压力",
+  "Before and after": "调整前后",
   "Reader rotation": "旋转读出器",
   "Rotatable 63 mm reader":
     "可旋转查看的 63 毫米读出器",

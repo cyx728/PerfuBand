@@ -305,6 +305,14 @@ html:lang(zh) .launch h2 {
   scroll-padding-top: var(--bar);
   scroll-snap-type: y mandatory;
 }
+/* Focusing a header control must not re-snap the presentation behind it. */
+.index {
+  padding-top: var(--bar);
+}
+.index > header {
+  position: fixed;
+  inset: 0 0 auto;
+}
 .journey {
   display: grid;
   position: relative;
@@ -322,6 +330,9 @@ html:lang(zh) .launch h2 {
   height: var(--screen);
   background: var(--ground);
 }
+.stage:not([inert]) {
+  cursor: pointer;
+}
 .stops {
   pointer-events: none;
 }
@@ -336,11 +347,37 @@ html:lang(zh) .launch h2 {
 .stops > div {
   height: var(--screen);
 }
-/* A separate, opaque page between the opening and the guided camera views. */
+/* A separate interactive page follows the exploded view. */
 .model-view {
   position: relative;
   pointer-events: auto;
   background: var(--studio-light), var(--ground);
+}
+.model-view h2 {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  z-index: 1;
+  font-size: clamp(1.625rem, 2.9vw, 2.75rem);
+  line-height: 42px;
+  letter-spacing: -0.035em;
+  pointer-events: none;
+}
+@media (max-width: 740px), (max-height: 590px) {
+  .model-view h2 {
+    top: 1.8%;
+    font-size: 1.4rem;
+    line-height: 34px;
+  }
+}
+@media (max-width: 550px) {
+  .model-view {
+    padding-top: 3rem;
+  }
+  .model-view h2 {
+    top: 0.85rem;
+    left: 5vw;
+  }
 }
 .model-view iframe {
   color-scheme: normal;
@@ -410,49 +447,102 @@ html.overview:has(.model-view.expanded) {
   color: var(--muted);
   text-wrap: balance;
 }
-.chapter-nav {
-  position: absolute;
-  right: 1.4vw;
-  top: 50%;
+/* Keep the controls outside the fading stage and above the embedded viewer. */
+.chapter-controls {
+  --dot-space: clamp(24px, 3.65dvh, 32px);
+  position: fixed;
+  z-index: 5;
+  right: max(1.2vw, env(safe-area-inset-right));
+  top: calc(var(--bar) + var(--screen) / 2);
   transform: translateY(-50%);
+  width: 40px;
+}
+.chapter-nav {
   display: grid;
 }
-.chapter-nav button {
+.chapter-controls button {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2rem;
+  width: 100%;
+  height: var(--dot-space);
+  border-radius: 999px;
+}
+.chapter-controls button:focus-visible {
+  outline-offset: -2px;
 }
 .chapter-nav button:after {
   content: "";
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--fg);
-  opacity: 0.29;
+  background: color-mix(in srgb, var(--fg) 45%, var(--ground));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ground) 65%, transparent);
   transition:
     transform 0.25s,
-    opacity 0.25s;
+    background-color 0.25s;
 }
-.chapter-nav button[aria-current]:after,
-.chapter-nav button:hover:after {
-  opacity: 1;
-  transform: scale(1.28);
+.chapter-nav button[aria-current]:after {
+  transform: scale(1.45);
   background: var(--link);
 }
-.down {
-  position: absolute;
-  bottom: 1.2dvh;
-  left: calc(50% - 1.45rem);
-  display: grid;
-  place-items: center;
-  width: 2.9rem;
-  height: 2.9rem;
-  color: var(--muted);
-}
-.down:hover {
-  transform: translateY(3px);
+.chapter-controls .down {
+  height: calc(var(--dot-space) + 6px);
+  margin-top: 3px;
   color: var(--fg);
+}
+.down .i {
+  filter: drop-shadow(0 0 2px var(--ground));
+  transition: transform 0.25s;
+}
+.down.back .i {
+  transform: rotate(180deg);
+}
+.chapter-controls button:before {
+  content: attr(aria-label);
+  position: absolute;
+  right: 100%;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--contrast);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.chapter-controls button:focus-visible:before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .chapter-controls button:hover:before {
+    opacity: 1;
+  }
+  .chapter-nav button:not([aria-current]):hover:after {
+    background: var(--fg);
+    transform: scale(1.2);
+  }
+  .chapter-controls .down:hover {
+    color: var(--link);
+  }
+}
+@media (max-width: 900px), (max-height: 540px) {
+  .chapter-controls {
+    width: 30px;
+    right: env(safe-area-inset-right, 0px);
+    --dot-space: clamp(24px, 3.4dvh, 28px);
+  }
+  .chapter-nav button:after {
+    width: 6px;
+    height: 6px;
+  }
+}
+@media (max-height: 380px) {
+  .chapter-controls {
+    --dot-space: min(24px, calc((var(--screen) - 3.4rem) / 9));
+  }
 }
 .index .highlights,
 .index .question > .frame,
@@ -465,6 +555,15 @@ html.overview:has(.model-view.expanded) {
 }
 .index .rail {
   margin-top: 4dvh;
+  /* Fade the next card before its text passes under the fixed progress dots. */
+  --clearance: calc(1.2vw + 36px);
+  padding-right: max(var(--edge), var(--clearance) + 1rem);
+  mask-image: linear-gradient(to left, transparent var(--clearance), black calc(var(--clearance) + 1rem));
+}
+@media (max-width: 900px), (max-height: 540px) {
+  .index .rail {
+    --clearance: calc(23px + env(safe-area-inset-right, 0px));
+  }
 }
 .index .highlights h2 {
   font-size: calc(clamp(2rem, min(5.3vw, 7.6dvh), 5rem) * var(--heading-scale));
@@ -546,24 +645,6 @@ html.overview:has(.model-view.expanded) {
 @media (max-width: 720px) and (orientation: portrait) {
   .index .launch {
     padding-bottom: 6dvh;
-  }
-  .chapter-nav {
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    top: auto;
-    bottom: 1.6dvh;
-    display: flex;
-  }
-  .chapter-nav button {
-    width: 1.9rem;
-    height: 2.6rem;
-  }
-  .down {
-    bottom: 1.6dvh;
-    left: auto;
-    right: 5vw;
-    height: 2.6rem;
   }
   .studio canvas {
     width: min(132vw, 78dvh);
@@ -654,10 +735,6 @@ html.overview:has(.model-view.expanded) {
   .captions p {
     font-size: clamp(0.9rem, 2.65dvh, 1.16rem);
   }
-  .down {
-    height: 2.25rem;
-    bottom: 0.6dvh;
-  }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   .index .launch {
@@ -683,10 +760,6 @@ html.overview:has(.model-view.expanded) {
   }
   .captions section {
     padding: 4dvh 5vw 4dvh;
-  }
-  .down {
-    right: 1.3vw;
-    left: auto;
   }
   .index .tile {
     flex-basis: min(46vw, 63dvh);
@@ -835,7 +908,7 @@ html[data-theme="light"] .macro img {
   }
 }
 
-/* Seven fixed landing positions. Reader zoom can scroll inside a chapter. */
+/* Eight fixed landing positions. Reader zoom can scroll inside a chapter. */
 html.overview {
   scroll-snap-type: y mandatory;
   scroll-behavior: auto;

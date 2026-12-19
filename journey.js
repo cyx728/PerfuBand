@@ -10,12 +10,11 @@
   const studio = stage.querySelector(".studio");
   const canvas = studio.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const dots = Array.from(stage.querySelectorAll(".chapter-nav button"));
   const captions = Array.from(stage.querySelectorAll(".captions section"), (section) => ({
     heading: section.querySelector("h2"),
     copy: section.querySelector("p"),
   }));
-  const stops = Array.from(document.querySelectorAll(".stops > div"));
+  const firstStop = document.querySelector(".stops > div");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const saver = navigator.connection?.saveData;
   const portrait = matchMedia("(max-width:720px) and (orientation:portrait)");
@@ -24,12 +23,10 @@
   const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
   const limited = () => reduce.matches || saver;
   let height, fromWidth, fromY, toWidth, offset;
-  let page = 0,
-    target = 0,
+  let target = 0,
     shown = 0,
     wanted = 0,
     painted = -1,
-    active = 0,
     raf = 0;
   const decoded = new Map(),
     loading = new Set(),
@@ -247,15 +244,6 @@
       if (wanted && !decoded.size && !loading.size && !failed.has(wanted)) prime(wanted);
       paintNearest();
     }
-    const chapter = Math.round(page);
-    if (chapter !== active) {
-      active = chapter;
-      dots.forEach((button, i) => {
-        if (i === chapter) button.setAttribute("aria-current", "step");
-        else button.removeAttribute("aria-current");
-      });
-      launch.inert = chapter !== 0;
-    }
     const available = useGPU || (painted >= 0 && shown > 0);
     const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
@@ -287,14 +275,16 @@
     if (!raf) raf = requestAnimationFrame(draw);
   }
   function update(y = scrollY, immediate = false) {
-    const raw = clamp((y - offset) / height, 0, stops.length - 1);
-    page = Math.abs(raw - Math.round(raw)) * height < 1 ? Math.round(raw) : raw;
-    // The interactive page scrolls over the sticky stage. Change camera shots
-    // while the stage is faded out, leaving the later tour intervals intact.
-    stage.style.opacity = smooth(clamp((Math.abs(page - 1) - 0.25) / 0.75));
-    stage.inert = Math.round(page) === 1;
-    const next = page < 1 ? 0 : Math.max(1, page - 1);
-    if (next !== target || Math.round(page) !== active) {
+    // Keep all four camera poses continuous. The independent viewer then
+    // scrolls over the final exploded view without advancing the camera.
+    const lastPose = captions.length;
+    const raw = clamp((y - offset) / height, 0, lastPose + 1);
+    const page = Math.abs(raw - Math.round(raw)) * height < 1 ? Math.round(raw) : raw;
+    stage.style.opacity = 1 - smooth(clamp((page - lastPose) / 0.75));
+    stage.inert = page >= lastPose + 0.5;
+    launch.inert = page >= 0.5;
+    const next = Math.min(page, lastPose);
+    if (next !== target) {
       target = next;
       if (immediate) {
         cancelAnimationFrame(raf);
@@ -303,7 +293,7 @@
     }
   }
   function measure() {
-    const first = stops[0].getBoundingClientRect();
+    const first = firstStop.getBoundingClientRect();
     const hero = sweep.getBoundingClientRect();
     const box = stage.getBoundingClientRect();
     height = first.height;
