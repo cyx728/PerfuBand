@@ -120,10 +120,6 @@ html[data-theme="dark"] .quote {
 html[data-theme="dark"] #references li:target {
   background: #0e2a5e;
 }
-footer {
-  background: var(--ground);
-  color: var(--fg);
-}
 .signoff .brand,
 .sitemap a {
   color: var(--fg);
@@ -141,6 +137,17 @@ footer p,
 html[data-theme="light"] :is(.advance span, .signoff > a:last-child) {
   background: var(--contrast);
   color: var(--fg);
+}
+/* Keep each link in place when the current page changes. */
+#pages a[aria-current] {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .42em;
+}
+.sitemap a[aria-current] {
+  color: var(--link);
 }
 header,
 .navframe {
@@ -498,8 +505,7 @@ html:has(.chapters) {
 .stops > div,
 .index .highlights,
 .index .question,
-.index .finale,
-.index footer {
+.index .finale {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -1157,34 +1163,39 @@ html[data-theme="light"] .index .studio {
   margin: 0 -5%;
   object-fit: contain;
 }
-.index .finale footer,
-.chapters footer {
+/* The homepage keeps this same footer inside its last snap stop. */
+footer > .frame {
+  width: min(88%, 72rem);
+}
+footer {
+  background: var(--ground);
+  color: var(--fg);
   flex: none;
-  background: transparent;
   border-top: 1px solid var(--divider);
   text-align: left;
-  padding: 0 0 max(var(--space, 1.7dvh), env(safe-area-inset-bottom));
+  padding: 0 0 max(1.7dvh, env(safe-area-inset-bottom));
   scroll-snap-align: none;
   scroll-snap-stop: normal;
 }
-:is(.index, .chapters) .advance {
+footer .advance {
   font-size: clamp(1.36rem, min(2.9vw, 4.5dvh), 2.7rem);
-  padding-block: var(--gap, 2.8dvh);
+  padding-block: clamp(1rem, 2.8dvh, 2rem);
 }
-:is(.index, .chapters) .sitemap {
-  padding-block: var(--space, 1.95dvh);
+footer .sitemap {
+  padding-block: clamp(.85rem, 1.95dvh, 1.35rem);
   gap: 0.55rem 1.6rem;
   font-size: 0.9rem;
 }
-:is(.index, .chapters) .signoff {
-  margin-top: var(--space, 1.3dvh);
+footer .signoff {
+  margin-top: clamp(.65rem, 1.3dvh, 1rem);
 }
-:is(.index, .chapters) .signoff,
-:is(.index, .chapters) footer p {
+footer .signoff,
+footer p {
   font-size: 0.86rem;
 }
-:is(.index, .chapters) .signoff > a:last-child,
-:is(.index, .chapters) .advance span {
+footer .signoff > a:last-child,
+footer .advance span {
+  flex: none;
   width: 2.28rem;
   height: 2.28rem;
 }
@@ -1209,31 +1220,32 @@ html[data-theme="light"] .index .studio {
     margin-top: 0;
     font-size: 1.04rem;
   }
-  :is(.index, .chapters) .advance {
-    font-size: 1.4rem;
-    padding-block: var(--space, 1.35dvh);
+  footer .advance {
+    font-size: min(1.4rem, 5.5vw);
+    gap: .75rem;
+    padding-block: 1.35dvh;
   }
-  :is(.index, .chapters) .signoff,
-  :is(.index, .chapters) footer p {
+  footer .signoff,
+  footer p {
     font-size: 0.8rem;
     line-height: 1.4;
   }
-  :is(.index, .chapters) .sitemap {
+  footer .sitemap {
     font-size: 0.82rem;
     gap: 0.4rem 0.9rem;
-    padding-block: var(--space, 1.35dvh);
+    padding-block: 1.35dvh;
   }
-  :is(.index, .chapters) .signoff {
+  footer .signoff {
     gap: 0.4rem;
   }
-  :is(.index, .chapters) .signoff .brand {
+  footer .signoff .brand {
     display: none;
   }
-  :is(.index, .chapters) .signoff span {
+  footer .signoff span {
     order: 0;
     width: auto;
   }
-  :is(.index, .chapters) .signoff > a:last-child {
+  footer .signoff > a:last-child {
     width: 2rem;
     height: 2rem;
   }
@@ -1245,16 +1257,16 @@ html[data-theme="light"] .index .studio {
   .index .finale .lead {
     font-size: 0.93rem;
   }
-  .index .sitemap {
+  footer .sitemap {
     gap: 0.2rem 0.84rem;
   }
-  .index .advance {
-    font-size: 1.2rem;
+  footer .advance {
+    font-size: min(1.2rem, 5.5vw);
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   .index .finale > .frame {
-    padding-block: var(--space, 1.35dvh);
+    padding-block: 1.35dvh;
   }
   .index .finale .lead {
     font-size: 0.88rem;
@@ -1268,30 +1280,30 @@ html[data-theme="light"] .index .studio {
   .index .finale img {
     height: 35dvh;
   }
-  .index .advance {
+  footer .advance {
     font-size: 1.12rem;
     padding-block: 1dvh;
   }
-  .index .sitemap {
+  footer .sitemap {
     font-size: 0.78rem;
     padding-block: 1dvh;
     gap: 0.2rem 1rem;
   }
-  .index .signoff,
-  .index footer p {
+  footer .signoff,
+  footer p {
     font-size: 0.72rem;
     line-height: 1.18;
     margin: 0;
   }
-  .index .signoff {
+  footer .signoff {
     margin-top: 1dvh;
   }
-  .index .signoff span {
+  footer .signoff span {
     order: 0;
     width: auto;
   }
-  .index .signoff > a:last-child,
-  .index .advance span {
+  footer .signoff > a:last-child,
+  footer .advance span {
     width: 1.85rem;
     height: 1.85rem;
   }
