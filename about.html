@@ -30,9 +30,9 @@
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
     <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="team.css?v=1" />
+    <link rel="stylesheet" href="team.css?v=portraits2" />
     <script src="site.js?v=shared1" defer></script>
-    <script src="language.js?v=shared1" defer></script>
+    <script src="language.js?v=portraits2" defer></script>
     <script src="preferences.js?v=r4" defer></script>
   </head>
   <body class="about paper" id="top">
@@ -99,20 +99,18 @@
             and fitters to be able to point to the same spot inside a socket or brace.
           </p>
           <figure class="art landscape team-photo">
-            <!-- Replace the illustration with the group photo and update the alt text. -->
             <img
-              src="assets/team-photo.svg"
-              width="1600"
-              height="1000"
-              alt="Team photo placeholder for the four members of PerfuBand"
+              src="assets/team/team-v2.webp"
+              width="1536"
+              height="1024"
+              alt="PerfuBand team portrait with Jobs, Vivian, Lambert and Evelyn from left to right"
               draggable="false"
               fetchpriority="high"
-            /><button class="expand" aria-label="Enlarge the team photo" data-image="team">
+            /><button class="expand" aria-label="Enlarge the team photo" aria-haspopup="dialog" data-image="team">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+                <path id="zoom-photo" d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
               </svg>
             </button>
-            <figcaption>Team photo</figcaption>
           </figure>
         </div>
       </section>
@@ -196,28 +194,74 @@
       <section id="members">
         <div class="frame pad">
           <h2>Team members.</h2>
-          <p class="lead">Individual profiles are coming soon.</p>
+          <span class="sr" id="zoom-label">Enlarge portrait</span>
           <div class="members-grid">
-            <!-- Each article reserves a portrait, a name and a short biography. -->
-
             <article id="member-01">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3>Member 01</h3>
+              <figure class="art team-photo member-photo">
+                <img
+                  src="assets/team/hanting-wang-v2.webp"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Hanting (Jobs) Wang"
+                />
+                <button class="expand" data-image="member-01" aria-haspopup="dialog" aria-labelledby="zoom-label member-01-name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i i-zoom"><use href="#zoom-photo" /></svg>
+                </button>
+              </figure>
+              <h3 id="member-01-name" lang="en">Hanting Wang <span>Jobs</span></h3>
               <p class="member-bio"></p>
             </article>
             <article id="member-02">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3>Member 02</h3>
+              <figure class="art team-photo member-photo">
+                <img
+                  src="assets/team/yaxin-zhang-v2.webp"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Yaxin (Vivian) Zhang"
+                />
+                <button class="expand" data-image="member-02" aria-haspopup="dialog" aria-labelledby="zoom-label member-02-name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i i-zoom"><use href="#zoom-photo" /></svg>
+                </button>
+              </figure>
+              <h3 id="member-02-name" lang="en">Yaxin Zhang <span>Vivian</span></h3>
               <p class="member-bio"></p>
             </article>
             <article id="member-03">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3>Member 03</h3>
+              <figure class="art team-photo member-photo">
+                <img
+                  src="assets/team/yuxiang-chen-v2.webp"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Yuxiang (Lambert) Chen"
+                />
+                <button class="expand" data-image="member-03" aria-haspopup="dialog" aria-labelledby="zoom-label member-03-name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i i-zoom"><use href="#zoom-photo" /></svg>
+                </button>
+              </figure>
+              <h3 id="member-03-name" lang="en">Yuxiang Chen <span>Lambert</span></h3>
               <p class="member-bio"></p>
             </article>
             <article id="member-04">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3>Member 04</h3>
+              <figure class="art team-photo member-photo">
+                <img
+                  src="assets/team/yixuan-zhang-v2.webp"
+                  width="1024"
+                  height="1536"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Yixuan (Evelyn) Zhang"
+                />
+                <button class="expand" data-image="member-04" aria-haspopup="dialog" aria-labelledby="zoom-label member-04-name">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="i i-zoom"><use href="#zoom-photo" /></svg>
+                </button>
+              </figure>
+              <h3 id="member-04-name" lang="en">Yixuan Zhang <span>Evelyn</span></h3>
               <p class="member-bio"></p>
             </article>
           </div>
