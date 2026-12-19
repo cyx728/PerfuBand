@@ -419,6 +419,22 @@ const translations = {
   "Why we numbered the sensors.": "为什么要给测点编上号码？",
   "Team members.": "团队成员。",
   "Enlarge portrait": "放大查看个人照",
+  "I’m Lambert Chen, a student at Beijing 101 High School and an aspiring engineer driven by a fundamental question:":
+    "我是 Lambert Chen，就读于北京一〇一中学，立志成为一名工程师。有一个问题始终引导着我的探索：",
+  "How can we use technology to expand the limits of what people are able to do?":
+    "我们如何借助技术，拓展人的能力边界？",
+  "My interests span electrical engineering, computer science, mathematical modeling, and biomedical innovation. As the team leader and CTO of PerfuBand, I led the engineering process from initial concept to functional prototype. My work encompasses sensor integration, circuit and PCB design, mechanical engineering, 3D modeling, embedded firmware, prototype assembly, and experimental validation. I also developed our Bluetooth-enabled real-time monitoring system, interactive 3D product experience, and bilingual website, while coordinating the team’s overall technical direction.":
+    "我对电气工程、计算机科学、数学建模和生物医学创新都很感兴趣。作为 PerfuBand 的队长兼首席技术官，我带领团队将最初的构想做成了可运行的原型。我负责传感器集成、电路与印刷电路板（PCB）设计、机械结构设计、三维建模、嵌入式固件开发、原型组装和实验验证。我还开发了基于蓝牙的实时监测系统、交互式三维产品展示和双语网站，并统筹团队的整体技术方向。",
+  "Beyond PerfuBand, my ambition is to devote my career to developing accessible medical technologies that bridge the gap between scientific breakthroughs and everyday human needs.":
+    "在 PerfuBand 之外，我希望未来能致力于研发更多人用得起的医疗技术，让科学突破真正回应人们的日常需求。",
+  "I envision a world where physical limitations no longer dictate a person’s freedom, opportunities, or quality of life.":
+    "我期待有一天，身体上的限制不再决定一个人的自由、机遇和生活质量。",
+  "As PerfuBand’s Biomedical Research and Product Development Lead, I study how human tissue responds to pressure from braces and prosthetic sockets.":
+    "作为 PerfuBand 的生物医学研究与产品研发负责人，我关注支具或假肢接受腔与人体接触时，局部组织如何承受压力。",
+  "I combined principles of tissue biomechanics with flexible sensing technology to design a system for measuring and analyzing pressure at multiple points. By comparing readings along the strip, wearers and fitters can identify where pressure is concentrated and see how it shifts after an adjustment.":
+    "我将组织生物力学原理与柔性传感技术相结合，设计了多点压力监测与分析方案。通过比较传感带上不同测点的读数，佩戴者和适配师可以找出压力集中的位置，并观察调整后压力分布的变化。",
+  "I ranked first in my region in the biology track of the National Youth Talent Program and have earned multiple awards in international biology and chemistry competitions.":
+    "我曾在全国中学生英才计划中取得生物学科自治区第一名，并在国际生物学和化学竞赛中多次获奖。",
   "References and acknowledgments.": "参考资料与致谢。",
   "We thank the authors and organizations listed below. Though they are outside our team, their published work helped us understand the challenges of measuring pressure and informed the design of PerfuBand.": "感谢以下资料的作者和相关机构。虽然他们并非团队成员，但他们公开的研究和资料帮助我们理解了压力测量中的难点，为 PerfuBand 的设计提供了参考。",
   "PerfuBand — Team": "PerfuBand — 团队",
