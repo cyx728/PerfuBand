@@ -266,7 +266,7 @@ async function createContactRenderer() {
   if (!window.createPerfuBand && window.WebGL2RenderingContext && window.DecompressionStream) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = "live.js?v=r4";
+      script.src = "live.js?v=finish1";
       script.onload = script.onerror = resolve;
       document.head.append(script);
     });

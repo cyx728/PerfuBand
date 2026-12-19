@@ -25,6 +25,62 @@ async function loadAssembly() {
   return { layout, palette, bytes: await new Response(stream).arrayBuffer() };
 }
 
+// Maps use the unbent model's millimetres, so the finish stays attached
+// to each part during disassembly, rotation and strip deformation.
+function finishMaps(gl, uniform) {
+  function map(unit, name, image, repeat) {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.uniform1i(uniform(name), unit);
+    if (repeat) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, image);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  // Seeded grain, filtered at distance to keep moving highlights stable.
+  let seed = 127;
+  const grain = new Uint8Array(256 * 256);
+  for (let i = 0; i < grain.length; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    grain[i] = seed >>> 24;
+  }
+  map(2, "grainMap", grain, true);
+
+  // Screen-print on the lid. The connector's pin 01 is at the USB-C end.
+  const lid = document.createElement("canvas");
+  lid.width = 1008;
+  lid.height = 640;
+  const pen = lid.getContext("2d");
+  pen.scale(16, 16);
+  pen.translate(63, 20);
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.fillStyle = "#bfcbd5";
+  pen.font = "bold 1.62px Arial";
+  pen.fillText("USB-C", -19, -17.2);
+  pen.save();
+  pen.translate(-3.6, 0);
+  pen.rotate(Math.PI / 2);
+  pen.fillText("J1  /  10P", 0, 0);
+  pen.restore();
+  pen.font = "bold 1.38px Arial";
+  pen.fillText("01", -3.6, -11.43);
+  pen.fillText("10", -3.6, 11.43);
+  pen.fillStyle = "#8abeff";
+  pen.beginPath();
+  pen.moveTo(-1.05, -11.43);
+  pen.lineTo(-2.2, -12.05);
+  pen.lineTo(-2.2, -10.81);
+  pen.fill();
+  for (let i = 0; i < 10; i++) {
+    pen.fillRect(-1.95, -11.5 + 2.54 * i, .64, .14);
+  }
+  map(3, "lidPrint", lid, false);
+  gl.activeTexture(gl.TEXTURE0);
+}
+
 window.createPerfuBand = async (canvas) => {
   if (!window.WebGL2RenderingContext || !window.DecompressionStream) return null;
   const gl = canvas.getContext("webgl2", {
@@ -105,13 +161,25 @@ window.createPerfuBand = async (canvas) => {
   uniform vec2 selected;
   uniform vec4 colours[64];
   uniform float metal[64];
-  uniform sampler2D oled, stripMask;
+  uniform sampler2D oled, stripMask, grainMap, lidPrint;
   uniform vec3 indicator;
   uniform int displayMode;
   out vec4 result;
   float softbox(vec3 r,vec3 dir,float w){
     vec3 d=r-normalize(dir);
     return exp(-dot(d,d)/w);
+  }
+  float grain(vec2 uv){
+    return texture(grainMap,uv).r-.5;
+  }
+  float profile(float x,float width){
+    float t=x/width;
+    return exp(-t*t);
+  }
+  // Rounded rectangle signed distance in the R4 top plane.
+  float rimDistance(vec2 p,vec2 halfSize,float radius){
+    vec2 q=abs(p)-halfSize+radius;
+    return length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
   }
   void main(){
     // Mask in the flat, attached strip's millimetre coordinates so a drawn
@@ -125,7 +193,7 @@ window.createPerfuBand = async (canvas) => {
     vec3 n=normalize(N), v=normalize(V);
     if(dot(n,v)<0.)n=-n;
     vec3 r=reflect(-v,n);
-    float rim=pow(1.-max(dot(n,v),0.),3.);
+    float rim=pow(1.-clamp(dot(n,v),0.,1.),3.);
     vec3 base=colours[material].rgb;
     int k=int(colours[material].a);
     float top=max(0.,dot(n,normalize(vec3(-.55,-.45,1.))));
@@ -138,13 +206,38 @@ window.createPerfuBand = async (canvas) => {
     vec3 spec=vec3(.72,.84,1.)*(.38*silk+.36*key+.32*stripe+.34*rim);
     vec3 col=base*light+spec*(.09+.63*metal[material]);
     float alpha=1.;
+    vec2 fastener=vec2(min(abs(rest.x+6.),abs(rest.x+48.1)),abs(rest.y)-15.7);
+    vec2 cap=vec2(rest.x+53.5,abs(rest.y)-7.);
+    float aperture=rimDistance(rest.xy+vec2(31.5,1.22),vec2(11.45,5.96),1.15);
+    float padX=54.5+30.*clamp(round((rest.x-54.5)/30.),0.,7.);
+    float padR=length(vec2(rest.x-padX,rest.y));
+    // Reflected long panels and a narrow strip light, all fixed in the studio.
+    float panel=profile(r.x+.28*r.y-.32+.002*P.x,.34);
+    float line=profile(r.y-.4*r.x-.73,.11);
+    float glint=.50*panel+.55*line+.37*silk+.25*rim;
+    vec3 cold=vec3(.77,.88,1.);
     if(k==0){
-      float seam=1.-smoothstep(.06,.35,abs(rest.z-10.35));
-      col+=vec3(.077,.087,.10)*(.88*top+.22*side+.4*bounce)+spec*.19;
-      col*=1.-.55*seam*(1.-split);
-      vec2 b=abs(rest.xy+vec2(31.5,1.22));
-      float recess=1.-smoothstep(.1,1.75,max(b.x-10.9,b.y-5.8));
-      col*=1.-.50*recess;
+      // Fine-grained nylon with an occluded split line and bevel catches.
+      vec3 weight=n*n;
+      float sand=dot(weight,vec3(grain(rest.yz*.043),grain(rest.xz*.043),grain(rest.xy*.043)));
+      float coarse=grain((rest.xy+vec2(.36,.63)*rest.z)*.012);
+      float seam=abs(rest.z-10.35);
+      float perimeter=rimDistance(rest.xy+vec2(31.5,0.),vec2(31.5,20.),6.);
+      float face=smoothstep(16.8,17.48,rest.z);
+      float seat=length(fastener)-3.06;
+      float keyEdge=length(cap)-6.78;
+      float bevel=profile(perimeter+.42,.47)+.7*profile(aperture-.38,.28);
+      col=base*light+vec3(.061,.071,.086)*(.95*top+.24*side+.30*bounce)
+          +cold*(.105*glint+.09*rim+.022*coarse+.068*sand);
+      col+=cold*face*(.043+.064*panel)*bevel;
+      col*=1.-.68*profile(seam,.21)*(1.-split);
+      col+=cold*.045*profile(seam-.33,.11);
+      col*=1.-face*(.45*profile(max(0.,aperture),.5)+
+           (1.-split)*(.59*profile(max(seat,0.),.61)+.52*profile(max(keyEdge,0.),.64)));
+      if(rest.z>17.46){
+        vec4 mark=texture(lidPrint,vec2(1.+rest.x/63.,.5-rest.y/40.));
+        col=mix(col,mark.rgb,mark.a*.86);
+      }
       // Show light at the 0.5 mm aperture even when the recessed LED itself
       // is hidden by the side wall at an oblique viewing angle.
       if(displayMode==2 && rest.z>16.7) {
@@ -152,18 +245,61 @@ window.createPerfuBand = async (canvas) => {
         col+=indicator*(1.-smoothstep(.25,.55,d)+.18*(1.-smoothstep(.25,1.35,d)));
       }
     }else if(k==1||k==2||k==6){
-      col=mix(vec3(.48,.65,.87),base,.52)*light+spec*.44;
-      alpha=(k==1?.285:k==2?.73:.65)+rim*.28;
+      // Clear PET carrier, edge polish and pad contact shadows.
+      float gleam=profile(r.z+.17*r.x-.67,.09);
+      float edge=profile(abs(rest.y)-12.34,.1);
+      float sheen=.35*panel+.42*gleam+.32*rim;
+      col=mix(vec3(.40,.58,.79),base,.49)*light+cold*(.75*sheen+.16*edge);
+      col*=1.-(1.-split)*.45*profile(max(0.,padR-8.4),1.25);
+      alpha=(k==1?.235:k==2?.67:.61)+.15*sheen+.28*rim;
     }else if(k==3||k==13){
       col=displayMode==1?vec3(.02):base*1.28;
       if(k==13 && displayMode==2) col=indicator;
     }else if(k==4||k==5){
-      col=base*.7+spec*.046;
+      col=base*.72+spec*.046;
+      if(k==5)col+=cold*(.093*glint+.15*profile(aperture+.18,.17));
     }else if(k==7){
-      col=vec3(.96,.93,.84)*(.78+.21*top)+spec*.16;
-    }else if(k==8||k==9){
-      col=base*(light+.19)+spec*.22+vec3(.016,.044,.076);
-    }else if(k==11)col=base;
+      // The comb is printed silver, with directional reflections over carbon.
+      col=vec3(.87,.86,.80)*(.61+.18*top)+cold*(.28*glint+.1*grain(rest.xy*.024));
+    }else if(k==8||material==17||k==9){
+      float radius=length(cap);
+      float crown=profile(radius-5.82,.4);
+      float satin=grain((rest.xy+.54*rest.z)*.038);
+      col=base*(light+.075)+spec*.18+cold*(.085*glint+.065*satin+.085*crown);
+      if(part==2||part==3)col*=.68+.32*smoothstep(17.,19.4,rest.z);
+    }else if(k==11){
+      col=base;
+    }else if(metal[material]>.65){
+      // Brushed metal, circular machining on countersunk screw heads.
+      float radial=length(fastener);
+      bool screw=material==8 && rest.z>16.8;
+      vec2 uv=screw?vec2(radial*.11,0.):rest.xy*vec2(.0025,.087);
+      float brush=grain(uv);
+      float reflection=screw?abs(dot(normalize(fastener+.0001),normalize(v.xy+vec2(.3,.6)))):panel;
+      col=base*(.394+.255*top+.22*reflection+.18*brush)+cold*(.32*glint+.17*stripe);
+      if(screw){
+        col+=cold*(.25*profile(radial-2.67,.11)-.14*profile(radial-2.44,.1));
+      }
+    }else if(material==18){
+      // Axial resistor lacquer. The colour bands are separate mesh slots.
+      col=base*light+cold*(.24*profile(r.x+.3*r.z,.24)+.13*glint);
+    }else if(material==3||material==14){
+      // Solder mask and soft occlusion around the populated headers.
+      float pins=length(vec2(abs(rest.x+19.)-7.62,mod(rest.y+1.27-1.07,2.54)-1.27));
+      col=base*(light+.085)+cold*(.055*glint+.055*grain(rest.xy*.041));
+      if(material==3){
+        col*=1.-.48*profile(max(0.,pins-.87),.47);
+      }else if(rest.z<7.){
+        vec2 pin=vec2(rest.x+43.,mod(abs(rest.y)-7.+1.27,2.54)-1.27);
+        col*=1.-.54*profile(length(pin),1.2);
+        col*=1.-.59*profile(max(0.,rimDistance(cap,vec2(5.6),.6)),.82);
+      }
+    }else if(k==10||material==54||material==58){
+      col=base*light+cold*(.07*glint+.048*grain(rest.xy*.043));
+      col+=cold*.12*profile(padR-8.72,.15);
+    }else if(part==1||material==9||material==24||material==25){
+      col=base*(light+.045)+cold*(.16*glint+.10*rim);
+    }
     if(part==5 && displayMode==2){
       vec2 uv=(rest.xy+vec2(31.5,1.22))/vec2(21.74,-10.86)+.5;
       col=texture(oled,uv).rgb;
@@ -198,6 +334,7 @@ window.createPerfuBand = async (canvas) => {
   gl.uniform4fv(uniform("colours"), new Float32Array(palette.flatMap(([hex,kind]) =>
     [...hex.match(/../g).map(k=>parseInt(k,16)/255),kind])));
   gl.uniform1fv(uniform("metal"), new Float32Array(palette.map(row=>row[2])));
+  finishMaps(gl, uniform);
   const screenTexture=gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,screenTexture);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));

@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>PerfuBand · Interactive 3D</title>
+<link rel="icon" href="mark.svg">
 <style>
 :root{color-scheme:dark;--a:#90baff;--ink:#f5f5f7;--muted:#b1b2b8;--l:#ffffff24;--glass:#242426de;font:500 14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000;color:var(--ink)}
@@ -108,6 +109,7 @@ body>canvas.moving{cursor:move}
 .enlarged canvas{cursor:default}
 .light-dot{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 7px var(--led)}
 @media(min-aspect-ratio:6/5){
+ body:has(#connect[aria-pressed=true]) #monitor{left:auto;right:5%;transform:none}
  body:has(#home[aria-pressed=true]) #monitor,body:not(:has(nav [aria-pressed=true])) #monitor{left:4%;transform:none}
 }
 [data-sw]{touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none}
@@ -250,7 +252,7 @@ body:has(>canvas.moving) #projected{display:none}
 <script src="reader.js?v=chord3"></script>
 <script src="reader-panel.js?v=chord3"></script>
 <script src="inspection.js?v=autostrip1"></script>
-<script src="../live.js?v=autostrip1"></script>
+<script src="../live.js?v=finish1"></script>
 <script>
 (async()=>{
 'use strict'
@@ -351,7 +353,7 @@ function draw(v){
  pose(v.connect,2+detached*.55,9,124,.34,.84,95)
  pose(v.sense,last<0?0:54.5+15*last+detached,7,last<0?160:Math.max(115,65+30*last),.01,1.25,110)
  pose(v.trim,trimCentre,7,trimSpan/1.07,0,pi/2-.000001,0)
- pose(v.module,-31,10,102,.19,1.16,97)
+ pose(v.module,-31,10,102,.16,1.38,97)
  if(render.flat&&v.home){x=trimCentre+detached/2;span=trimSpan/1.07+detached}
  const view=render.inspect({
    focus:[x,z],aspect,span:span*1.07,orbit:orbiting()&&Math.abs(v.dx)>.01,yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
