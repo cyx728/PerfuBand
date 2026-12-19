@@ -3,23 +3,26 @@
   --soft: color-mix(in srgb, var(--fg) 7%, var(--ground));
   font-variant-numeric: tabular-nums;
 }
+html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
 #demo-strip {
+  height: var(--notice);
+  display: grid;
+  place-items: center;
   position: sticky;
   top: var(--bar);
   z-index: 5;
   text-align: center;
   font-size: .83rem;
   font-weight: 600;
-  padding: .38rem 1rem;
+  padding: 0 .5rem;
   background: #ffdf99;
   color: #492e00;
 }
-#welcome {
+#welcome > .frame {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   padding-block: clamp(3.6rem, 10vh, 8rem);
-  min-height: min(72svh, 45rem);
 }
 .intro { z-index: 1; }
 .monitor .kicker {
@@ -28,7 +31,6 @@
   font-weight: 600;
 }
 #welcome h1 {
-  font-size: clamp(3rem, 6.5vw, 5.5rem);
   letter-spacing: -.052em;
   margin: .22em 0 .33em;
 }
@@ -78,8 +80,7 @@
 }
 .monitor .outline { border: 1px solid var(--divider); }
 .monitor .outline:enabled:hover { background: var(--soft); border-color: var(--muted); }
-#live { padding-block: clamp(2rem, 5vh, 4rem) 2rem; }
-#live h1, #archive h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+#live > .frame { padding-block: clamp(2rem, 5vh, 4rem) 2rem; }
 #device-name { overflow-wrap: anywhere; }
 #device-name::before {
   content: "";
@@ -139,7 +140,7 @@
   width: var(--amount);
 }
 #points .idle { color: var(--muted); }
-#archive { border-top: 1px solid var(--divider); padding-block: 2.5rem 6rem; }
+#archive > .frame { padding-block: var(--pad); }
 .monitor .note, #empty, #sessions small {
   display: block;
   color: var(--muted);
@@ -186,8 +187,8 @@
   #sessions button:first-of-type { margin-left: 0; margin-right: auto; }
 }
 @media (max-width: 760px) {
-  .monitor main { width: 89%; }
-  #welcome {
+  .monitor .chapters > section > .frame { width: 89%; }
+  #welcome > .frame {
     display: flex;
     flex-direction: column;
     padding-block: 1.5rem 2.5rem;
@@ -196,20 +197,17 @@
   }
   .illustration { order: -1; margin-bottom: .75rem; }
   .illustration img { height: clamp(8rem, 24svh, 14rem); }
-  #welcome h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
   #connect { margin-top: 1.5rem; }
   #feedback:not(:empty) { text-align: left; }
   #offer { margin-top: .7rem; }
   .instruments { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-block: 1.2rem; }
-  #live { padding-block: 1.35rem; }
-  #live h1 { font-size: clamp(1.05rem, 5vw, 1.5rem); }
+  #live > .frame { padding-block: 1.35rem; }
   .monitor .outline { padding-inline: .9rem; font-size: .85rem; }
   #chart { flex: none; height: clamp(7rem, 19svh, 13rem); }
   #points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #points button { gap: .5em; font-size: .9rem; padding: .64em .55em; }
   .points-title { margin-bottom: .15rem; }
-  #archive { padding-block: 1.65rem 3rem; }
-  #archive h2 { font-size: 1.24rem; }
+  #archive > .frame { padding-block: 1.65rem 3rem; }
   #sessions li { gap: .4rem; }
   #sessions small, .monitor .note { font-size: .85rem; }
 }

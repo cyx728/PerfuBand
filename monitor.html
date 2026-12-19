@@ -28,9 +28,9 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css?v=8" />
-    <link rel="stylesheet" href="monitor.css?v=minutes1" />
+    <link rel="stylesheet" href="site.css?v=screen1" />
+    <link rel="stylesheet" href="experience.css?v=screen1" />
+    <link rel="stylesheet" href="monitor.css?v=screen1" />
     <script src="site.js" defer></script>
     <script src="language.js?v=minutes1" defer></script>
     <script src="preferences.js" defer></script>
@@ -88,128 +88,134 @@
       </div>
     </header>
     <div id="demo-strip" role="status" hidden>Simulation · All readings are generated</div>
-    <main id="main" class="frame">
+    <main id="main" class="chapters">
       <section id="welcome">
-        <div class="intro">
-          <p class="kicker">PerfuBand &nbsp; / &nbsp; Bluetooth LE</p>
-          <h1>Live monitor</h1>
-          <p class="explain">Connect your reader to see pressure and voltage at each of the eight points.</p>
-          <button id="connect" class="cta">
-            <svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 6l13 12-6 5V1l6 5L5 18"/>
-            </svg>
-            Connect via Bluetooth
-          </button>
-          <p id="feedback" role="status"></p>
-          <div id="offer">
-            <span>No reader available?</span>
-            <button class="simulate">Try a simulated device →</button>
+        <div class="frame">
+          <div class="intro">
+            <p class="kicker">PerfuBand &nbsp; / &nbsp; Bluetooth LE</p>
+            <h1>Live monitor</h1>
+            <p class="explain">Connect your reader to see pressure and voltage at each of the eight points.</p>
+            <button id="connect" class="cta">
+              <svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 6l13 12-6 5V1l6 5L5 18"/>
+              </svg>
+              Connect via Bluetooth
+            </button>
+            <p id="feedback" role="status"></p>
+            <div id="offer">
+              <span>No reader available?</span>
+              <button class="simulate">Try a simulated device →</button>
+            </div>
           </div>
+          <div class="illustration"><img src="assets/reader.webp" alt="" /></div>
         </div>
-        <div class="illustration"><img src="assets/reader.webp" alt="" /></div>
       </section>
       <section id="live" hidden>
-        <div class="split">
-          <h1 id="device-name"></h1>
-          <button id="stop" class="outline">Disconnect</button>
-        </div>
-        <p id="sync-status" class="note" role="status" hidden></p>
-        <div id="waiting" hidden>
-          <span role="status">Plug in the strip and press its last point.</span>
-          <button class="simulate">Try a simulated device →</button>
-        </div>
-        <div class="instruments">
-          <div class="plot">
-            <div class="split">
-              <p class="kicker"><span>Point</span> <span id="point"></span></p>
-              <div id="units">
-                <button aria-pressed="true">kPa</button>
-                <button aria-pressed="false">mV</button>
-              </div>
-            </div>
-            <div class="reading"><span id="current"></span> <small id="unit"></small></div>
-            <canvas id="chart" role="img" aria-label="Selected point over the last 30 seconds"></canvas>
-            <div class="split axis"><span>−30 s</span><span>−15 s</span><span>Now</span></div>
-          </div>
-          <div>
-            <div class="split points-title">
-              <h2>Sensor points</h2>
-              <span><span id="count"></span> <span>active</span></span>
-            </div>
-            <div id="points"></div>
-          </div>
-        </div>
-        <p class="note">Pressure is estimated. Press the farthest point to enable it and all preceding points until reset.</p>
-      </section>
-      <section id="archive">
-        <div class="split">
-          <h2>Session history</h2>
-          <button id="download" class="outline" disabled>
-            <svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/>
-            </svg>
-            Download all (.zip)
-          </button>
-        </div>
-        <p class="note">The reader saves one average per minute for about 28 days. Bluetooth syncs this log to this browser. Live sessions are stored separately.</p>
-        <p id="warning" role="alert"></p>
-        <div id="review" hidden>
+        <div class="frame">
           <div class="split">
-            <h3 id="review-name"></h3>
-            <button id="dismiss" class="outline">Close</button>
+            <h1 id="device-name"></h1>
+            <button id="stop" class="outline">Disconnect</button>
           </div>
-          <div id="review-meta" class="note"></div>
-          <div class="split review-controls">
-            <div>
-              <select id="review-point" aria-label="Sensor points"></select>
-              <select id="review-unit" aria-label="Unit"><option>kPa</option><option>mV</option></select>
+          <p id="sync-status" class="note" role="status" hidden></p>
+          <div id="waiting" hidden>
+            <span role="status">Plug in the strip and press its last point.</span>
+            <button class="simulate">Try a simulated device →</button>
+          </div>
+          <div class="instruments">
+            <div class="plot">
+              <div class="split">
+                <p class="kicker"><span>Point</span> <span id="point"></span></p>
+                <div id="units">
+                  <button aria-pressed="true">kPa</button>
+                  <button aria-pressed="false">mV</button>
+                </div>
+              </div>
+              <div class="reading"><span id="current"></span> <small id="unit"></small></div>
+              <canvas id="chart" role="img" aria-label="Selected point over the last 30 seconds"></canvas>
+              <div class="split axis"><span>−30 s</span><span>−15 s</span><span>Now</span></div>
             </div>
-            <strong id="review-value"></strong>
+            <div>
+              <div class="split points-title">
+                <h2>Sensor points</h2>
+                <span><span id="count"></span> <span>active</span></span>
+              </div>
+              <div id="points"></div>
+            </div>
           </div>
-          <canvas id="past" role="img" aria-label="Recorded values"></canvas>
-          <div class="split axis"><span id="begin"></span><span id="until"></span></div>
-          <input id="scrub" type="range" min="0" value="0" aria-label="Sample time" />
-          <div class="split note"><span id="moment"></span><span id="position"></span></div>
+          <p class="note">Pressure is estimated. Press the farthest point to enable it and all preceding points until reset.</p>
         </div>
-        <p id="empty">No recordings yet.</p>
-        <ul id="sessions"></ul>
+      </section>
+      <section class="mist" id="archive">
+        <div class="frame">
+          <div class="split">
+            <h2>Session history</h2>
+            <button id="download" class="outline" disabled>
+              <svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/>
+              </svg>
+              Download all (.zip)
+            </button>
+          </div>
+          <p class="note">The reader saves one average per minute for about 28 days. Bluetooth syncs this log to this browser. Live sessions are stored separately.</p>
+          <p id="warning" role="alert"></p>
+          <div id="review" hidden>
+            <div class="split">
+              <h3 id="review-name"></h3>
+              <button id="dismiss" class="outline">Close</button>
+            </div>
+            <div id="review-meta" class="note"></div>
+            <div class="split review-controls">
+              <div>
+                <select id="review-point" aria-label="Sensor points"></select>
+                <select id="review-unit" aria-label="Unit"><option>kPa</option><option>mV</option></select>
+              </div>
+              <strong id="review-value"></strong>
+            </div>
+            <canvas id="past" role="img" aria-label="Recorded values"></canvas>
+            <div class="split axis"><span id="begin"></span><span id="until"></span></div>
+            <input id="scrub" type="range" min="0" value="0" aria-label="Sample time" />
+            <div class="split note"><span id="moment"></span><span id="position"></span></div>
+          </div>
+          <p id="empty">No recordings yet.</p>
+          <ul id="sessions"></ul>
+        </div>
+        <footer>
+          <div class="frame">
+            <div class="sitemap">
+              <a href="index.html">Overview</a><a href="product.html">Design</a
+              ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+              ><a href="validation.html">Validation</a><a href="business.html">Business</a
+              ><a href="about.html">Team</a><a href="monitor.html" aria-current="page">Monitor</a><a href="about.html#references">References</a>
+            </div>
+            <p>
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+              yet to be evaluated.
+            </p>
+            <div class="signoff">
+              <a class="brand" href="index.html"
+                ><svg
+                  viewBox="0 0 38 32"
+                  width="32"
+                  height="28"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="3.7"
+                >
+                  <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+                  <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+                >PerfuBand</a
+              ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+              ><a href="#top" aria-label="Back to top"
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+                  <path d="m5 15 7-7 7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </footer>
       </section>
     </main>
-    <footer>
-      <div class="frame">
-        <div class="sitemap">
-          <a href="index.html">Overview</a><a href="product.html">Design</a
-          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
-          ><a href="validation.html">Validation</a><a href="business.html">Business</a
-          ><a href="about.html">Team</a><a href="monitor.html" aria-current="page">Monitor</a><a href="about.html#references">References</a>
-        </div>
-        <p>
-          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-          yet to be evaluated.
-        </p>
-        <div class="signoff">
-          <a class="brand" href="index.html"
-            ><svg
-              viewBox="0 0 38 32"
-              width="32"
-              height="28"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="3.7"
-            >
-              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
-              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
-            >PerfuBand</a
-          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
-          ><a href="#top" aria-label="Back to top"
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
-              <path d="m5 15 7-7 7 7" /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
     <dialog aria-labelledby="dialog-title">
       <div class="sheet">
         <button class="exit" aria-label="Close">

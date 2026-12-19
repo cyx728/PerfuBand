@@ -28,8 +28,8 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css?v=8" />
+    <link rel="stylesheet" href="site.css?v=screen1" />
+    <link rel="stylesheet" href="experience.css?v=screen1" />
     <script src="site.js" defer></script>
     <script src="language.js?v=8" defer></script>
     <script src="preferences.js" defer></script>
@@ -83,51 +83,55 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="story frame pad">
-        <h1>We’re the team<br />behind PerfuBand.</h1>
-        <p class="lead">
-          We’re a student team in the Conrad Challenge’s Health &amp; Nutrition category. We want wearers
-          and fitters to be able to point to the same spot inside a socket or brace.
-        </p>
-        <figure class="art landscape">
-          <img
-            src="assets/trim.webp"
-            alt="Cutting guides between numbered sensors on a clear strip"
-            draggable="false"
-            fetchpriority="high"
-          /><button
-            class="expand"
-            aria-label="Enlarge cutting guides between numbered sensors on a clear strip"
-            data-image="trim"
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-              <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
-            </svg>
-          </button>
-        </figure>
-      </section>
-      <section class="frame article">
-        <h2>Why we numbered<br />the sensors.</h2>
-        <div>
-          <p>
-            A socket or brace needs to support the body and stay in place. Posture, anatomy and changes in
-            residual limb volume can shift pressure. Sustained pressure in one spot can irritate the skin or
-            injure tissue.
+    <main id="main" class="chapters">
+      <section>
+        <div class="story frame pad">
+          <h1>We’re the team<br />behind PerfuBand.</h1>
+          <p class="lead">
+            We’re a student team in the Conrad Challenge’s Health &amp; Nutrition category. We want wearers
+            and fitters to be able to point to the same spot inside a socket or brace.
           </p>
-          <p>
-            Clinicians draw on experience, skin checks and the wearer’s feedback. These observations can
-            miss changes between visits. Pressure sensors can fill in some of the gaps, but their thickness
-            and placement can also change the fit being measured. <a href="#ref1">[1]</a>
-            <a href="#ref2">[2]</a>
-          </p>
-          <p>
-            A number gives the wearer and fitter a place to start. They can compare adjacent points and
-            return to the same spot after an adjustment.
-          </p>
+          <figure class="art landscape">
+            <img
+              src="assets/trim.webp"
+              alt="Cutting guides between numbered sensors on a clear strip"
+              draggable="false"
+              fetchpriority="high"
+            /><button
+              class="expand"
+              aria-label="Enlarge cutting guides between numbered sensors on a clear strip"
+              data-image="trim"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
         </div>
       </section>
-      <section class="charcoal">
+      <section class="mist">
+        <div class="frame article pad">
+          <h2>Why we numbered<br />the sensors.</h2>
+          <div>
+            <p>
+              A socket or brace needs to support the body and stay in place. Posture, anatomy and changes in
+              residual limb volume can shift pressure. Sustained pressure in one spot can irritate the skin or
+              injure tissue.
+            </p>
+            <p>
+              Clinicians draw on experience, skin checks and the wearer’s feedback. These observations can
+              miss changes between visits. Pressure sensors can fill in some of the gaps, but their thickness
+              and placement can also change the fit being measured. <a href="#ref1">[1]</a>
+              <a href="#ref2">[2]</a>
+            </p>
+            <p>
+              A number gives the wearer and fitter a place to start. They can compare adjacent points and
+              return to the same spot after an adjustment.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
         <div class="frame pad">
           <h2>Our design principles.</h2>
           <div class="values">
@@ -166,76 +170,78 @@
           </div>
         </div>
       </section>
-      <section class="frame pad" id="references">
-        <h2>References.</h2>
-        <ol>
-          <li id="ref1">
-            <a href="https://doi.org/10.1080/17434440.2023.2244418"
-              >Young, P. R., Hebert, J. S., Marasco, P. D., Carey, J. P., &amp; Schofield, J. S. (2023).
-              Advances in the measurement of prosthetic socket interface mechanics: A review of technology,
-              techniques, and a 20-year update. Expert Review of Medical Devices, 20(9), 729–739.</a
-            >
-          </li>
-          <li id="ref2">
-            <a href="https://www.sciencedirect.com/science/article/pii/S1350453321001090"
-              >Armitage, L., Turner, S., &amp; Sreenivasa, M. (2021). Human-device interface pressure
-              measurement in prosthetic, orthotic and exoskeleton applications: A systematic review. Medical
-              Engineering &amp; Physics, 97, 56–69.</a
-            >
-          </li>
-          <li id="ref3">
-            <a href="https://conrad.spacecenter.org/the-challenge/innovation-stage/"
-              >Conrad Challenge. Phase 2: Innovation Stage.</a
-            >
-          </li>
-          <li id="ref4">
-            <a href="https://www.luchsinger.it/contents/products/f-sockett-data-sheets.pdf"
-              >Tekscan. F-Socket: In-socket Prosthetics Analysis. Product data sheet (PDF).</a
-            >
-          </li>
-        </ol>
+      <section id="references">
+        <div class="frame pad">
+          <h2>References.</h2>
+          <ol>
+            <li id="ref1">
+              <a href="https://doi.org/10.1080/17434440.2023.2244418"
+                >Young, P. R., Hebert, J. S., Marasco, P. D., Carey, J. P., &amp; Schofield, J. S. (2023).
+                Advances in the measurement of prosthetic socket interface mechanics: A review of technology,
+                techniques, and a 20-year update. Expert Review of Medical Devices, 20(9), 729–739.</a
+              >
+            </li>
+            <li id="ref2">
+              <a href="https://www.sciencedirect.com/science/article/pii/S1350453321001090"
+                >Armitage, L., Turner, S., &amp; Sreenivasa, M. (2021). Human-device interface pressure
+                measurement in prosthetic, orthotic and exoskeleton applications: A systematic review. Medical
+                Engineering &amp; Physics, 97, 56–69.</a
+              >
+            </li>
+            <li id="ref3">
+              <a href="https://conrad.spacecenter.org/the-challenge/innovation-stage/"
+                >Conrad Challenge. Phase 2: Innovation Stage.</a
+              >
+            </li>
+            <li id="ref4">
+              <a href="https://www.luchsinger.it/contents/products/f-sockett-data-sheets.pdf"
+                >Tekscan. F-Socket: In-socket Prosthetics Analysis. Product data sheet (PDF).</a
+              >
+            </li>
+          </ol>
+        </div>
+        <footer>
+          <div class="frame">
+            <a class="advance" href="index.html"
+              >Discover PerfuBand<span
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+            ></a>
+            <div class="sitemap">
+              <a href="index.html">Overview</a><a href="product.html">Design</a
+              ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+              ><a href="validation.html">Validation</a><a href="business.html">Business</a
+              ><a href="about.html" aria-current="page">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
+            </div>
+            <p>
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+              yet to be evaluated.
+            </p>
+            <div class="signoff">
+              <a class="brand" href="index.html"
+                ><svg
+                  viewBox="0 0 38 32"
+                  width="32"
+                  height="28"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="3.7"
+                >
+                  <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+                  <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+                >PerfuBand</a
+              ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+              ><a href="#top" aria-label="Back to top"
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+                  <path d="m5 15 7-7 7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </footer>
       </section>
     </main>
-    <footer>
-      <div class="frame">
-        <a class="advance" href="index.html"
-          >Discover PerfuBand<span
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
-              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
-        ></a>
-        <div class="sitemap">
-          <a href="index.html">Overview</a><a href="product.html">Design</a
-          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
-          ><a href="validation.html">Validation</a><a href="business.html">Business</a
-          ><a href="about.html" aria-current="page">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
-        </div>
-        <p>
-          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-          yet to be evaluated.
-        </p>
-        <div class="signoff">
-          <a class="brand" href="index.html"
-            ><svg
-              viewBox="0 0 38 32"
-              width="32"
-              height="28"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="3.7"
-            >
-              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
-              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
-            >PerfuBand</a
-          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
-          ><a href="#top" aria-label="Back to top"
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
-              <path d="m5 15 7-7 7 7" /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
     <dialog aria-labelledby="dialog-title">
       <div class="sheet">
         <button class="exit" aria-label="Close">

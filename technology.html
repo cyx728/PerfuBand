@@ -28,8 +28,8 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css?v=8" />
+    <link rel="stylesheet" href="site.css?v=screen1" />
+    <link rel="stylesheet" href="experience.css?v=screen1" />
     <script src="site.js" defer></script>
     <script src="language.js?v=8" defer></script>
     <script src="preferences.js" defer></script>
@@ -83,17 +83,19 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="macro frame pad">
-        <h1>From contact<br />to a reading.</h1>
-        <img
-          src="assets/cell.webp"
-          alt="Individual sensing points and their gold traces"
-          draggable="false"
-          fetchpriority="high"
-        />
+    <main id="main" class="chapters">
+      <section>
+        <div class="macro frame pad">
+          <h1>From contact<br />to a reading.</h1>
+          <img
+            src="assets/cell.webp"
+            alt="Individual sensing points and their gold traces"
+            draggable="false"
+            fetchpriority="high"
+          />
+        </div>
       </section>
-      <section class="science charcoal">
+      <section class="science mist">
         <div class="frame pad">
           <h2>Follow the signal.</h2>
           <div class="circuit">
@@ -196,31 +198,33 @@
           </div>
         </div>
       </section>
-      <section class="frame pad">
-        <h2>Interlocking electrodes.</h2>
-        <div class="columns">
-          <p class="lead">
-            The proposed sensor uses two sets of interlocking electrodes. Pressure changes the resistance of
-            the layer above them, creating a signal the circuit can read.
-          </p>
-          <p>The sensing material, circuit and packaging still need prototype testing.</p>
+      <section>
+        <div class="frame pad">
+          <h2>Interlocking electrodes.</h2>
+          <div class="columns">
+            <p class="lead">
+              The proposed sensor uses two sets of interlocking electrodes. Pressure changes the resistance of
+              the layer above them, creating a signal the circuit can read.
+            </p>
+            <p>The sensing material, circuit and packaging still need prototype testing.</p>
+          </div>
+          <figure class="art landscape">
+            <img
+              src="assets/assembly.webp"
+              alt="An exploded view of the case, battery, circuit board and sensor layers"
+              draggable="false"
+              loading="lazy"
+            /><button
+              class="expand"
+              aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
+              data-image="assembly"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
         </div>
-        <figure class="art landscape">
-          <img
-            src="assets/assembly.webp"
-            alt="An exploded view of the case, battery, circuit board and sensor layers"
-            draggable="false"
-            loading="lazy"
-          /><button
-            class="expand"
-            aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
-            data-image="assembly"
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-              <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
-            </svg>
-          </button>
-        </figure>
       </section>
       <section class="mist">
         <div class="frame pad">
@@ -242,7 +246,7 @@
           </div>
         </div>
       </section>
-      <section class="essay mist">
+      <section class="essay">
         <div class="frame pad">
           <h2>Why calibration depends on the curve.</h2>
           <div>
@@ -258,48 +262,48 @@
             </p>
           </div>
         </div>
+        <footer>
+          <div class="frame">
+            <a class="advance" href="validation.html"
+              >See the test plan<span
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+            ></a>
+            <div class="sitemap">
+              <a href="index.html">Overview</a><a href="product.html">Design</a
+              ><a href="usage.html">How to Use</a><a href="technology.html" aria-current="page">Technology</a
+              ><a href="validation.html">Validation</a><a href="business.html">Business</a
+              ><a href="about.html">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
+            </div>
+            <p>
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+              yet to be evaluated.
+            </p>
+            <div class="signoff">
+              <a class="brand" href="index.html"
+                ><svg
+                  viewBox="0 0 38 32"
+                  width="32"
+                  height="28"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="3.7"
+                >
+                  <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+                  <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+                >PerfuBand</a
+              ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+              ><a href="#top" aria-label="Back to top"
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+                  <path d="m5 15 7-7 7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </footer>
       </section>
     </main>
-    <footer>
-      <div class="frame">
-        <a class="advance" href="validation.html"
-          >See the test plan<span
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
-              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
-        ></a>
-        <div class="sitemap">
-          <a href="index.html">Overview</a><a href="product.html">Design</a
-          ><a href="usage.html">How to Use</a><a href="technology.html" aria-current="page">Technology</a
-          ><a href="validation.html">Validation</a><a href="business.html">Business</a
-          ><a href="about.html">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
-        </div>
-        <p>
-          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-          yet to be evaluated.
-        </p>
-        <div class="signoff">
-          <a class="brand" href="index.html"
-            ><svg
-              viewBox="0 0 38 32"
-              width="32"
-              height="28"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="3.7"
-            >
-              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
-              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
-            >PerfuBand</a
-          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
-          ><a href="#top" aria-label="Back to top"
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
-              <path d="m5 15 7-7 7 7" /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
     <dialog aria-labelledby="dialog-title">
       <div class="sheet">
         <button class="exit" aria-label="Close">

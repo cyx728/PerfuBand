@@ -25,8 +25,8 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="experience.css?v=8" />
+    <link rel="stylesheet" href="site.css?v=screen1" />
+    <link rel="stylesheet" href="experience.css?v=screen1" />
     <script src="site.js" defer></script>
     <script src="language.js?v=8" defer></script>
     <script src="preferences.js" defer></script>
@@ -80,48 +80,50 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="design-intro frame pad">
-        <h1>Flexible by design.</h1>
-        <p class="lead">
-          Eight sensors follow the curve of a socket. A single reader collects their signals.
-        </p>
-        <div class="diagram">
-          <img
-            src="assets/demo.webp"
-            alt="Top view of the controller and all eight sensors"
-            draggable="false"
-            fetchpriority="high"
-          />
-          <div class="pins">
-            <button aria-pressed="true" aria-label="Reader">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
-                <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><button aria-pressed="false" aria-label="Cut marks">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
-                <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><button aria-pressed="false" aria-label="Sensing points">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
-                <path d="M5 12h14M12 5v14" />
-              </svg>
-            </button>
+    <main id="main" class="chapters">
+      <section>
+        <div class="design-intro frame pad">
+          <h1>Flexible by design.</h1>
+          <p class="lead">
+            Eight sensors follow the curve of a socket. A single reader collects their signals.
+          </p>
+          <div class="diagram">
+            <img
+              src="assets/demo.webp"
+              alt="Top view of the controller and all eight sensors"
+              draggable="false"
+              fetchpriority="high"
+            />
+            <div class="pins">
+              <button aria-pressed="true" aria-label="Reader">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                  <path d="M5 12h14M12 5v14" />
+                </svg></button
+              ><button aria-pressed="false" aria-label="Cut marks">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                  <path d="M5 12h14M12 5v14" />
+                </svg></button
+              ><button aria-pressed="false" aria-label="Sensing points">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="callouts" aria-live="polite">
+            <p>
+              <b>Reusable reader.</b> A separate case keeps rigid components away from high-pressure areas.
+            </p>
+            <p hidden>
+              <b>Cut marks.</b> Shorten the far end at a marked gap to keep the points nearest the reader.
+            </p>
+            <p hidden>
+              <b>Independent sensing points.</b> Gold traces connect each contact to its own channel.
+            </p>
           </div>
         </div>
-        <div class="callouts" aria-live="polite">
-          <p>
-            <b>Reusable reader.</b> A separate case keeps rigid components away from high-pressure areas.
-          </p>
-          <p hidden>
-            <b>Cut marks.</b> Shorten the far end at a marked gap to keep the points nearest the reader.
-          </p>
-          <p hidden>
-            <b>Independent sensing points.</b> Gold traces connect each contact to its own channel.
-          </p>
-        </div>
       </section>
-      <section class="turn night" id="reader">
+      <section class="turn mist" id="reader">
         <div class="frame pad">
           <h2>Inside the reader.</h2>
           <p class="lead">
@@ -131,95 +133,97 @@
           <div class="spin-host"></div>
         </div>
       </section>
-      <section class="frame pad">
-        <h2>Layer by layer.</h2>
-        <figure class="art landscape">
-          <img
-            src="assets/assembly.webp"
-            alt="An exploded view of the case, battery, circuit board and sensor layers"
-            draggable="false"
-            loading="lazy"
-          /><button
-            class="expand"
-            aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
-            data-image="assembly"
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-              <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
-            </svg>
-          </button>
-        </figure>
-        <div class="columns">
-          <p class="lead">The strip can be replaced separately. The reader stays in use.</p>
-          <div class="accordion">
-            <details open>
-              <summary>
-                Sensor layout<svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  class="i i-plus"
-                >
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-              </summary>
-              <p>
-                A flexible linear array follows narrow or curved contact areas. Marked gaps allow the same
-                strip to fit different lengths.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Data acquisition<svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  class="i i-plus"
-                >
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-              </summary>
-              <p>
-                The front end conditions the electrical signals for the ESP32-S3 SuperMini. The circuit and
-                each channel’s calibration still need bench testing.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Wireless interface<svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  class="i i-plus"
-                >
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-              </summary>
-              <p>
-                The proposed interface lets a fitter select points, record changes and compare sessions.
-                Processing readings locally would limit transfers of sensitive data.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Service and cost<svg
-                  viewBox="0 0 24 24"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  class="i i-plus"
-                >
-                  <path d="M5 12h14M12 5v14" />
-                </svg>
-              </summary>
-              <p>
-                Separating the module and strip simplifies replacement. Bench trials will compare cost and
-                performance with single sensors and fixed arrays.
-              </p>
-            </details>
+      <section>
+        <div class="frame pad">
+          <h2>Layer by layer.</h2>
+          <figure class="art landscape">
+            <img
+              src="assets/assembly.webp"
+              alt="An exploded view of the case, battery, circuit board and sensor layers"
+              draggable="false"
+              loading="lazy"
+            /><button
+              class="expand"
+              aria-label="Enlarge an exploded view of the case, battery, circuit board and sensor layers"
+              data-image="assembly"
+            >
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+              </svg>
+            </button>
+          </figure>
+          <div class="columns">
+            <p class="lead">The strip can be replaced separately. The reader stays in use.</p>
+            <div class="accordion">
+              <details open>
+                <summary>
+                  Sensor layout<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  A flexible linear array follows narrow or curved contact areas. Marked gaps allow the same
+                  strip to fit different lengths.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Data acquisition<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  The front end conditions the electrical signals for the ESP32-S3 SuperMini. The circuit and
+                  each channel’s calibration still need bench testing.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Wireless interface<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  The proposed interface lets a fitter select points, record changes and compare sessions.
+                  Processing readings locally would limit transfers of sensitive data.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Service and cost<svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    class="i i-plus"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </summary>
+                <p>
+                  Separating the module and strip simplifies replacement. Bench trials will compare cost and
+                  performance with single sensors and fixed arrays.
+                </p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -239,48 +243,48 @@
             </p>
           </div>
         </div>
+        <footer>
+          <div class="frame">
+            <a class="advance" href="usage.html"
+              >See a fitting review<span
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
+            ></a>
+            <div class="sitemap">
+              <a href="index.html">Overview</a><a href="product.html" aria-current="page">Design</a
+              ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
+              ><a href="validation.html">Validation</a><a href="business.html">Business</a
+              ><a href="about.html">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
+            </div>
+            <p>
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
+              yet to be evaluated.
+            </p>
+            <div class="signoff">
+              <a class="brand" href="index.html"
+                ><svg
+                  viewBox="0 0 38 32"
+                  width="32"
+                  height="28"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="3.7"
+                >
+                  <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
+                  <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
+                >PerfuBand</a
+              ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
+              ><a href="#top" aria-label="Back to top"
+                ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
+                  <path d="m5 15 7-7 7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </footer>
       </section>
     </main>
-    <footer>
-      <div class="frame">
-        <a class="advance" href="usage.html"
-          >See a fitting review<span
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-right">
-              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></span
-        ></a>
-        <div class="sitemap">
-          <a href="index.html">Overview</a><a href="product.html" aria-current="page">Design</a
-          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
-          ><a href="validation.html">Validation</a><a href="business.html">Business</a
-          ><a href="about.html">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
-        </div>
-        <p>
-          PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-          yet to be evaluated.
-        </p>
-        <div class="signoff">
-          <a class="brand" href="index.html"
-            ><svg
-              viewBox="0 0 38 32"
-              width="32"
-              height="28"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-width="3.7"
-            >
-              <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14" />
-              <path d="M3 25c9 0 10-13 15-13 6 0 7 13 17 13" /></svg
-            >PerfuBand</a
-          ><span>Conrad Challenge &nbsp;·&nbsp; Health &amp; Nutrition</span
-          ><a href="#top" aria-label="Back to top"
-            ><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-up">
-              <path d="m5 15 7-7 7 7" /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
     <dialog aria-labelledby="dialog-title">
       <div class="sheet">
         <button class="exit" aria-label="Close">
