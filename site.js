@@ -395,7 +395,7 @@ $(".nav-contact").onclick = () => {
   openSheet(`<div class="contact">
     <h2 id="dialog-title">Contact us</h2>
     <div class="contact-orbit" tabindex="0" role="group" aria-label="PerfuBand 3D model" aria-describedby="orbit-hint">
-      <img src="assets/tide.webp?v=r4" width="3000" height="1200" draggable="false"
+      <img src="assets/gloss-wide.webp" width="3000" height="1200" draggable="false"
         alt="A flexible eight-point strip curves to the right of the black PerfuBand reader">
     </div>
     <div class="spin-control">
