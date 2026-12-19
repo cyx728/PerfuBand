@@ -28,16 +28,23 @@
     grid.style.height = Math.max(...ends) - gap + "px";
     grid.classList.add("arranged");
   }
-  arrange();
+  function selectFilter(kind) {
+    grid.dataset.filter = kind;
+    for (const button of filters) button.setAttribute("aria-pressed", button.value === kind);
+    cards = all.filter((card) => {
+      card.hidden = !!kind && kind !== card.dataset.kind;
+      return !card.hidden;
+    });
+    arrange();
+  }
+  selectFilter(filters.find(button => button.value === location.hash.slice(1))?.value || "");
   new ResizeObserver(arrange).observe(grid);
   for (const filter of filters) {
     filter.onclick = () => {
-      for (const button of filters) button.setAttribute("aria-pressed", filter === button);
-      cards = all.filter((card) => {
-        card.hidden = !!filter.value && filter.value !== card.dataset.kind;
-        return !card.hidden;
-      });
-      arrange();
+      selectFilter(filter.value);
+      const url = new URL(location.href);
+      url.hash = filter.value;
+      history.replaceState(history.state, "", url);
     };
   }
 
