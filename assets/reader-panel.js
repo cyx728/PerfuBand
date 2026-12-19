@@ -1,7 +1,7 @@
 "use strict";
 // The GL texture, magnifier and reader dialog share a single physical display.
 function readerPanel(canvas, onChange) {
-  const {Monitor, Keys, frame, reading, source, SAMPLE_MS, FRAME_MS, DOUBLE_MS, HOLD_MS} = PerfuBandReader;
+  const {Monitor, Keys, frame, reading, source, FRAME_MS, DOUBLE_MS, HOLD_MS} = PerfuBandReader;
   const $ = s => document.querySelector(s);
   const m = new Monitor(), keys = new Keys(m);
   const monitor = $("#monitor"), panel = $("#reader-panel");
@@ -9,11 +9,13 @@ function readerPanel(canvas, onChange) {
   const ctx = image.getContext("2d"), copy = large.getContext("2d");
   const bitmap = ctx.createImageData(128,64);
   const sw = Array.from(document.querySelectorAll("[data-sw]"));
+  const chords = document.querySelectorAll("[data-chord]");
+  const deviceChord = $("#device-chord");
   const held = new Map();
-  const inputs = Array(8).fill(0);
-  const targets = {sw1:$("#device-sw1"), sw2:$("#device-sw2"), screen:$("#device-screen")};
-  let zh = false, enabled = true, visible = false, sampleTimer, frameTimer;
-  let start = performance.now(), historyFrame = -1, lastFrame, lastLabel, lastRGB, boot = true, samples = 0;
+  const settings = $("#reader-settings");
+  const targets = {sw1:$("#device-sw1"), sw2:$("#device-sw2")};
+  let zh = false, enabled = true, visible = false, frameTimer;
+  let start = performance.now(), historyFrame = -1, lastFrame, lastLabel, lastRGB, boot = true;
   // OLED startup is independent of the demo's measurement and history clocks.
   const SPLASH_MS = 500;
   let splashEnd = start + SPLASH_MS;
@@ -22,7 +24,7 @@ function readerPanel(canvas, onChange) {
   function description() {
     if (boot) return "PerfuBand v0.2";
     if (m.info) return (m.info === 2 ? "Bluetooth LE" : "Wi-Fi") + " · " + m.name;
-    if (!m.count) return say("Scanning · Press the last pad", "正在识别，请按压最远测点");
+    if (!m.count) return say("No connected pads", "没有接入的测点");
     const label = reading((m.pressure ? m.p : m.mv)[m.focus], m.pressure);
     return [String(m.focus+1).padStart(2,"0"), label + (m.pressure ? " kPa" : " mV"),
       m.plot ? "12s" : say("Bars","条形图"), m.compare ? "CMP" : "MAP", source(m),
@@ -51,24 +53,15 @@ function readerPanel(canvas, onChange) {
       lastRGB = rgb; lastLabel = label;
       const color = m.status === "NA" ? "#367fff" : "rgb("+m.rgb.map(v=>Math.round(255*v/32)).join(",")+")";
       document.documentElement.style.setProperty("--led",color);
-      monitor.setAttribute("aria-label",say("Enlarge simulated OLED","放大模拟屏幕")+" · "+label);
+      monitor.setAttribute("aria-label",say("Simulated OLED","模拟屏幕")+" · "+label);
       large.setAttribute("aria-label",label);
       onChange();
     }
   }
 
-  // For constant DOM inputs the ADC settles after three samples. Clock the
-  // complete 120-slot history independently, including gaps before detection.
-  function sample() {
-    m.sample(inputs);
-    paint();
-    if (--samples > 0) sampleTimer = setTimeout(sample, SAMPLE_MS);
-  }
   function setInputs(values) {
-    values.forEach((v,i) => inputs[i] = v);
-    clearTimeout(sampleTimer);
-    samples = 3;
-    sampleTimer = setTimeout(sample, SAMPLE_MS);
+    m.setStrip(values);
+    paint();
   }
   function advance() {
     const ms = performance.now()-start;
@@ -81,7 +74,7 @@ function readerPanel(canvas, onChange) {
       for (let i=0; i<missing; i++) m.pushHistory();
       historyFrame = current;
     }
-    if (boot || m.info || !m.count || m.plot) paint();
+    if (boot || m.info || m.plot) paint();
   }
   function running() {
     clearInterval(frameTimer);
@@ -175,16 +168,13 @@ function readerPanel(canvas, onChange) {
     up(e.code);
   });
   window.addEventListener("blur",cancel);
-  $("#turn-display").onclick = () => {
+  function pressBoth() {
+    if (!enabled || held.size) return;
     down(1,"rotate1"); down(2,"rotate2");
     up("rotate1"); up("rotate2");
-  };
-  function rescan() {
-    m.rescan();
-    setInputs(inputs);
-    paint(true);
   }
-  $("#rescan").onclick = () => { rescan(); panel.close(); };
+  $("#turn-display").onclick = pressBoth;
+  for (const button of chords) button.onclick = pressBoth;
   $("#limit").oninput = e => {
     m.limit = e.target.valueAsNumber;
     $(".threshold output").textContent = m.limit+" kPa";
@@ -197,18 +187,21 @@ function readerPanel(canvas, onChange) {
     const b = panel.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) panel.close();
   };
-  monitor.onclick = targets.screen.onclick = () => {
+  settings.onclick = () => {
     panel.showModal();
     copy.drawImage(image,0,0);
   };
   function language(chinese) {
     zh = chinese;
-    monitor.title = targets.screen.title = say("Enlarge screen and see controls","放大屏幕并查看按键说明");
-    targets.screen.setAttribute("aria-label",monitor.title);
+    settings.title = say("Reader settings and controls","读出器设置与按键说明");
+    settings.setAttribute("aria-label",settings.title);
     $("#reader-title").textContent = say("Reader simulator","读出器模拟")+" · v0.2";
     $("#close-reader").setAttribute("aria-label",say("Close","关闭"));
     $("#turn-display").textContent = say("SW1 + SW2 · Rotate","双键旋转 90°");
-    $("#rescan").textContent = say("Rescan pads","重新识别测点");
+    for (const button of chords) {
+      button.title = say("Press both buttons · Rotate display 90°","双键同按 · 屏幕旋转 90°");
+      button.setAttribute("aria-label",button.title);
+    }
     $(".threshold span").textContent = say("CMP threshold","CMP 阈值");
     $("#reader-note").textContent = say("Simulated inputs and network details. No device connection.",
       "数值与网络信息仅用于演示，未连接真实设备。");
@@ -226,24 +219,38 @@ function readerPanel(canvas, onChange) {
       node.textContent = s;
       return node;
     }));
-    monitor.setAttribute("aria-label",monitor.title+" · "+description());
+    monitor.setAttribute("aria-label",say("Simulated OLED","模拟屏幕")+" · "+description());
   }
   function position(hits) {
+    const a = hits.find(h => h.id === "sw1"), b = hits.find(h => h.id === "sw2");
+    deviceChord.hidden = !enabled || !a || !b;
+    // Leave a gap between the individual hit areas even when the model is zoomed out.
+    const distance = a && b ? Math.hypot(a.x-b.x,a.y-b.y) : Infinity;
+    const diameter = hit => Math.min(hit.r*1.7,distance*.8);
+    if (!deviceChord.hidden) {
+      const r1 = diameter(a)/2, r2 = diameter(b)/2;
+      const left = Math.min(a.x-r1,b.x-r2), right = Math.max(a.x+r1,b.x+r2);
+      const top = Math.min(a.y-r1,b.y-r2), bottom = Math.max(a.y+r1,b.y+r2);
+      Object.assign(deviceChord.style, {
+        left: (left+right)/2+"px", top: (top+bottom)/2+"px",
+        width: right-left+"px", height: bottom-top+"px"
+      });
+    }
     for (const [id,el] of Object.entries(targets)) {
       const hit = hits.find(h => h.id === id);
       el.hidden = !enabled || !hit;
       if (el.hidden) continue;
-      const r = hit.r;
       el.style.left = hit.x+"px"; el.style.top = hit.y+"px";
-      el.style.width = (id === "screen" ? r*2.25 : r*1.84)+"px";
-      el.style.height = (id === "screen" ? r*1.2 : r*1.84)+"px";
+      el.style.width = el.style.height = diameter(hit)+"px";
     }
   }
   function power(value) {
     if (monitor.hidden === value) monitor.hidden = !value;
     if (enabled === value) return;
     enabled = value;
+    settings.disabled = !value;
     for (const b of sw) b.disabled = !value;
+    for (const b of chords) b.disabled = !value;
     if (!value) panel.close();
     else {
       splashEnd = performance.now() + SPLASH_MS;
@@ -258,8 +265,7 @@ function readerPanel(canvas, onChange) {
     Object.assign(m,new Monitor());
     $("#limit").value = m.limit;
     $(".threshold output").textContent = m.limit+" kPa";
-    setInputs(Array(8).fill(0));
     cancel();
   }
-  return {m, image, keys, position, language, reset, setInputs, power, rescan};
+  return {m, image, keys, position, language, reset, setInputs, power};
 }

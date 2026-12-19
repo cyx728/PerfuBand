@@ -32,7 +32,7 @@ nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
 @media(max-height:410px){header{top:1%;flex-direction:row;justify-content:center}header>b{display:none}footer{bottom:1%;gap:5px}button{min-height:32px}.tools button{height:32px}.tools .round{width:32px}}
 [hidden]{display:none!important}
 #monitor{position:fixed;left:50%;transform:translateX(-50%);top:17%;width:clamp(155px,17vw,228px);padding:6px;min-height:0;border:1px solid #8bb7ff61;border-radius:14px;background:#060d1e;box-shadow:0 7px 22px #021e5142}
-#monitor canvas{display:block;position:static;width:100%;height:auto;inset:auto;mask-image:none;cursor:pointer;border-radius:9px}
+#monitor canvas{display:block;position:static;width:100%;height:auto;inset:auto;mask-image:none;cursor:default;border-radius:9px}
 .emb #monitor{width:clamp(154px,14vw,187px);top:16%;padding:4px;border-radius:10px}
 @media(min-width:741px) and (min-height:530px){
  .emb header{top:5%}.emb footer{bottom:6%;gap:12px}
@@ -76,10 +76,15 @@ body>canvas.moving{cursor:move}
  .tools button span{display:none}
  .tools{gap:4px}
 }
+@media(min-width:551px) and (max-width:610px){
+ header{left:2%;right:2%;gap:6px}
+ #zoom{width:62px}
+}
 @media(max-width:550px){
  header,.emb header{left:1%;right:1%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+ .emb .tools .round{width:34px}
  header>b{width:100%;margin:0;justify-content:center}
- #zoom{width:clamp(55px,calc(94vw - 251px),120px)}
+ #zoom{width:clamp(36px,calc(94vw - 296px),120px)}
  #trim-tools{font-size:11px;padding:3px 4px 3px 10px;gap:0}
  #trim-tools button{font-size:11px;padding:0 6px}
  #monitor{top:max(24%,130px)}
@@ -93,6 +98,7 @@ body>canvas.moving{cursor:move}
  header,.emb header{left:1%;right:1%;gap:4px}
  .tools,.emb .tools{gap:2px}
  #camera #fit{width:37px}
+ #camera{padding-left:4px}
 }
 /* R4 reader and its projected switches. */
 #monitor{display:flex;align-items:center;gap:5px;width:clamp(176px,17.5vw,270px);padding:8px;top:15%}
@@ -100,7 +106,6 @@ body>canvas.moving{cursor:move}
 #monitor canvas,.enlarged canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:2;min-width:0;flex:1;mask-image:none;image-rendering:pixelated;border-radius:0}
 .enlarged canvas{cursor:default}
 .light-dot{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 7px var(--led)}
-#monitor:hover{border-color:#579bff}
 @media(min-aspect-ratio:6/5){
  body:has(#home[aria-pressed=true]) #monitor,body:not(:has(nav [aria-pressed=true])) #monitor{left:4%;transform:none}
 }
@@ -113,7 +118,6 @@ body>canvas.moving{cursor:move}
 #projected button{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;border:0;border-radius:50%;color:transparent;background:transparent}
 #projected button:hover,#projected .pressed{box-shadow:0 0 0 2px #9ec8ffbd,0 0 12px #2974ff65}
 #projected .pressed{background:#a7c6ff31}
-#projected #device-screen{border-radius:18%;cursor:zoom-in}
 body:has(>canvas.moving) #projected{display:none}
 #reader-panel{width:min(450px,94vw);max-height:94dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:24px;border:1px solid var(--l);background:#1b1c20;color:var(--ink);padding:16px 22px;box-shadow:0 16px 64px #0004}
 .light #reader-panel{background:#fff}
@@ -122,8 +126,20 @@ body:has(>canvas.moving) #projected{display:none}
 .reader-title{font-size:17px;letter-spacing:-.02em;margin-bottom:14px}
 #close-reader{padding:0;min-height:32px;width:32px;height:32px;border-radius:50%;background:var(--l)}
 .enlarged{display:flex;align-items:center;gap:4%;border-radius:17px;background:#101116;padding:6% 4%}
-.key-pair{display:grid;gap:12px}
-.key-pair button{height:clamp(38px,10vw,50px);width:clamp(38px,10vw,50px);min-height:0;padding:0;font-size:19px}
+.key-pair{display:grid;gap:16px}
+.key-pair [data-sw]{height:clamp(38px,10vw,50px);width:clamp(38px,10vw,50px);min-height:0;padding:0;font-size:19px}
+.key-pair,.tools .switch-pair{position:relative;isolation:isolate}
+.tools .switch-pair{gap:14px;background:var(--l);border-radius:22px}
+.switch-pair [data-sw],.key-pair [data-sw]{position:relative}
+.tools .switch-pair [data-chord],.key-pair [data-chord]{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;
+ background:transparent;backdrop-filter:none;border:0;border-radius:0;box-shadow:none
+}
+#projected [data-chord]{border-radius:0}
+[data-chord]{touch-action:manipulation}
+:is(.key-pair,.switch-pair,#projected):has([data-chord]:is(:hover,:focus-visible)) [data-sw]{
+ box-shadow:0 0 0 2px #9ec8ffbd,0 0 12px #2974ff65
+}
 .enlarged .light-dot{width:8px;height:8px}
 #key-legend{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;font-size:13px;margin:16px 0;line-height:1.25}
 #key-legend span:first-child,#key-legend span:nth-child(3n+1){color:var(--muted)}
@@ -155,15 +171,15 @@ body:has(>canvas.moving) #projected{display:none}
  #monitor,.emb #monitor{width:102px;top:42px}
  .enlarged{max-width:260px;padding:10px;margin:auto}
  .key-pair{gap:6px}
- .key-pair button{width:36px;height:36px}
+ .key-pair [data-sw]{width:36px;height:36px}
 }
 </style></head>
 <body><div id="bg"></div><img id="poster" alt="PerfuBand with eight sensors" src="tide.webp?v=r4">
 <canvas aria-label="PerfuBand 3D model. Drag to rotate. Tap the buttons or a sensor."></canvas>
 <div id="projected">
+  <button id="device-chord" data-chord hidden></button>
   <button id="device-sw1" data-sw="1" hidden></button>
   <button id="device-sw2" data-sw="2" hidden></button>
-  <button id="device-screen" aria-haspopup="dialog" hidden></button>
 </div>
 <svg id="stroke" aria-hidden="true"><polyline stroke-linecap="round" stroke-linejoin="round"/></svg>
 <header><b><svg viewBox="0 0 38 32" aria-hidden="true">
@@ -176,13 +192,17 @@ body:has(>canvas.moving) #projected{display:none}
   <button id="pan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 5-2.5 8-7 8-3.5 0-5.2-1.5-7-4l-3-5a1.7 1.7 0 0 1 2.7-2l2.3 2.6Z"/></svg></button>
 </div>
 <div class="tools">
+<div class="switch-pair">
+<button data-chord></button>
 <button id="sw1" data-sw="1"><b>1</b><span>SW1</span></button>
 <button id="sw2" data-sw="2"><b>2</b><span>SW2</span></button>
+</div>
+<button id="reader-settings" class="round" title="Reader settings and controls" aria-label="Reader settings and controls" aria-haspopup="dialog" aria-controls="reader-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg></button>
 <button id="reset" class="round" title="Reset model" aria-label="Reset model"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
 <button id="full" class="round" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
-<button id="monitor" hidden aria-haspopup="dialog">
+<div id="monitor" role="img" hidden>
   <canvas width="128" height="64" aria-hidden="true"></canvas><i class="light-dot"></i>
-</button>
+</div>
 <dialog id="reader-panel" aria-labelledby="reader-title">
   <div class="reader-title">
     <strong id="reader-title">PerfuBand · v0.2</strong>
@@ -190,6 +210,7 @@ body:has(>canvas.moving) #projected{display:none}
   </div>
   <div class="enlarged">
     <div class="key-pair">
+      <button data-chord></button>
       <button data-sw="1" aria-label="SW1">1</button>
       <button data-sw="2" aria-label="SW2">2</button>
     </div>
@@ -199,7 +220,6 @@ body:has(>canvas.moving) #projected{display:none}
   <div id="key-legend"></div>
   <div class="reader-actions">
     <button id="turn-display"></button>
-    <button id="rescan"></button>
   </div>
   <label class="threshold"><span></span><input type="range" min="1" max="150" value="20" id="limit"><output for="limit"></output></label>
   <p id="reader-note"></p>
@@ -221,10 +241,10 @@ body:has(>canvas.moving) #projected{display:none}
 </nav>
 </footer>
 <script>const embedded=window!==window.parent;document.documentElement.classList.toggle('emb',embedded);if(embedded && location.hash==='#light')document.documentElement.classList.add('light');</script>
-<script src="reader.js?v=r4sim02"></script>
-<script src="reader-panel.js?v=r4sim02"></script>
-<script src="inspection.js?v=r4sim02"></script>
-<script src="../live.js?v=r4sim02"></script>
+<script src="reader.js?v=autostrip1"></script>
+<script src="reader-panel.js?v=autostrip1"></script>
+<script src="inspection.js?v=autostrip1"></script>
+<script src="../live.js?v=autostrip1"></script>
 <script>
 (async()=>{
 'use strict'
@@ -269,7 +289,7 @@ const reader=readerPanel(cn,()=>{
  redraw()
 })
 function samplePads(){
- reader.setInputs(levels.map((level,i)=>state.link&&!state.open&&enabled(i)?millivolts[level]:0))
+ reader.setInputs(levels.map((level,i)=>state.link&&!state.open&&enabled(i)?millivolts[level]:null))
 }
 function clearStroke(){
  stroke.removeAttribute('points')
@@ -396,18 +416,16 @@ function labels(){
  const count=connected().length
  $('#trim-status').textContent=feedback==='retry'?label('Draw from edge to edge','请从一侧边缘划到另一侧'):
    feedback?label(count+' of 8 pads intact','完整测点 '+count+' / 8'):label('Draw across the strip to cut','横跨条带划线裁切')
- const m=reader.m,last=connected().at(-1)
+ const m=reader.m
  points.hidden=state.view!=='sense'
  let message=''
  if(m.info)message=label('Simulated network · SW1 exits · SW2 switches Wi-Fi / BLE','模拟网络 · SW1 退出 · SW2 切换 Wi-Fi / 蓝牙')
- else if(!state.link)message=label('Strip unplugged · Detected pads stay at zero','传感条已拔出，已识别测点保持零读数')
- else if(last==null)message=label('Restore the strip to test a pad','还原条带后可继续按压测点')
- else if(m.count>last+1)message=label('Range retained · Click the screen to rescan','识别范围已保留，点击屏幕可重新识别')
- else if(!m.count)message=label('Press pad '+pointName(last)+' to detect the strip','按压 '+pointName(last)+' 号测点，识别传感条')
+ else if(!state.link)message=label('Strip unplugged · Select Connect to reattach','压力带已拔出，选择“连接”可重新接入')
+ else if(!count)message=label('Restore the strip to test a pad','还原条带后可继续按压测点')
  else if(!trimming){
    const unit=m.pressure?' kPa':' mV'
    const value=PerfuBandReader.reading((m.pressure?m.p:m.mv)[m.focus],m.pressure)
-   message=label('Simulation','模拟')+' · '+pointName(m.focus)+' · '+value+(value==='N/A'?'':unit)
+   message=label('Simulation','模拟')+' · '+m.count+'/8'+' · '+pointName(m.focus)+' · '+value+(value==='N/A'?'':unit)
  }
  if(!message)hint.hidden=true
  if(hint.textContent!==message)hint.textContent=message

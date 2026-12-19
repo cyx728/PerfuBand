@@ -354,7 +354,6 @@ window.createPerfuBand = async (canvas) => {
     }
     hit(-53.5,7,19+open*51,6.8,"sw1");
     hit(-53.5,-7,19+open*51,6.8,"sw2");
-    hit(-31.5,-1.22,14+open*29,9,"screen");
     for(let i=0;i<8;i++){
       if(mask && !mask.sensors[i])continue;
       const u=(54.5+30*i)*.5,k=4*Math.floor(u),f=u%1;

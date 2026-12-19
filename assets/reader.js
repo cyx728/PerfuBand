@@ -4,7 +4,7 @@
 const PerfuBandReader = (() => {
   const CURVE = [[102000,27],[69600,30],[50100,40],[36900,50],[21600,70],[15400,100],[11500,150],[8630,200],[7410,250],[6470,300],[5100,400],[4160,500],[3320,700],[2590,1000],[1880,1500],[1530,2000]];
   const FULL_P = 1548, SUPPLY_MV = 3300, HISTORY = 120, LIMIT = 20;
-  const DETECT_MV = 120, DETECT_SAMPLES = 3, SAMPLE_MS = 25, FRAME_MS = 100;
+  const DETECT_MV = 120, FRAME_MS = 100;
   const HOLD_MS = 750, DOUBLE_MS = 300, DEBOUNCE_MS = 20;
   const pad = i => String(i + 1).padStart(2, "0");
   function pressure10(mv) {
@@ -30,29 +30,18 @@ const PerfuBandReader = (() => {
       this.password = "DEMO-ONLY";
       this.ip = "192.168.4.1";
       this.records = 0;
-      this.rescan();
-    }
-    rescan() {
       this.count = this.head = 0;
-      this.hits = new Uint8Array(8);
       this.mv = Array(8).fill(null);
       this.p = Array(8).fill(null);
       this.history = Array.from({length: 8}, () => Array(HISTORY).fill(null));
       this.updateLight();
     }
-    sample(values) {
-      const previous = this.count;
-      for (let i = previous; i < 8; ++i) {
-        this.hits[i] = values[i] >= DETECT_MV ? this.hits[i] + 1 : 0;
-        if (this.hits[i] >= DETECT_SAMPLES) this.count = i + 1;
-      }
-      // Validity is a latched prefix. Removing load or unplugging produces
-      // zero on known channels until the user rescans or restarts the unit.
-      for (let i = 0; i < 8; ++i) {
-        this.mv[i] = i < this.count ? values[i] : null;
-        this.p[i] = pressure10(this.mv[i]);
-      }
-      if (!previous && this.count) this.focus = this.count - 1;
+    // The model knows which pads are intact. Zero is an unloaded pad, null is absent.
+    setStrip(values) {
+      this.mv = values;
+      this.p = values.map(pressure10);
+      this.count = values.filter(v => v != null).length;
+      if (values[this.focus] == null) this.focus = Math.max(0, values.findIndex(v => v != null));
       this.updateLight();
     }
     pushHistory() {
@@ -66,7 +55,11 @@ const PerfuBandReader = (() => {
       }
       if (!action || this.info) return;
       if (key === 1) {
-        if (action === "tap") this.focus = (this.focus + 1) % 8;
+        if (action === "tap") {
+          if (this.count) {
+            do { this.focus = (this.focus + 1) % 8; } while (this.mv[this.focus] == null);
+          }
+        }
         else if (action === "double") this.pressure = !this.pressure;
         else this.plot = !this.plot;
       } else if (action === "tap") this.compare = !this.compare;
@@ -244,24 +237,12 @@ const PerfuBandReader = (() => {
     if (v == null) return "N/A";
     return pressure ? (v/10).toFixed(1) + (v >= FULL_P ? "+" : "") : String(v);
   }
-  function guide(f, ms, tall) {
-    f.box(5,13,40,21); f.box(10,17,6,6); f.fill(19,17,6,6); f.box(29,17,11,12);
-    for (let x = 11; x <= 40; x += 3) f.fill(x,33,1,4);
-    f.box(10,42,31,5); f.line(29,47,34,52); f.line(35,47,39,52);
-    for (let x = -4; x <= 4; ++x) {
-      const y = Math.round(Math.sqrt(36 - x*x));
-      f.pixel(37+x,56+y); f.pixel(37+x,56-y);
-      f.pixel(37+y,56+x); f.pixel(37-y,56+x);
-    }
-    f.fill(16,49,1,11); f.line(12,53,16,49); f.line(20,53,16,49);
-    const dot = Math.floor(ms/400)%3;
+  function guide(f, tall) {
+    f.text("NO PADS", tall ? 4 : 36, 1, 0);
     if (tall) {
-      f.text("CONNECT",4,1,0); f.text("1 Plug",0,69); f.text("  in",0,79);
-      f.text("2 Press",0,92); f.text("last pad",0,102); f.text("Scan"+".".repeat(1+dot),0,119);
-    } else {
-      f.text("CONNECT SENSOR",8,0,0); f.text("1 Plug in",51,16); f.text("2 Press",51,32);
-      f.text("  last pad",47,43); f.text("Scanning",51,55); f.pixel(116+dot*4,61);
-    }
+      f.text("Connect", 4, 52);
+      f.text("strip", 12, 64);
+    } else f.text("Connect strip", 12, 32);
   }
   function info(f, m, tall) {
     const ble = m.info === 2;
@@ -365,7 +346,7 @@ const PerfuBandReader = (() => {
       const tall = !!(m.rotation & 1);
       f.fill(0,0,f.width,tall ? 10 : 9);
       if (m.info) info(f,m,tall);
-      else if (!m.count) guide(f,ms,tall);
+      else if (!m.count) guide(f,tall);
       else {
         header(f,m,tall);
         if (m.plot) trace(f,m,tall);
@@ -374,5 +355,5 @@ const PerfuBandReader = (() => {
     }
     return f.pixels;
   }
-  return {Monitor, Keys, frame, pressure10, reading, source, SAMPLE_MS, FRAME_MS, HOLD_MS, DOUBLE_MS};
+  return {Monitor, Keys, frame, pressure10, reading, source, FRAME_MS, HOLD_MS, DOUBLE_MS};
 })();

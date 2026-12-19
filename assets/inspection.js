@@ -220,7 +220,6 @@ async function planInspection(canvas) {
     }
     hit(-53.5, 7, "sw1");
     hit(-53.5, -7, "sw2");
-    hit(-31.5, -1.22, "screen");
     for (let i = 0; i < 8; ++i) if (!mask || mask.sensors[i]) hit(54.5 + 30*i + unplug, 0, i);
     return hits;
   }
