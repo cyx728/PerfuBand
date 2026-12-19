@@ -339,7 +339,7 @@ const PerfuBandReader = (() => {
         f.small(pad(i),1,y,mark ? 0 : 1); f.small(label,128-5*label.length,y);
         if (v == null) return;
         const w = Math.round(82*v/maximum);
-        if (w) f.fill(13,y+(mark?0:1),w,mark?5:3);
+        if (w) f.fill(13,y+1,w,3);
         f.fill(13,y+1,1,3); f.fill(95,y+1,1,3);
       }
     });
