@@ -145,4 +145,17 @@ Object.assign(translations, {
   "Pads 01–08 connect to GPIO 1, 2, 4, 5, 6, 7, 9 and 8, in that order.":
     "测点 01 至 08 依次对应 GPIO 1、2、4、5、6、7、9、8。",
   "R4 specifications and pinout": "R4 规格与引脚定义",
+  "Download manuals ↓": "下载手册 ↓",
+  "Download user manuals.": "下载用户手册。",
+  "Version 0.2 · 16 pages": "版本 0.2 · 16 页",
+  "ISO B5 (176 × 250 mm)": "ISO B5（176 × 250 mm）",
+  "No password needed to open or print. Editing is restricted.": "无需密码即可阅读和打印，文件已限制编辑。",
+  "English · Color": "英文彩色版",
+  "Download English · Color (B5 PDF)": "下载英文彩色版（B5 PDF）",
+  "English · Black & white": "英文黑白版",
+  "Download English · Black & white (B5 PDF)": "下载英文黑白版（B5 PDF）",
+  "Chinese · Color": "中文彩色版",
+  "Download Chinese · Color (B5 PDF)": "下载中文彩色版（B5 PDF）",
+  "Chinese · Black & white": "中文黑白版",
+  "Download Chinese · Black & white (B5 PDF)": "下载中文黑白版（B5 PDF）",
 });
