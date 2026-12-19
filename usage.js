@@ -1,10 +1,10 @@
-// Additional translations for the R4 user guide, v0.2.
+// Additional translations for the user guide, v0.2.
 Object.assign(translations, {
-  "Start the PerfuBand R4 reader, check the pads, connect and export records.":
-    "了解 PerfuBand R4 读出器的操作、测点检查、连接和记录导出方法。",
+  "Start the PerfuBand reader, check the pads, connect and export records.":
+    "了解 PerfuBand 读出器的操作、测点检查、连接和记录导出方法。",
   "Take your first reading.": "第一次测量。",
-  "The R4 reader works on its own. Pad 01 is closest to the plug and 08 is at the far end.":
-    "R4 读出器可独立使用，无需连接手机或电脑。01 靠近插头，08 位于传感条最远端。",
+  "The reader works on its own. Pad 01 is closest to the plug and 08 is at the far end.":
+    "读出器可独立使用，无需连接手机或电脑。01 靠近插头，08 位于传感条最远端。",
   "Buttons and display": "按键与显示",
   "Connect and record": "连接与记录",
   Troubleshooting: "故障排查",
@@ -136,15 +136,15 @@ Object.assign(translations, {
   "With power off, wipe with a dry soft cloth. Store the strip flat. Avoid sharp bends, crushed leads and pointed tools.":
     "断电后用柔软的干布擦拭。传感条平放收纳，避免急弯、挤压引线或接触尖锐工具。",
   "Plug orientation, cleaning and storage": "插拔、清洁与收纳",
-  "The ESP32-S3 reader has a 128 × 64 monochrome OLED and a USB-C port for power or a computer connection. The R4 enclosure measures approximately 63 × 40 × 17.5 mm. Each short-tail FSR402 pad has its own 6.8 kΩ pull-down resistor in the reader.":
-    "读出器采用 ESP32-S3 和 128 × 64 单色 OLED，USB-C 用于供电或连接电脑。R4 外壳标称尺寸为 63 × 40 × 17.5 mm。八个短尾 FSR402 测点在读出器内各有独立的 6.8 kΩ 下拉电阻。",
+  "The ESP32-S3 reader has a 128 × 64 monochrome OLED and a USB-C port for power or a computer connection. The enclosure measures approximately 63 × 40 × 17.5 mm. Each short-tail FSR402 pad has its own 6.8 kΩ pull-down resistor in the reader.":
+    "读出器采用 ESP32-S3 和 128 × 64 单色 OLED，USB-C 用于供电或连接电脑。外壳标称尺寸为 63 × 40 × 17.5 mm。八个短尾 FSR402 测点在读出器内各有独立的 6.8 kΩ 下拉电阻。",
   "Power off first. With the screen facing you, USB-C at the top and the 10-pin socket on the right, J1.01 is nearest USB-C. Check the pin 1 marking. Wire colours and the back of the plug can be misleading.":
     "先断电。屏幕朝向自己、USB-C 朝上、10 针插座在右侧时，J1.01 最靠近 USB-C。请核对 1 脚标记，勿凭线色或插头背面判断极性。",
   "Shared 3.3 V supply for all eight pads.": "八个测点共用的 3.3 V 电源。",
   "Ground on the reader, unconnected on the strip.": "读出器端接地，传感条端悬空。",
   "Pads 01–08 connect to GPIO 1, 2, 4, 5, 6, 7, 9 and 8, in that order.":
     "测点 01 至 08 依次对应 GPIO 1、2、4、5、6、7、9、8。",
-  "R4 specifications and pinout": "R4 规格与引脚定义",
+  "Specifications and pinout": "规格与引脚定义",
   "Download manuals ↓": "下载手册 ↓",
   "Download user manuals.": "下载用户手册。",
   "Version 0.2 · 16 pages": "版本 0.2 · 16 页",
