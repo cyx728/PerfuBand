@@ -28,11 +28,9 @@ nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
 @media(max-width:550px){header{flex-direction:column;gap:16px;top:4%}.emb header{flex-direction:row;justify-content:center}.tools button,.emb .tools button{height:34px;min-height:34px;font-size:11px;padding:0 9px}.tools .round,.emb .tools .round{width:34px;padding:0}.tools .round span{display:none}nav button,.emb nav button{flex-direction:column;gap:3px;min-width:0;flex:1;padding:4px 1px;font-size:11px;border-radius:15px;min-height:44px}nav{width:94%;max-width:410px;border-radius:19px}#points button,.emb #points button{min-height:32px;font-size:11px;width:calc(min(100vw,410px) / 10)}.emb footer{bottom:1.5%;gap:4px}.emb .tools button svg{width:15px}.emb #power{min-width:64px}}
 @media(max-height:410px){header{top:1%;flex-direction:row;justify-content:center}header b,#hint{display:none}footer{bottom:1%;gap:5px}button{min-height:32px}.tools button{height:32px}.tools .round{width:32px}}
 [hidden]{display:none!important}
-#monitor{position:fixed;left:50%;transform:translateX(-50%);top:14%;width:clamp(145px,16vw,245px);padding:6px;min-height:0;border:1px solid #8bb7ff61;border-radius:14px;background:#060d1e;box-shadow:0 7px 22px #021e5142}
+#monitor{position:fixed;left:50%;transform:translateX(-50%);top:17%;width:clamp(155px,17vw,228px);padding:6px;min-height:0;border:1px solid #8bb7ff61;border-radius:14px;background:#060d1e;box-shadow:0 7px 22px #021e5142}
 #monitor canvas{display:block;position:static;width:100%;height:auto;inset:auto;mask-image:none;cursor:pointer;border-radius:9px}
-.emb #monitor{width:clamp(104px,22vw,142px);top:13%;padding:4px;border-radius:10px}
-@media(max-width:550px){#monitor{top:22%}.emb #monitor{width:94px;top:15%}}
-@media(max-height:410px){#monitor{width:100px;top:14%}}
+.emb #monitor{width:clamp(154px,14vw,187px);top:16%;padding:4px;border-radius:10px}
 @media(min-width:741px) and (min-height:530px){
  .emb header{top:5%}.emb footer{bottom:6%;gap:12px}
  .emb button{font-size:14px;min-height:42px;padding:0 17px;gap:7px}
@@ -43,10 +41,66 @@ nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
  .emb header{top:5%}.emb footer{bottom:6%;gap:12px}
  .emb .tools button{height:40px;font-size:13px}.emb .tools .round{width:40px}
 }
+/* Keep the camera controls separate from the device buttons. */
+header b{margin-right:auto}
+#camera,#trim-tools{display:flex;align-items:center;pointer-events:auto;gap:4px;padding:0 5px;border:1px solid var(--l);border-radius:32px;background:var(--glass);backdrop-filter:blur(16px)}
+#camera{height:42px;padding-left:13px}
+#camera button,#trim-tools button{min-height:30px;height:32px;padding:0 8px;font-size:12px}
+#camera button:hover,#trim-tools button:enabled:hover{color:var(--a);background:var(--l);border-color:transparent}
+#camera #pan[aria-pressed=true]{color:#fff;background:#104eb9}
+#camera #pan{width:32px;padding:0}
+#camera #fit{width:51px;font-variant-numeric:tabular-nums}
+#zoom{width:clamp(85px,10vw,146px);height:32px;margin:0 2px;cursor:pointer;touch-action:none;appearance:none;background:transparent;--progress:20%}
+#zoom:focus-visible{outline:2px solid var(--a);outline-offset:1px;border-radius:8px}
+#zoom::-webkit-slider-runnable-track{height:4px;border-radius:5px;background:linear-gradient(to right,var(--a) var(--progress),var(--l) var(--progress))}
+#zoom::-moz-range-track{height:4px;border-radius:5px;background:linear-gradient(to right,var(--a) var(--progress),var(--l) var(--progress))}
+#zoom::-webkit-slider-thumb{appearance:none;height:16px;width:16px;border-radius:50%;background:#fff;margin-top:-6px;box-shadow:0 1px 4px #0005,0 0 0 1px #0001}
+#zoom::-moz-range-thumb{height:16px;width:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005,0 0 0 1px #0001}
+body>canvas.drawing,body>canvas.moving{touch-action:none}
+body>canvas.drawing{cursor:crosshair;mask-image:none}
+body>canvas.moving{cursor:move}
+#stroke{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;color:#3285ff;stroke-width:3;filter:drop-shadow(0 0 2px #fff)}
+#trim-tools{padding:4px 6px 4px 15px;max-width:96vw;font-size:13px}
+#trim-tools button{color:var(--a)}
+#trim-status{color:var(--ink);text-align:left;line-height:1.3}
+#trim-tools button:disabled{color:var(--muted);opacity:.55}
+@media(max-width:875px),(max-height:530px){
+ #camera{height:35px;padding:0 2px 0 10px;gap:1px}
+ #camera #fit{width:44px;font-size:11px}
+ #camera #pan{width:30px;height:30px}
+ #zoom{width:clamp(60px,14vw,96px)}
+ .tools button,.emb .tools button{width:34px;height:34px;min-height:34px;min-width:0!important;padding:0}
+ .tools button span{display:none}
+ .tools{gap:4px}
+}
+@media(max-width:550px){
+ header,.emb header{left:1%;right:1%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+ header b{width:100%;margin:0;justify-content:center}
+ #zoom{width:clamp(55px,calc(94vw - 251px),120px)}
+ #trim-tools{font-size:11px;padding:3px 4px 3px 10px;gap:0}
+ #trim-tools button{font-size:11px;padding:0 6px}
+ #monitor{top:max(24%,130px)}
+}
+@media(max-height:530px){
+ #monitor,.emb #monitor{width:104px;top:16%;padding:3px}
+ #trim-tools{padding-block:0}
+ footer,.emb footer{gap:3px;bottom:1%}
+}
+@media(max-width:350px){
+ header,.emb header{left:1%;right:1%;gap:4px}
+ .tools,.emb .tools{gap:2px}
+ #camera #fit{width:37px}
+}
 </style></head>
 <body><div id="bg"></div><img id="poster" alt="PerfuBand with eight sensors" src="tide.webp?v=r4">
 <canvas aria-label="PerfuBand 3D model. Drag to rotate. Tap the buttons or a sensor."></canvas>
+<svg id="stroke" aria-hidden="true"><polyline stroke-linecap="round" stroke-linejoin="round"/></svg>
 <header><b><svg viewBox="0 0 36 26" stroke-width="3"><path d="M2 15h6l5-11 7 19 5-16 4 8h5"/></svg>PerfuBand</b>
+<div id="camera" role="group" hidden>
+  <input type="range" id="zoom" min="50" max="300" value="100" step="1" autocomplete="off">
+  <button id="fit">100%</button>
+  <button id="pan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 5-2.5 8-7 8-3.5 0-5.2-1.5-7-4l-3-5a1.7 1.7 0 0 1 2.7-2l2.3 2.6Z"/></svg></button>
+</div>
 <div class="tools">
 <button id="power" title="Toggle device power"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Power</span></button>
 <button id="mode" title="Switch OLED display mode"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Mode</span></button>
@@ -54,60 +108,113 @@ nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
 <button id="full" class="round" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
 <button id="monitor" hidden title="Inspect display" aria-label="Inspect display"></button><footer>
 <div id="hint" aria-live="polite">Drag to rotate · Tap a button or sensing point</div>
+<div id="trim-tools" hidden>
+  <span id="trim-status" role="status"></span>
+  <button id="undo">Undo</button>
+  <button id="restore">Restore</button>
+</div>
 <div id="points" aria-label="Simulate a sensor press" role="group" hidden></div>
 <nav aria-label="3D controls">
 <button id="home"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span>Overview</span></button>
 <button id="explode"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Explode</span></button>
 <button id="connect"><svg viewBox="0 0 24 24"><path d="m4 20 5-5m-4-3 7 7m-4-4c-2-2-2-3 0-5l1-1 6 6-1 1q-3 3-6-1Zm8-7 5-5m-8 2 6 6m-6-3-2 2m5 1-2 2"/></svg><span>Unplug</span></button>
 <button id="sense"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Sensors</span></button>
-<button id="trim"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.3"/><circle cx="6" cy="18" r="3.3"/><path d="M8.5 8.5 21 21M8.5 15.5 21 3"/></svg><span>Trim at 05</span></button>
+<button id="trim"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.3"/><circle cx="6" cy="18" r="3.3"/><path d="M8.5 8.5 21 21M8.5 15.5 21 3"/></svg><span>Trim</span></button>
 </nav>
 </footer>
 <script>const embedded=window!==window.parent;document.documentElement.classList.toggle('emb',embedded);if(embedded && location.hash==='#light')document.documentElement.classList.add('light');</script>
-<script src="../live.js?v=r4"></script>
+<script src="inspection.js?v=inspect1"></script>
+<script src="../live.js?v=inspect1"></script>
 <script>
 (async()=>{
 'use strict'
 const $=s=>document.querySelector(s),{min,max,sin}=Math,pi=Math.PI;
 const smooth=(a,b,x)=>{let u=min(1,max(0,(x-a)/(b-a)));return u*u*u*(10-15*u+6*u*u)},mix=(a,b,f)=>a+(b-a)*f
-const cn=$('canvas'),render=await window.createPerfuBand(cn)
-if(!render)throw new Error('WebGL 2 unavailable')
+let cn=$('canvas'),render
+try{render=await window.createPerfuBand(cn)}catch(error){console.warn(error.message)}
+if(!render){
+ const view=cn.cloneNode(false)
+ cn.replaceWith(view);cn=view
+ cn.tabIndex=0
+ render=await planInspection(cn)
+ $('#explode').hidden=$('#connect').hidden=true
+}
 const glass={image:document.createElement('canvas')}
 glass.image.width=512;glass.image.height=256
 const oled='#a2eaff'
+const cuts=[null]
+const mask=()=>cuts.at(-1)
+const orbiting=()=>render.flat&&state.view==='home'&&state.power&&!mask()
+const enabled=i=>i>=0 && i<8 && (!mask()||mask().sensors[i])
+const connected=()=>levels.flatMap((_,i)=>enabled(i)?[i]:[])
+const pointName=i=>String(i+1).padStart(2,'0')
 function screen(heat,on){
  const c=glass.image.getContext('2d'), color=oled
  c.fillStyle='#020c10';c.fillRect(0,0,512,256)
  c.globalAlpha=on;c.fillStyle=c.strokeStyle=color
- c.font='bold 62px Arial';c.fillText('PerfuBand',25,76)
- c.lineWidth=6;c.strokeRect(399,35,74,33);c.fillRect(475,45,8,14);c.fillRect(408,43,52,17)
- let count=state.trim?5:8
- if(!state.link){
-   c.font='bold 55px Arial';c.fillText('NO BAND',26,196)
+ const count=state.link?connected().length:0
+ c.font='bold 53px Arial';c.fillText('PerfuBand',21,61)
+ c.font='bold 49px monospace';c.fillText(count+'/8',395,60)
+ if(!count){
+   c.font='bold 55px Arial';c.fillText(state.link?'NO POINTS':'NO BAND',26,184)
  }else if(state.mode===0){
-   for(let i=0;i<count;i++){let h=16+heat[i]*98;c.fillRect(29+i*58,225-h,42,h)}
+   c.font='bold 31px monospace'
+   for(let i=0;i<8;i++){
+     const x=24+i*59
+     if(!enabled(i)){c.fillRect(x,186,40,3);continue}
+     const h=10+heat[i]*103
+     c.fillStyle=state.view==='sense'&&state.index===i?'#579bff':color
+     c.fillRect(x,191-h,40,h)
+     c.fillStyle=color
+     c.fillText(pointName(i),x,231)
+   }
  }else if(state.mode===1){
-   c.font='bold 71px Arial';c.fillText('0'+count,27,203)
+   c.font='bold 71px Arial';c.fillText(String(count).padStart(2,'0'),27,203)
    c.font='bold 45px Arial';c.fillText('SENSORS',148,202)
  }else{
-   c.font='bold 58px Arial';c.fillText('POINT  0'+(state.index+1),24,197)
+   c.font='bold 58px Arial';c.fillText('POINT  '+pointName(state.index),24,197)
    for(let i=0;i<3;i++)if(i<levels[state.index])c.fillRect(340+i*48,209-i*26,32,28+i*26)
  }
  c.globalAlpha=1
 }
 // Controls directly change the assembly and readings. Only transitions request frames.
-const monitor=$('#monitor');monitor.appendChild(glass.image);monitor.onclick=()=>{state.view='module';update('Display · Tap Mode to change the readout')}
-const defaults=()=>({power:true,mode:0,link:true,open:false,trim:false,index:3,view:'home'})
+const monitor=$('#monitor');monitor.appendChild(glass.image);monitor.onclick=()=>act('mode')
+const defaults=()=>({power:true,mode:0,link:true,open:false,index:3,view:'home',simulated:false})
 let state=defaults(),levels=[1,2,1,3,2,1,2,1]
 const points=$('#points'),hint=$('#hint'),full=$('#full')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const names=['home','explode','connect','sense','trim']
 let wasLight=location.hash==='#light',active=true,pointer=null
-let motion=null,raf=0,button='',sensor=-1
-const origin={home:1,explode:0,connect:0,sense:0,trim:0,module:0,open:0,pull:0,cut:0,on:1,dx:0,dy:0}
+let motion=null,raf=0,button=''
+const origin={home:1,explode:0,connect:0,sense:0,trim:0,module:0,open:0,pull:0,on:1,dx:0,dy:0}
 let current={...origin}
+const camera=inspectionCamera(cn,redraw)
+const stroke=$('#stroke polyline')
+const trimSpan=354*1.07,trimCentre=106
+let feedback=''
+function clearStroke(){
+ stroke.removeAttribute('points')
+ pointer=null
+ cn.style.cursor=''
+}
+function cutAt(path){
+ const next=cutStrip(mask(),path)
+ if(!next){feedback='retry';labels();return}
+ cuts.push(next)
+ if(cuts.length>25)cuts.shift()
+ refreshStrip('cut')
+}
+function refreshStrip(message){
+ feedback=message
+ state.simulated=true
+ if(!enabled(state.index))state.index=connected().at(-1)??-1
+ labels();redraw()
+}
+$('#undo').onclick=()=>{cuts.pop();refreshStrip('undo')}
+function restoreStrip(){cuts.length=1;cuts[0]=null}
+$('#restore').onclick=()=>{restoreStrip();refreshStrip('restore')}
 function target(){
- let ret={...origin,home:0,open:+state.open,pull:+(!state.link||state.open),cut:+state.trim,on:+(state.power&&!state.open)}
+ let ret={...origin,home:0,open:+state.open,pull:+(!state.link||state.open),on:+(state.power&&!state.open)}
  ret[state.view]=1
  return ret
 }
@@ -120,7 +227,7 @@ let touches=[]
 function draw(v,progress=1){
  const aspect=innerWidth/Math.max(1,innerHeight),tall=1-smooth(.52,1.1,aspect)
  const tap=sin(pi*progress)
- const heat=levels.map((l,i)=>l/3*(state.link && !state.open && (!state.trim || i<5)?1:0))
+ const heat=levels.map((l,i)=>l/3*(state.link && !state.open && enabled(i)?1:0))
  screen(heat,v.on)
  let x=0,z=0,span=0,yaw=0,pitch=0
  function pose(weight,cx,cz,width,az,el,minHeight){
@@ -130,17 +237,19 @@ function draw(v,progress=1){
  }
  // Keep the camera on the retained half when the strip has been cut.
  const detached=20*v.pull
- pose(v.home,75-33*v.cut+detached*.45,22,341-73*v.cut-40*tall+detached,-.28-.56*tall,.97,182)
+ const last=connected().at(-1)??-1,shorter=(7-last)*.125
+ pose(v.home,75-85*shorter+detached*.45,22,341-143*shorter-40*tall+detached,-.28-.56*tall,.97,182)
  pose(v.explode,-12+17*tall,36,162+32*tall,.34,.57,146)
  pose(v.connect,2+detached*.55,9,124,.34,.84,95)
- pose(v.sense,157-41*v.cut+detached,7,275-84*v.cut,.01,1.25,110)
- pose(v.trim,167+detached,7,154,-.02,1.2,102)
+ pose(v.sense,last<0?0:54.5+15*last+detached,7,last<0?160:Math.max(115,65+30*last),.01,1.25,110)
+ pose(v.trim,trimCentre,7,trimSpan/1.07,0,pi/2-.000001,0)
  pose(v.module,-31,10,102,.19,1.16,97)
+ if(render.flat&&v.home){x=trimCentre;span=trimSpan/1.07}
  const view=render.inspect({
-   focus:[x,z],aspect,span:span*1.07,yaw:yaw+v.dx,pitch:min(1.53,max(.09,pitch+v.dy)),
-   bend:.94*v.home,unplug:detached,open:v.open,trim:v.cut,on:v.on>.5,
-   screen:v.home>.99&&state.link&&!state.trim?null:glass.image,
-   selected:v.sense>.4?state.index:-1,amount:heat[state.index],
+   focus:[x,z],aspect,span:span*1.07,orbit:orbiting(),yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
+   bend:.94*v.home,unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:v.on>.5,
+   screen:v.home>.99&&state.link&&!state.simulated?null:glass.image,
+   selected:v.sense>.4?state.index:-1,amount:heat[state.index]||0,
    keys:[button==='power'?tap*.65:0,button==='mode'?tap*.65:0]
  })
  touches=view
@@ -162,10 +271,19 @@ function frame(now){
  if(motion)redraw()
 }
 function update(text,what='',i=-1){
- button=what;sensor=i
+ button=what
  let to=target()
+ const sameView=current[state.view]===1
+ if(!sameView || what==='reset'){
+   clearStroke()
+   camera.reset()
+ }else{
+   to.dx=current.dx
+   to.dy=current.dy
+ }
+ cn.classList.toggle('drawing',state.view==='trim')
  const duration=(i>=0&&current.sense>.98)?510:(Math.abs(to.open-current.open)>.1?870:640)
- if(reduced.matches){current=to;motion=null}
+ if(reduced.matches||render.flat){current=to;motion=null}
  else motion={from:{...current},to,start:performance.now(),duration}
  hint.textContent=text
  labels()
@@ -174,6 +292,7 @@ function update(text,what='',i=-1){
 function labels(){
  const zh=document.documentElement.lang==='zh-CN'
  const label=(en,cn)=>zh?cn:en
+ camera.language(zh)
  $('#mode span').textContent=label('Mode','模式')
  $('#home span').textContent=label('Overview','总览')
  $('#sense span').textContent=label('Sensors','测点')
@@ -181,9 +300,11 @@ function labels(){
  $('nav').setAttribute('aria-label',label('3D controls','模型控制'))
  $('#reset').title=label('Reset model','重置模型')
  full.title=document.fullscreenElement?label('Exit fullscreen','退出全屏'):label('Fullscreen','全屏')
- monitor.title=label('Inspect display','查看显示屏')
+ monitor.title=label('Switch OLED display mode','切换 OLED 显示模式')
  for(const el of [$('#reset'),full,monitor])el.setAttribute('aria-label',el.title)
- cn.setAttribute('aria-label',label('PerfuBand 3D model. Drag to rotate. Tap the buttons or a sensor.','PerfuBand 3D 整机模型。拖动旋转，点按按钮或测点。'))
+ cn.setAttribute('aria-label',state.view==='trim'?
+   label('Draw across the strip to cut. Right-drag to pan.','横跨条带划线裁切，右键平移。'):
+   label('Drag to rotate or right-drag to pan. Tap a sensor or button.','左键旋转，右键平移，点按按钮或测点。'))
  $('#power').setAttribute('aria-pressed',state.power)
  $('#power span').textContent=state.power?label('On','已开机'):label('Off','已关机')
  $('#power').title=state.power?label('Turn off','关机'):label('Turn on','开机')
@@ -193,18 +314,32 @@ function labels(){
  for(let id of names)$('#'+id).setAttribute('aria-pressed',id===state.view)
  $('#explode span').textContent=state.open?label('Assemble','组装'):label('Explode','拆解')
  $('#connect span').textContent=state.link&&!state.open?label('Unplug','拔出'):label('Connect','连接')
- $('#trim span').textContent=state.trim?label('Restore','还原'):label('Trim at 05','裁至 05')
- monitor.hidden=points.hidden=state.view!=='sense'
+ const trimming=state.view==='trim'
+ hint.hidden=trimming
+ $('#trim span').textContent=label('Trim','裁切')
+ $('#trim-tools').hidden=!trimming
+ $('#undo').textContent=label('Undo','撤销')
+ $('#restore').textContent=label('Restore','还原')
+ $('#undo').disabled=cuts.length===1
+ $('#restore').disabled=!mask()
+ const count=connected().length
+ $('#trim-status').textContent=feedback==='retry'?label('Draw from edge to edge','请从一侧边缘划到另一侧'):
+   feedback?label(count+' of 8 sensors active','可用测点 '+count+' / 8'):label('Draw across the strip to cut','横跨条带划线裁切')
+ monitor.hidden=state.view!=='sense'&&!trimming
+ points.hidden=state.view!=='sense'
+ monitor.disabled=!state.power
+ monitor.setAttribute('aria-label',monitor.title+label(' · Active sensors: ',' · 可用测点 ')+count)
  Array.from(points.children).forEach((b,i)=>{
-  b.disabled=state.trim&&i>4
+  b.disabled=!enabled(i)
   b.setAttribute('aria-pressed',state.index===i)
   b.title=b.disabled?label('Removed','已移除'):zh?('测点 0'+(i+1)+' · '+['','低','中','高'][levels[i]]+'负载 · 点按更改'):('Sensor 0'+(i+1)+' · '+['','Low','Medium','High'][levels[i]]+' · Press to change')
   b.setAttribute('aria-label',b.title)
  })
 }
-const general='Drag to rotate · Tap a sensor or a device button'
+const general='Drag to rotate · Right-drag to pan · Tap a sensor or button'
 function press(i){
- if(i<0||i>7||(state.trim&&i>=5))return
+ if(!enabled(i))return
+ state.simulated=true
  state.open=false;state.link=state.power=true
  state.index=i;state.mode=0;levels[i]=levels[i]%3+1;state.view='sense'
  update('Point 0'+(i+1)+' · '+['','Low','Medium','High'][levels[i]]+' simulated load · Tap again to change','',i)
@@ -222,21 +357,23 @@ function act(id){
    state.link=state.open||!state.link;state.open=false;state.view='connect'
    update(state.link?'Band connected · 10 pins aligned':'Band unplugged · Tap Connect to reattach');break
   case 'trim':
-   state.open=false;state.trim=!state.trim;state.view='trim';state.power=false
-   if(state.trim&&state.index>4)state.index=4
-   update(state.trim?'Power off · Points 01–05 retained':'Full length restored · 8 sensing points');break
+   state.open=false;state.link=state.power=state.simulated=true;state.mode=0;state.view='trim'
+   feedback=''
+   clearStroke();camera.reset()
+   update('Cut preview · Draw across the strip');break
   case 'sense':
-   state.open=false;state.link=state.power=true;state.mode=0;state.view='sense'
+   state.open=false;state.link=state.power=state.simulated=true;state.mode=0;state.view='sense'
    update('Tap any active point to change its simulated load');break
   case 'power':
    state.open=false;state.power=!state.power;state.view='module'
    update(state.power?'Power on · Use Mode to change the display':'Power off · Press the power button to wake','power');break
   case 'mode':
    if(!state.power||state.open)return
-   state.mode=(state.mode+1)%3;state.view='module'
-   update(state.link?['Simulated load by point','Number of active sensors','Selected point · 0'+(state.index+1)][state.mode]:'Connect the band to see sensor data','mode');break
+   state.mode=(state.mode+1)%3
+   if(!['sense','trim'].includes(state.view))state.view='module'
+   update(state.link?['Simulated load by point','Number of active sensors',state.index<0?'No active sensors':'Selected point · '+pointName(state.index)][state.mode]:'Connect the band to see sensor data','mode');break
   case 'reset':
-   state=defaults();levels=[1,2,1,3,2,1,2,1];update(general);break
+   state=defaults();feedback='';restoreStrip();levels=[1,2,1,3,2,1,2,1];update(general,'reset');break
  }
 }
 for(let id of [...names,'reset','mode','power'])$('#'+id).onclick=()=>act(id)
@@ -251,26 +388,53 @@ function hit(e){
 }
 cn.onpointerdown=e=>{
  if(e.button||!e.isPrimary)return
+ if(state.view==='trim'&&motion){current=target();motion=null;redraw()}
  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,dx:current.dx,dy:current.dy,drag:false}
+ if(state.view==='trim')pointer.path=[[pointer.x,pointer.y]]
  cn.setPointerCapture(e.pointerId)
 }
 cn.onpointermove=e=>{
- if(!pointer){if(e.pointerType==='mouse')cn.style.cursor=hit(e)!==null?'pointer':'grab';return}
+ if(!pointer){
+   if(e.pointerType==='mouse'&&state.view!=='trim')cn.style.cursor=hit(e)!==null?'pointer':'grab'
+   return
+ }
  if(pointer.id!==e.pointerId)return
  let x=e.clientX-pointer.x,y=e.clientY-pointer.y
  if(!pointer.drag&&Math.hypot(x,y)<5)return
+ if(pointer.path){
+   pointer.drag=true
+   const samples=e.getCoalescedEvents?.()
+   for(const p of samples?.length?samples:[e]){
+     const [lastX,lastY]=pointer.path.at(-1)
+     if(Math.hypot(p.clientX-lastX,p.clientY-lastY)>=1)pointer.path.push([p.clientX,p.clientY])
+   }
+   stroke.setAttribute('points',pointer.path.join(' '))
+   return
+ }
  pointer.drag=true;cn.style.cursor='grabbing'
- current.dx=pointer.dx-x*4.4/innerWidth;current.dy=min(.87,max(-1.12,pointer.dy+y*2.35/innerHeight))
+ current.dx=pointer.dx-x*(render.flat?2*pi:4.4)/innerWidth;current.dy=min(.87,max(-1.12,pointer.dy+y*2.35/innerHeight))
  if(motion){for(let k of ['dx','dy'])motion.from[k]=motion.to[k]=current[k]}
  redraw()
 }
 cn.onpointerup=e=>{
  if(!pointer||pointer.id!==e.pointerId)return
+ if(pointer.path){
+   const {path,x,y,drag}=pointer
+   clearStroke()
+   if(!drag&&Math.hypot(e.clientX-x,e.clientY-y)<5)return
+   path.push([e.clientX,e.clientY])
+   // Invert the top-down projection in CSS pixels, including the user's pan.
+   const {zoom,panX,panY}=camera.view,mm=trimSpan/(innerWidth*zoom)
+   cutAt(path.map(([px,py])=>[trimCentre+(px-(.5+panX)*innerWidth)*mm,
+       ((.5+panY)*innerHeight-py)*mm]))
+   return
+ }
  let click=!pointer.drag;pointer=null;cn.style.cursor='grab'
  if(click){let id=hit(e);if(typeof id==='number')press(id);else if(id)act(id)}
 }
-cn.onlostpointercapture=cn.onpointercancel=()=>{pointer=null;cn.style.cursor='grab'}
-function resize(){redraw()}
+cn.onlostpointercapture=cn.onpointercancel=e=>{if(pointer?.id===e.pointerId)clearStroke()}
+function resize(){clearStroke();redraw()}
+addEventListener('blur',clearStroke)
 addEventListener('resize',resize)
 addEventListener('message',({source,data})=>{
  if(source!==parent||data?.kind!=='pf-view')return
@@ -293,6 +457,18 @@ document.addEventListener('fullscreenchange',()=>{
  labels();resize()
 })
 document.addEventListener('keydown',e=>{
+ if(orbiting()&&e.target===cn&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault()
+   current.dx+=(e.key==='ArrowRight'?-1:1)*2*pi/36
+   redraw();return
+ }
+ if(e.key==='Escape'&&pointer?.path)clearStroke()
+ if(state.view==='trim'&&(e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
+   e.preventDefault()
+   if(pointer?.path)clearStroke()
+   else $('#undo').click()
+   return
+ }
  if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return
  let key=e.key.toLowerCase()
  if(/^[1-8]$/.test(key))press(+key-1)
@@ -301,55 +477,10 @@ document.addEventListener('keydown',e=>{
 resize();update(general);motion=null;draw(current);$('#poster').hidden=true
 window.ready=true
 if(embedded)parent.postMessage({kind:'pf-ready'},'*')
-})().catch(async error=>{
-  // On a device without WebGL 2 use the same 36 R4 angles as the contact view.
-  console.warn(error.message)
-  const poster=document.querySelector('#poster')
-  poster.hidden=false
-  document.querySelectorAll('header,footer,#monitor').forEach(el=>el.hidden=true)
-  const old=document.querySelector('canvas')
-  old.hidden=true
-  const sheet=new Image()
-  sheet.src='assembly-orbit.webp?v=r4'
-  try{await sheet.decode()}catch{return}
-  const view=document.createElement('canvas'),ctx=view.getContext('2d')
-  view.width=sheet.naturalWidth/6
-  view.height=sheet.naturalHeight/6
-  view.style.objectFit='contain'
-  view.tabIndex=0
-  view.setAttribute('aria-label','Rotate PerfuBand')
-  old.replaceWith(view)
-  let angle=0,drag
-  function show(next){
-    angle=(Math.round(next)%36+36)%36
-    const {width:w,height:h}=view
-    ctx.clearRect(0,0,w,h)
-    ctx.drawImage(sheet,angle%6*w,Math.floor(angle/6)*h,w,h,0,0,w,h)
-  }
-  view.onpointerdown=e=>{
-    if(!e.isPrimary||e.button)return
-    drag={x:e.clientX,from:angle,id:e.pointerId}
-    view.setPointerCapture(e.pointerId)
-  }
-  view.onpointermove=e=>{
-    if(drag?.id===e.pointerId)show(drag.from+36*(e.clientX-drag.x)/innerWidth)
-  }
-  view.onlostpointercapture=()=>{drag=null}
-  view.onkeydown=e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-      e.preventDefault()
-      show(angle+(e.key==='ArrowRight'?1:-1))
-    }
-  }
-  addEventListener('message',({source,data})=>{
-    if(source===parent&&data?.kind==='pf-view'){
-      view.setAttribute('aria-label',data.lang==='zh-CN'?'旋转 PerfuBand':'Rotate PerfuBand')
-    }
-  })
-  show(0)
-  poster.hidden=true
-  window.ready=true
-  if(embedded)parent.postMessage({kind:'pf-ready'},'*')
+})().catch(error=>{
+ console.warn(error.message)
+ document.querySelector('#poster').hidden=false
+ document.querySelectorAll('header,footer,#monitor,canvas').forEach(el=>el.hidden=true)
 })
 
 </script></body></html>

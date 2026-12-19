@@ -157,7 +157,7 @@
       if (
         blocked() ||
         e.touches.length !== 1 ||
-        e.target.closest("input,select,textarea,.orbit,nav,dialog")
+        e.target.closest("input,select,textarea,.orbit,nav,dialog,canvas.drawing,canvas.moving")
       )
         return;
       const p = e.touches[0];

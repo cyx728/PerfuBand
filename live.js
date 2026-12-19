@@ -43,6 +43,7 @@ window.createPerfuBand = async (canvas) => {
   uniform vec4 stations[141];
   uniform vec3 centre, camera;
   uniform vec4 projection;
+  uniform vec4 inspection;
   uniform float split, pull;
   uniform vec2 press;
   out vec3 N, P, V, rest;
@@ -73,18 +74,21 @@ window.createPerfuBand = async (canvas) => {
     vec2 screen=vec2(dot(delta,x),dot(delta,y));
     float a=projection.z;
     screen=mat2(cos(a),-sin(a),sin(a),cos(a))*screen;
-    gl_Position=vec4(screen*vec2(1.,projection.w)*projection.y,depth*1.0210526-60.63158,depth);
+    // Zoom optically, without pushing the near plane through the assembly.
+    // The cutting surface uses a top-down orthographic projection.
+    screen*=mix(1.,depth/projection.x,inspection.w)*(1.+inspection.x);
+    gl_Position=vec4(screen*vec2(1.,projection.w)*projection.y+inspection.yz*depth,depth*1.0210526-60.63158,depth);
     N=n;V=z*projection.x-delta;P=p;
   }`;
   const fragment = `#version 300 es
   precision highp float;
   in vec3 N, P, V, rest;
   flat in int material,part;
-  uniform float split,cut;
+  uniform float split;
   uniform vec2 selected;
   uniform vec4 colours[64];
   uniform float metal[64];
-  uniform sampler2D oled;
+  uniform sampler2D oled, stripMask;
   uniform int displayMode;
   out vec4 result;
   float softbox(vec3 r,vec3 dir,float w){
@@ -92,7 +96,13 @@ window.createPerfuBand = async (canvas) => {
     return exp(-dot(d,d)/w);
   }
   void main(){
-    if(part==1 && rest.x>cut)discard;
+    // Mask in the flat, attached strip's millimetre coordinates so a drawn
+    // edge follows the film through bending, unplugging and layer separation.
+    float retained=1.;
+    if(part==1 && rest.x>=5.35){
+      retained=texture(stripMask,vec2(rest.x/275.,.5-rest.y/25.4)).r;
+      if(retained<.25)discard;
+    }
     if(part==4 && displayMode!=0)discard;
     vec3 n=normalize(N), v=normalize(V);
     if(dot(n,v)<0.)n=-n;
@@ -137,7 +147,7 @@ window.createPerfuBand = async (canvas) => {
       float d=length(vec2(rest.x-selected.x,rest.y));
       col=mix(col,vec3(.14,.56,1.),(.22+.64*smoothstep(6.,8.,d))*selected.y*(1.-smoothstep(8.8,9.1,d)));
     }
-    if(part==1 && abs(rest.x-cut)<.55)col=vec3(.15,.56,1.);
+    if(retained<.75){col=vec3(.13,.47,1.);alpha=1.;}
     result=vec4(col,clamp(alpha,0.,1.));
   }`;
   const program = gl.createProgram();
@@ -169,9 +179,27 @@ window.createPerfuBand = async (canvas) => {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  const pull=uniform("pull"), cut=uniform("cut"), press=uniform("press"),
+  const pull=uniform("pull"), inspection=uniform("inspection"), press=uniform("press"),
     selection=uniform("selected"), display=uniform("displayMode");
-  gl.uniform1f(cut, 300);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.uniform1i(uniform("stripMask"),1);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  const intact={width:1,height:1,data:new Uint8Array([255])};
+  let currentMask;
+  function setMask(mask){
+    if(mask===currentMask)return;
+    currentMask=mask;
+    const {width,height,data}=mask || intact;
+    gl.activeTexture(gl.TEXTURE1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,width,height,0,gl.RED,gl.UNSIGNED_BYTE,data);
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  setMask(null);
   let offset = 0;
   const draws = layout.map(([material, num, count]) => {
     const vao = gl.createVertexArray();
@@ -291,11 +319,13 @@ window.createPerfuBand = async (canvas) => {
 
 
   // Delegate picking to the same projection used by the interactive camera.
-  render.inspect = ({focus,yaw,pitch,span,aspect,bend,unplug,open,trim,on,screen,selected,amount,keys})=>{
+  render.inspect = ({focus,yaw,pitch,span,aspect,bend,unplug,open,mask,flat,view,on,screen,selected,amount,keys})=>{
     bendFilm(bend);
     separate(open,unplug);
     gl.uniform2fv(press,keys);
-    gl.uniform1f(cut,trim ? 185+(1-trim)*94 : 300);
+    setMask(mask);
+    const {zoom,panX,panY}=view;
+    gl.uniform4f(inspection,zoom-1,2*panX,-2*panY,flat);
     gl.uniform2f(selection,selected<0 ? -1 : 54.5+30*selected,amount);
     gl.uniform1i(display,!on ? 1 : screen ? 2 : 0);
     if(screen)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,screen);
@@ -307,14 +337,15 @@ window.createPerfuBand = async (canvas) => {
     const touches=[];
     function hit(x,y,z,r,id){
       const dx=x-focus[0],dz=z-focus[1],along=dx*sa-y*ca;
-      const scale=1/(span-36/74*(along*cp+dz*sp));
-      touches.push({id,x:(.5+scale*(dx*ca+y*sa))*innerWidth,
-        y:(.5-scale*aspect*(dz*cp-along*sp))*innerHeight,r:Math.max(11,r*scale*innerWidth)});
+      const scale=zoom*((1-flat)/(span-36/74*(along*cp+dz*sp))+flat/span);
+      touches.push({id,x:(.5+panX+scale*(dx*ca+y*sa))*innerWidth,
+        y:(.5+panY-scale*aspect*(dz*cp-along*sp))*innerHeight,r:Math.max(11,r*scale*innerWidth)});
     }
     hit(-53.5,7,19+open*51,6.8,"power");
     hit(-53.5,-7,19+open*51,6.8,"mode");
     hit(-31.5,-1.22,14+open*29,9,on?"mode":"power");
-    for(let i=0;i<(trim>.5?5:8);i++){
+    for(let i=0;i<8;i++){
+      if(mask && !mask.sensors[i])continue;
       const u=(54.5+30*i)*.5,k=4*Math.floor(u),f=u%1;
       hit(stations[k]*(1-f)+stations[k+4]*f+unplug,0,stations[k+1]*(1-f)+stations[k+5]*f+1+open*32,9,i);
     }
