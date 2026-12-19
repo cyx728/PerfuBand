@@ -446,12 +446,19 @@ const translations = {
     "在 PerfuBand 之外，我希望未来能致力于研发更多人用得起的医疗技术，让科学突破真正回应人们的日常需求。",
   "I envision a world where physical limitations no longer dictate a person’s freedom, opportunities, or quality of life.":
     "我期待有一天，身体上的限制不再决定一个人的自由、机遇和生活质量。",
-  "As PerfuBand’s Biomedical Research and Product Development Lead, I study how human tissue responds to pressure from braces and prosthetic sockets.":
-    "作为 PerfuBand 的生物医学研究与产品研发负责人，我关注支具或假肢接受腔与人体接触时，局部组织如何承受压力。",
-  "I combined principles of tissue biomechanics with flexible sensing technology to design a system for measuring and analyzing pressure at multiple points. By comparing readings along the strip, wearers and fitters can identify where pressure is concentrated and see how it shifts after an adjustment.":
-    "我将组织生物力学原理与柔性传感技术相结合，设计了多点压力监测与分析方案。通过比较传感带上不同测点的读数，佩戴者和适配师可以找出压力集中的位置，并观察调整后压力分布的变化。",
-  "I ranked first in my region in the biology track of the National Youth Talent Program and have earned multiple awards in international biology and chemistry competitions.":
-    "我曾在全国中学生英才计划中取得生物学科自治区第一名，并在国际生物学和化学竞赛中多次获奖。",
+  "As PerfuBand’s": "作为 PerfuBand 的",
+  "Biomedical Research and Product Development Lead": "生物医学研究与产品研发负责人",
+  ", I study how human tissue responds to pressure from braces and prosthetic sockets.":
+    "，我关注支具或假肢接受腔与人体接触时，局部组织如何承受压力。",
+  "I combined principles of tissue biomechanics with flexible sensing technology to design a system for measuring and analyzing pressure at multiple points.":
+    "我将组织生物力学原理与柔性传感技术相结合，设计了多点压力监测与分析方案。",
+  "By comparing readings along the strip, wearers and fitters can identify where pressure is concentrated and see how it shifts after an adjustment.":
+    "通过比较传感带上不同测点的读数，佩戴者和适配师可以找出压力集中的位置，并观察调整后压力分布的变化。",
+  "I measured the dimensions of each component and designed the first version of the reader’s enclosure. I also helped develop and refine the 3D model used on our website and in our project video.":
+    "我测量了各个器件的尺寸，并设计了读出器的初版外壳。我还参与了官网和项目视频所用三维模型的开发与优化。",
+  "I ranked first in my region in the biology track of the National Youth Talent Program and have earned":
+    "我曾在全国中学生英才计划中取得生物学科自治区第一名，并在",
+  "multiple awards in international biology and chemistry competitions.": "国际生物学和化学竞赛中多次获奖。",
   "References and acknowledgments.": "参考资料与致谢。",
   "We thank the authors and organizations listed below. Though they are outside our team, their published work helped us understand the challenges of measuring pressure and informed the design of PerfuBand.": "感谢以下资料的作者和相关机构。虽然他们并非团队成员，但他们公开的研究和资料帮助我们理解了压力测量中的难点，为 PerfuBand 的设计提供了参考。",
   "PerfuBand — Team": "PerfuBand — 团队",
