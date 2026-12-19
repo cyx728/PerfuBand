@@ -44,9 +44,15 @@ const translations = {
   Design: "产品设计",
   "How to Use": "使用方式",
   Technology: "技术原理",
-  Validation: "验证计划",
   Business: "商业分析",
   Team: "团队",
+  Video: "视频",
+  "See the video": "查看视频",
+  "PerfuBand — Video": "PerfuBand — 视频",
+  "PerfuBand in action.": "PerfuBand 演示视频",
+  "A video introduction to PerfuBand and its eight sensing pads.": "通过视频了解 PerfuBand 和八个压力测点。",
+  "Coming soon on Bilibili": "即将在哔哩哔哩发布",
+  "Watch on Bilibili ↗": "前往哔哩哔哩观看 ↗",
   Contact: "联系我们",
   "Contact us": "联系我们",
   "PerfuBand 3D model": "PerfuBand 3D 整机模型",
@@ -235,7 +241,6 @@ const translations = {
     "。以千帕（kPa）为单位报告结果之前，还需标定压力和有效受力面积。",
   "Peak pressure, averages and time under load can guide a review. Only eight locations are sampled. Any estimates between points must be labeled.":
     "峰值压力、平均压力和受压时长可为复查提供参考。传感带只在八个位置采样，测点之间的估计值必须注明。",
-  "See the test plan": "查看验证计划",
   "Exploded view of a sensor face, conductive base and traces":
     "压感面、导电基座与走线的分层视图",
   "Enlarge the view of the sensor face, conductive base and traces":
@@ -255,7 +260,6 @@ const translations = {
     "测点 i 在时刻 t 的压力估计值等于标定函数作用于该点的原始信号",
   "Explore how each pressure sensor would translate a change in resistance to a reading.":
     "了解各个压力传感器如何把电阻变化转化为读数。",
-  "PerfuBand — Validation": "PerfuBand — 验证计划",
   "What we’ll test.": "如何验证？",
   "The 3D layout is complete. Next we’ll test the sensors, cut edges, wireless link and fit on simulated limbs and braces.":
     "三维布局已完成。下一步将在模拟肢体和支具上，测试传感器、裁切边缘、无线连接与贴合情况。",

@@ -1,0 +1,91 @@
+.video main {
+  height: var(--screen);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.film {
+  width: min(90vw, 76rem, calc((100dvh - var(--bar) - 10rem) * 16 / 9));
+  width: min(90cqw, 76rem, calc((100cqh - 10rem) * 16 / 9));
+  display: grid;
+  gap: clamp(0.85rem, 2.4cqh, 1.5rem);
+}
+.film-heading,
+.film-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.film-heading {
+  flex-wrap: wrap;
+}
+.film-heading span {
+  color: var(--muted);
+}
+.film-heading,
+.film-links {
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+}
+#player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(0.85rem, 1.8vw, 1.5rem);
+  background: #071525;
+}
+#player > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.film-links a,
+.film-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.5rem;
+}
+.film a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .film {
+    gap: 1.35rem;
+  }
+  .film-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-height: 550px) {
+  .film {
+    width: min(92vw, calc((100dvh - var(--bar) - 5.8rem) * 16 / 9));
+    gap: 0.4rem;
+  }
+  .film-heading h1 {
+    font-size: 1.1rem;
+  }
+  .film-heading,
+  .film-links {
+    font-size: 0.85rem;
+  }
+  .film-links a,
+  .film-heading a {
+    min-height: 1.8rem;
+  }
+}
+@media (max-height: 385px) {
+  .film {
+    width: min(92vw, calc((100dvh - var(--bar) - 3.5rem) * 16 / 9));
+  }
+  .film-heading {
+    justify-content: center;
+  }
+  .film-heading h1,
+  .film-links {
+    display: none;
+  }
+}
