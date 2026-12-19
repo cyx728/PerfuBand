@@ -355,6 +355,7 @@ nav a[aria-current] {
   justify-content: center;
 }
 .launch h1 {
+  font-size: calc(min(11.8vw, 18svh, 12.5rem) * var(--heading-scale));
   letter-spacing: -0.026em;
   line-height: 1.12;
   background: linear-gradient(#faffff 18%, #d7f7f4 55%, #79acac 99%);
@@ -1415,6 +1416,9 @@ dialog:has(.surface > img) {
   .launch {
     min-height: 32rem;
   }
+  .launch h1 {
+    font-size: calc(14vw * var(--heading-scale));
+  }
   .lead {
     font-size: 1.3rem;
   }
@@ -1647,6 +1651,9 @@ dialog:has(.surface > img) {
 @media (max-width: 620px) and (orientation: portrait) {
   .launch {
     height: clamp(37rem, calc(99svh - 3.4rem), 58rem);
+  }
+  .launch h1 {
+    font-size: calc(17vw * var(--heading-scale));
   }
   .sweep {
     width: min(101vw, 57svh);

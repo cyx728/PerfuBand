@@ -840,6 +840,9 @@ html.overview:has(.model-view.expanded) {
   }
 }
 @media (max-height: 740px) and (orientation: landscape) {
+  .index .launch h1 {
+    font-size: calc(15dvh * var(--heading-scale));
+  }
   .index .sweep {
     width: min(92vw, 131dvh);
   }
@@ -959,6 +962,9 @@ html[data-theme="light"] .macro img {
   }
   .studio canvas {
     width: min(128vw, 71dvh);
+  }
+  .index .launch h1 {
+    font-size: calc(min(17vw, 9.3dvh) * var(--heading-scale));
   }
   .index .sweep {
     width: min(99vw, 54dvh);
