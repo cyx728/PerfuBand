@@ -12,6 +12,8 @@
     if (element.textContent !== String(text)) element.textContent = text;
   };
   const zh = () => document.documentElement.lang === "zh-CN";
+  const tr = (en, cn) => zh() ? cn : en;
+  let review, syncState;
   const supported = window.isSecureContext && navigator.bluetooth?.requestDevice;
   const unsupported = "Bluetooth is unavailable here. Open the HTTPS site in a compatible browser such as Chrome on Android or desktop.";
   const lost = "Reader disconnected. Reconnect or try a simulated device.";
@@ -51,6 +53,7 @@
     active = null;
     clearInterval(historyTimer);
     if (previous) {
+      previous.sync?.close();
       clearInterval(previous.timer);
       clearTimeout(previous.timeout);
       previous.device?.removeEventListener("gattserverdisconnected", previous.disconnected);
@@ -60,6 +63,8 @@
       history();
     }
     recent.length = 0;
+    syncState = null;
+    el("sync-status").hidden = true;
     selected = 0;
     el("demo-strip").hidden = el("live").hidden = true;
     el("welcome").hidden = false;
@@ -124,9 +129,29 @@
         const initial = await signal.readValue();
         if (active === session && !recent.length) ingest(session, decode(initial));
       }
+      if (active === session) {
+        session.sync = new MinuteSync(primary, store, session.name, (state, n, total) => {
+          if (active !== session) return;
+          syncState = { state, n, total };
+          showSync();
+          if (state !== "sync" || n % 512 === 0) history();
+        });
+      }
     } catch {
       if (active === session) stop(failed);
     }
+  }
+
+  function showSync() {
+    if (!syncState) return;
+    const { state, n, total } = syncState;
+    const status = el("sync-status");
+    status.hidden = false;
+    status.textContent = state === "paused"
+      ? tr("Minute log unavailable. Check firmware and browser storage, then reconnect.", "分钟记录同步暂停，请检查固件和浏览器存储后重连。")
+      : state === "sync"
+        ? tr("Syncing minute log · ", "正在同步分钟记录 · ") + n + " / " + total
+        : tr("Minute log synced · On reader ", "分钟记录已同步 · 设备内共 ") + n + tr(" samples", " 条");
   }
 
   function simulate() {
@@ -174,8 +199,8 @@
     draw(series, max);
   }
 
-  function draw(series, max) {
-    const canvas = el("chart");
+  function draw(series, max, past = false) {
+    const canvas = el(past ? "past" : "chart");
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const dpr = window.devicePixelRatio || 1;
@@ -205,9 +230,14 @@
     ctx.lineJoin = "round";
     ctx.strokeStyle = accent;
     let start, x, y;
-    const base = recent.at(-1)[0] - 30000;
+    const points = past ? review.rows : recent;
+    const base = past ? points[0][0] : recent.at(-1)[0] - 30000;
+    const duration = Math.max(1, points.at(-1)[0] - base);
+    const gap = past && review.meta.source === "minute" ? 90000 : 750;
+    const xpos = i => 38 + (w - 44) * (points[i][0] - base) / duration;
     function finish() {
       if (start === undefined) return;
+      if (x === start) ctx.lineTo(x + .8, y);
       ctx.stroke();
       ctx.lineTo(x, h - 9);
       ctx.lineTo(start, h - 9);
@@ -217,8 +247,8 @@
     }
     series.forEach((v, i) => {
       if (v === null) return finish();
-      if (i && recent[i][0] - recent[i - 1][0] > 750) finish();
-      x = 38 + (w - 44) * (recent[i][0] - base) / 30000;
+      if (i && points[i][0] - points[i - 1][0] > gap) finish();
+      x = xpos(i);
       y = h - 9 - (h - 18) * v / max;
       if (start === undefined) {
         start = x;
@@ -227,15 +257,30 @@
       } else ctx.lineTo(x, y);
     });
     finish();
-    if (series.at(-1) !== null) {
+    const marker = past ? Number(el("scrub").value) : series.length - 1;
+    if (past) {
       ctx.beginPath();
-      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.lineWidth = 1;
+      ctx.moveTo(xpos(marker), 9);
+      ctx.lineTo(xpos(marker), h - 9);
+      ctx.stroke();
+    }
+    if (series[marker] !== null) {
+      ctx.beginPath();
+      ctx.arc(xpos(marker), h - 9 - (h - 18) * series[marker] / max, 4, 0, Math.PI * 2);
       ctx.fillStyle = accent;
       ctx.fill();
     }
   }
 
   function describe(row, info) {
+    if (row.source === "minute") {
+      const day = row.unknown ? tr("Clock unset · Boot time", "未校时 · 开机后") :
+        new Date(row.start).toLocaleDateString(document.documentElement.lang);
+      info.textContent = day + " · " + clockLabel(row, row.start) + " – " +
+        clockLabel(row, row.end) + " · " + row.count + tr(" samples", " 条");
+      return;
+    }
     const duration = Math.floor(Math.max(0, row.end - row.start) / 1000);
     const clock = Math.floor(duration / 60) + ":" + String(duration % 60).padStart(2, "0");
     info.textContent = new Date(row.start).toLocaleString(document.documentElement.lang) + " · " + clock;
@@ -250,6 +295,11 @@
     catch { el("warning").textContent = "Export failed. Try downloading one session at a time."; }
   }
 
+  function titleFor(row) {
+    if (row.source === "minute") return tr("Minute averages · ", "分钟均值 · ") + row.name;
+    return row.source === "device" ? "Bluetooth · " + row.name : simName;
+  }
+
   function history() {
     el("sessions").replaceChildren();
     el("download").disabled = !store.sessions.size;
@@ -258,10 +308,13 @@
       const item = document.createElement("li");
       item.className = "split";
       const title = document.createElement("div");
-      title.textContent = row.source === "device" ? "Bluetooth · " + row.name : simName;
+      title.textContent = titleFor(row);
       const info = document.createElement("small");
       describe(row, info);
       title.append(info);
+      const plot = document.createElement("button");
+      plot.textContent = "View curve";
+      plot.onclick = () => openReview(row);
       const save = document.createElement("button");
       save.textContent = "ZIP ↓";
       save.onclick = () => download([row]);
@@ -273,15 +326,100 @@
       }
       remove.onclick = async () => {
         if (!confirm(zh() ? "删除本次记录？" : "Delete this recording?")) return;
-        try { await store.remove(row.id); history(); }
+        try {
+          await store.remove(row.id);
+          if (review?.meta.id === row.id) closeReview();
+          history();
+        }
         catch { el("warning").textContent = "Could not delete this recording."; }
       };
-      item.append(title, save, remove);
+      item.append(title, plot, save, remove);
       el("sessions").append(item);
     }
   }
 
+  function clockLabel(meta, ms) {
+    if (meta.unknown) return "+" + Math.floor(ms/3600000) + ":" +
+      String(Math.floor(ms/60000)%60).padStart(2, "0");
+    return new Date(ms).toTimeString().slice(0, 8);
+  }
+
+  function closeReview() {
+    review = null;
+    el("review").hidden = true;
+  }
+
+  async function openReview(row) {
+    try {
+      const meta = { ...row };
+      const rows = (await store.batches(row.id)).flatMap(batch => batch.rows).slice(0, meta.count);
+      if (!rows.length) throw Error("Missing record");
+      review = { meta, rows };
+      const first = rows.find(r => r[2]);
+      el("review-point").selectedIndex = first ? first[3].findIndex(mv => mv !== null) : 0;
+      const scrub = el("scrub");
+      scrub.max = rows.length - 1;
+      scrub.value = rows.length - 1;
+      scrub.disabled = rows.length === 1;
+      el("review").hidden = false;
+      drawReview();
+      el("review").scrollIntoView({ block: "start" });
+    } catch {
+      el("warning").textContent = tr("Unable to load the recording.", "无法加载记录。");
+    }
+  }
+
+  function drawReview() {
+    if (!review) return;
+    const { meta, rows } = review;
+    const i = el("review-point").selectedIndex;
+    const mv = el("review-unit").selectedIndex === 1;
+    const index = Number(el("scrub").value);
+    const step = mv ? 500 : 5;
+    if (review.i !== i || review.mv !== mv) {
+      review.i = i;
+      review.mv = mv;
+      let peak = 0;
+      review.series = rows.map(r => {
+        const raw = r[3][i];
+        const v = raw === null || mv ? raw : pressure(raw);
+        if (v > peak) peak = v;
+        return v;
+      });
+      review.max = Math.max(step, Math.ceil(peak * 1.08 / step) * step);
+      review.empty = review.series.every(n => n === null);
+    }
+    const v = review.series[index];
+    set(el("review-name"), titleFor(meta));
+    describe(meta, el("review-meta"));
+    set(el("review-value"), v === null ? "N/A" : mv ? v + " mV" : v.toFixed(1) + " kPa");
+    set(el("begin"), clockLabel(meta, rows[0][0]));
+    set(el("until"), clockLabel(meta, rows.at(-1)[0]));
+    set(el("moment"), clockLabel(meta, rows[index][0]));
+    set(el("position"), review.empty ? tr("No readings at this point", "此测点没有有效读数") : (index + 1) + " / " + rows.length);
+    draw(review.series, review.max, true);
+  }
+
+  el("dismiss").onclick = closeReview;
+  el("review-unit").onchange = el("review-point").onchange = el("scrub").oninput = drawReview;
+  el("past").onclick = e => {
+    if (!review) return;
+    const rows = review.rows;
+    const f = (e.offsetX - 38) / Math.max(1, e.currentTarget.clientWidth - 44);
+    const t = rows[0][0] + f * (rows.at(-1)[0] - rows[0][0]);
+    let lo = 0, hi = rows.length - 1;
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (rows[mid][0] < t) lo = mid + 1;
+      else hi = mid;
+    }
+    el("scrub").value = lo && t - rows[lo-1][0] < rows[lo][0] - t ? lo - 1 : lo;
+    drawReview();
+  };
+  new ResizeObserver(drawReview).observe(el("past"));
+
   for (let i = 0; i < 8; i++) {
+    el("review-point").add(new Option("C" + i));
     const button = document.createElement("button");
     button.innerHTML = "<b>C" + i + "</b><i></i><span></span>";
     button.onclick = () => { selected = i; render(); };
@@ -299,8 +437,8 @@
   el("stop").onclick = () => stop();
   for (const button of document.querySelectorAll(".simulate")) button.onclick = simulate;
   el("download").onclick = () => download([...store.sessions.values()]);
-  el("language").addEventListener("click", history);
-  el("theme").addEventListener("click", render);
+  el("language").addEventListener("click", () => { history(); drawReview(); showSync(); });
+  el("theme").addEventListener("click", () => { render(); drawReview(); });
   new ResizeObserver(render).observe(el("chart"));
   window.addEventListener("pagehide", () => stop());
   store.ready.then(history);

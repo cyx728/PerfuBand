@@ -30,12 +30,13 @@
     </script>
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="experience.css?v=8" />
-    <link rel="stylesheet" href="monitor.css" />
+    <link rel="stylesheet" href="monitor.css?v=minutes1" />
     <script src="site.js" defer></script>
-    <script src="language.js?v=8" defer></script>
+    <script src="language.js?v=minutes1" defer></script>
     <script src="preferences.js" defer></script>
-    <script src="recordings.js" defer></script>
-    <script src="monitor.js" defer></script>
+    <script src="recordings.js?v=minutes1" defer></script>
+    <script src="minutes.js" defer></script>
+    <script src="monitor.js?v=minutes1" defer></script>
   </head>
   <body class="monitor paper" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -112,8 +113,9 @@
           <h1 id="device-name"></h1>
           <button id="stop" class="outline">Disconnect</button>
         </div>
+        <p id="sync-status" class="note" role="status" hidden></p>
         <div id="waiting" hidden>
-          <span role="status">No active points. Plug in the strip and press each pad.</span>
+          <span role="status">Plug in the strip and press its last point.</span>
           <button class="simulate">Try a simulated device →</button>
         </div>
         <div class="instruments">
@@ -137,7 +139,7 @@
             <div id="points"></div>
           </div>
         </div>
-        <p class="note">Pressure is estimated. A point goes idle after 15 seconds without a signal. Press it to reactivate.</p>
+        <p class="note">Pressure is estimated. Press the farthest point to enable it and all preceding points until reset.</p>
       </section>
       <section id="archive">
         <div class="split">
@@ -149,8 +151,26 @@
             Download all (.zip)
           </button>
         </div>
-        <p class="note">Sessions are saved only in this browser. Each CSV includes voltage and estimated pressure.</p>
+        <p class="note">The reader saves one average per minute for about 28 days. Bluetooth syncs this log to this browser. Live sessions are stored separately.</p>
         <p id="warning" role="alert"></p>
+        <div id="review" hidden>
+          <div class="split">
+            <h3 id="review-name"></h3>
+            <button id="dismiss" class="outline">Close</button>
+          </div>
+          <div id="review-meta" class="note"></div>
+          <div class="split review-controls">
+            <div>
+              <select id="review-point" aria-label="Sensor points"></select>
+              <select id="review-unit" aria-label="Unit"><option>kPa</option><option>mV</option></select>
+            </div>
+            <strong id="review-value"></strong>
+          </div>
+          <canvas id="past" role="img" aria-label="Recorded values"></canvas>
+          <div class="split axis"><span id="begin"></span><span id="until"></span></div>
+          <input id="scrub" type="range" min="0" value="0" aria-label="Sample time" />
+          <div class="split note"><span id="moment"></span><span id="position"></span></div>
+        </div>
         <p id="empty">No recordings yet.</p>
         <ul id="sessions"></ul>
       </section>

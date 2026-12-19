@@ -154,6 +154,37 @@
 #sessions small { font-size: .84rem; }
 #sessions button { font-size: .9rem; min-width: 44px; }
 #sessions button:last-child { color: var(--muted); }
+#sync-status { color: var(--link); margin-top: .65rem; }
+#sessions li > div { flex-basis: 55%; }
+#sessions li { justify-content: flex-start; }
+#sessions button:first-of-type { margin-left: auto; font-weight: 600; }
+#review {
+  margin: 1.5rem 0;
+  background: var(--soft);
+  border-radius: 1.4rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  scroll-margin-top: calc(var(--bar) + 3rem);
+}
+#review h3 { font-size: clamp(1.1rem, 2.2vw, 1.45rem); overflow-wrap: anywhere; }
+#review .note { display: flex; margin-top: .35rem; }
+.review-controls { margin: 1.4rem 0 1rem; }
+#review select {
+  font: inherit;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--ground);
+  border: 1px solid var(--divider);
+  padding: .55rem .7rem;
+  border-radius: 1.2rem;
+  min-height: 44px;
+}
+#review-value { color: var(--link); font-size: clamp(1.15rem, 3vw, 1.7rem); }
+#past { display: block; width: 100%; height: clamp(9rem, 25vh, 18rem); cursor: crosshair; }
+#scrub { width: 100%; accent-color: var(--link); height: 36px; margin: .4rem 0 0; }
+@media (max-width: 550px) {
+  #sessions li > div { flex-basis: 100%; }
+  #sessions button:first-of-type { margin-left: 0; margin-right: auto; }
+}
 @media (max-width: 760px) {
   .monitor main { width: 89%; }
   #welcome {

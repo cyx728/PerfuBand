@@ -12,12 +12,17 @@ class Recordings {
   }
 
   async open() {
-    const request = indexedDB.open("perfuband-monitor", 1);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore("sessions", { keyPath: "id" });
-      request.result.createObjectStore("frames");
+    const request = indexedDB.open("perfuband-monitor", 2);
+    request.onupgradeneeded = event => {
+      if (event.oldVersion < 1) {
+        request.result.createObjectStore("sessions", { keyPath: "id" });
+        request.result.createObjectStore("frames");
+      }
+      request.result.createObjectStore("cursors");
     };
+    request.onblocked = this.onError;
     this.db = await this.result(request);
+    this.db.onversionchange = () => this.db.close();
     const rows = await this.result(this.db.transaction("sessions").objectStore("sessions").getAll());
     for (const row of rows) this.sessions.set(row.id, row);
   }
@@ -75,6 +80,61 @@ class Recordings {
     return IDBKeyRange.bound([id, 0], [id, Infinity]);
   }
 
+  async cursor(reader) {
+    await this.ready;
+    if (!this.db) throw Error("No storage");
+    return (await this.result(this.db.transaction("cursors").objectStore("cursors").get(reader))) || 0;
+  }
+
+  // Commit the imported frames and the next unread index in one transaction.
+  async importMinutes(reader, name, frames, bootFirst, epoch) {
+    const tx = this.db.transaction(["sessions", "frames", "cursors"], "readwrite");
+    const done = new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+    const cursors = tx.objectStore("cursors");
+    const previous = await this.result(cursors.get(reader)) || 0;
+    const groups = new Map();
+    for (const [index, stamp, mask, mv] of frames) {
+      if (index < previous) continue;
+      const relative = stamp < 0x40000000;
+      const unknown = relative && index < bootFirst;
+      const seconds = relative ? (stamp & 262143) * 60 : stamp;
+      const time = 1000 * (seconds + (relative && !unknown ? epoch : 0));
+      const date = new Date(time - new Date(time).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const key = unknown ? "boot-" + (index - (stamp & 262143) + 1) + "-" + Math.floor(seconds / 86400) : date;
+      const id = reader + "-" + key;
+      if (!groups.has(id)) groups.set(id, { unknown, rows: [] });
+      groups.get(id).rows.push([time, index, mask, mv]);
+    }
+    const changed = [];
+    const meta = tx.objectStore("sessions");
+    for (const [id, { unknown, rows }] of groups) {
+      const row = (await this.result(meta.get(id))) || {
+        id, source: "minute", name, unknown, start: rows[0][0], count: 0,
+      };
+      const first = row.count;
+      tx.objectStore("frames").put({ first, rows }, [id, first]);
+      row.count += rows.length;
+      row.end = rows.at(-1)[0];
+      meta.put(row);
+      changed.push(row);
+    }
+    cursors.put(Math.max(previous, frames.at(-1)[0] + 1), reader);
+    await done;
+    for (const row of changed) this.sessions.set(row.id, row);
+  }
+
+  async batches(id) {
+    this.flush();
+    const batches = this.db
+      ? await this.result(this.db.transaction("frames").objectStore("frames").getAll(this.range(id)))
+      : [];
+    batches.push(...(this.unsaved.get(id) || []));
+    return batches.sort((a, b) => a.first - b.first);
+  }
+
   async remove(id) {
     if (id === this.current?.id) return;
     if (this.db) {
@@ -96,19 +156,16 @@ class Recordings {
     const encoder = new TextEncoder();
     const header = ["utc", "source", "sequence", "active_mask"];
     for (let n = 0; n < 8; n++) header.push("C" + n + "_mV", "C" + n + "_est_kPa");
-    for (const { id, source, count } of sessions) {
-      const batches = this.db
-        ? await this.result(this.db.transaction("frames").objectStore("frames").getAll(this.range(id)))
-        : [];
-      batches.push(...(this.unsaved.get(id) || []));
-      batches.sort((a, b) => a.first - b.first);
-      const parts = [encoder.encode(header.join(",") + "\r\n")];
+    for (const { id, source, count, unknown } of sessions) {
+      const batches = await this.batches(id);
+      const fields = unknown ? ["seconds_since_boot", ...header.slice(1)] : header;
+      const parts = [encoder.encode(fields.join(",") + "\r\n")];
       let written = 0;
       for (const batch of batches) {
         let csv = "";
         for (const [time, sequence, mask, values] of batch.rows) {
           if (written >= count) break;
-          const line = [new Date(time).toISOString(), source, sequence, mask];
+          const line = [unknown ? time / 1000 : new Date(time).toISOString(), source, sequence, mask];
           for (const mv of values) line.push(mv, mv === null ? "" : pressure(mv).toFixed(1));
           csv += line.join(",") + "\r\n";
           written++;
