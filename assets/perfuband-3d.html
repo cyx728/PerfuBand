@@ -8,8 +8,8 @@ canvas{cursor:grab;touch-action:pan-y pinch-zoom}canvas:active{cursor:grabbing}
 #poster{object-fit:contain;pointer-events:none}
 @font-face{font-family:"Alibaba PuHuiTi";font-weight:700;font-display:swap;src:url("fonts/AlibabaPuHuiTi-3-85-Bold.woff") format("woff")}
 header,footer{position:fixed;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:4.5vh;left:4%;right:4%;gap:10px}
-header b{font:700 clamp(20px,2.1vw,34px)/1.2 "Alibaba PuHuiTi",Arial,sans-serif;letter-spacing:-.037em;display:flex;align-items:center;gap:.35em}
-header b svg{width:1.42em;stroke:var(--a);stroke-width:3.7}
+header>b{font:700 clamp(20px,2.1vw,34px)/1.2 "Alibaba PuHuiTi",Arial,sans-serif;letter-spacing:-.037em;display:flex;align-items:center;gap:.35em}
+header>b svg{width:1.42em;stroke:var(--a);stroke-width:3.7}
 button{cursor:pointer;pointer-events:auto;border:1px solid transparent;color:inherit;font:inherit;font-weight:550;background:none;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;min-height:40px;border-radius:50px;padding:0 15px;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 button:hover,button:focus-visible{color:var(--a);border-color:var(--l)}button[aria-pressed=true]{background:#104eb9;color:#fff}button:disabled{opacity:.32;cursor:default}button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 nav button[aria-pressed=true]:hover,#points button[aria-pressed=true]:hover{background:#1348ad;color:#fff}
@@ -17,22 +17,22 @@ svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:ro
 .tools,.tools div,nav,#points{display:flex;align-items:center;gap:5px}
 .tools button,nav,#points{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--l)}
 .tools button{height:40px;padding:0 13px;font-size:13px}.tools .round{padding:0;width:40px}.tools button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:var(--glass)}
-.tools button:disabled{pointer-events:auto}#power{min-width:90px}
+.tools button:disabled{pointer-events:auto}
 footer{bottom:4vh;left:0;right:0;flex-direction:column;gap:14px}
 nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
 #points button{width:38px;padding:0;font:600 13px ui-monospace,monospace}
-#hint{font-size:13px;letter-spacing:.015em;color:var(--muted);text-align:center;padding:0 12px}
-.emb body,.emb{background:transparent;color-scheme:normal}.emb header b,.emb #bg{display:none}
+
+.emb body,.emb{background:transparent;color-scheme:normal}.emb header>b,.emb #bg{display:none}
 .emb header{top:1.8%;left:4%;right:4%;justify-content:flex-end}.emb footer{bottom:2%;gap:8px}
-.emb button{font-size:12px;min-height:34px;padding:0 10px;gap:5px}.emb button svg{width:16px}.emb .tools button{height:34px}.emb .round{width:34px;padding:0}.emb #power{min-width:70px}.emb #hint{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+.emb button{font-size:12px;min-height:34px;padding:0 10px;gap:5px}.emb button svg{width:16px}.emb .tools button{height:34px}.emb .round{width:34px;padding:0}
 .light{--a:#104eb9;--ink:#18191c;--muted:#54555d;--l:#071f5815;--glass:#e9eef9f2}.light nav button[aria-pressed=true],.light #points button[aria-pressed=true]{color:#fff}
 .emb canvas{mask-image:linear-gradient(transparent,#000 10%,#000 77%,transparent 90%),linear-gradient(to right,transparent,#000 7%,#000 94%,transparent);mask-composite:intersect}
-@media(max-width:740px){button,.emb button{font-size:12px;padding:0 8px;gap:4px}button svg{width:16px}.tools{gap:5px}nav,#points{gap:2px;padding:4px}#hint{font-size:12px}.tools button{padding:0 9px}#power{min-width:70px}}
-@media(max-width:550px){header{flex-direction:column;gap:16px;top:4%}.emb header{flex-direction:row;justify-content:center}.tools button,.emb .tools button{height:34px;min-height:34px;font-size:11px;padding:0 9px}.tools .round,.emb .tools .round{width:34px;padding:0}.tools .round span{display:none}nav button,.emb nav button{flex-direction:column;gap:3px;min-width:0;flex:1;padding:4px 1px;font-size:11px;border-radius:15px;min-height:44px}nav{width:94%;max-width:410px;border-radius:19px}#points button,.emb #points button{min-height:32px;font-size:11px;width:calc(min(100vw,410px) / 10)}.emb footer{bottom:1.5%;gap:4px}.emb .tools button svg{width:15px}.emb #power{min-width:64px}}
-@media(max-height:410px){header{top:1%;flex-direction:row;justify-content:center}header b,#hint{display:none}footer{bottom:1%;gap:5px}button{min-height:32px}.tools button{height:32px}.tools .round{width:32px}}
+@media(max-width:740px){button,.emb button{font-size:12px;padding:0 8px;gap:4px}button svg{width:16px}.tools{gap:5px}nav,#points{gap:2px;padding:4px}.tools button{padding:0 9px}}
+@media(max-width:550px){header{flex-direction:column;gap:16px;top:4%}.emb header{flex-direction:row;justify-content:center}.tools button,.emb .tools button{height:34px;min-height:34px;font-size:11px;padding:0 9px}.tools .round,.emb .tools .round{width:34px;padding:0}.tools .round span{display:none}nav button,.emb nav button{flex-direction:column;gap:3px;min-width:0;flex:1;padding:4px 1px;font-size:11px;border-radius:15px;min-height:44px}nav{width:94%;max-width:410px;border-radius:19px}#points button,.emb #points button{min-height:32px;font-size:11px;width:calc(min(100vw,410px) / 10)}.emb footer{bottom:1.5%;gap:4px}.emb .tools button svg{width:15px}}
+@media(max-height:410px){header{top:1%;flex-direction:row;justify-content:center}header>b{display:none}footer{bottom:1%;gap:5px}button{min-height:32px}.tools button{height:32px}.tools .round{width:32px}}
 [hidden]{display:none!important}
 #monitor{position:fixed;left:50%;transform:translateX(-50%);top:17%;width:clamp(155px,17vw,228px);padding:6px;min-height:0;border:1px solid #8bb7ff61;border-radius:14px;background:#060d1e;box-shadow:0 7px 22px #021e5142}
-#monitor canvas{display:block;image-rendering:pixelated;position:static;width:100%;height:auto;inset:auto;mask-image:none;cursor:pointer;border-radius:9px}
+#monitor canvas{display:block;position:static;width:100%;height:auto;inset:auto;mask-image:none;cursor:pointer;border-radius:9px}
 .emb #monitor{width:clamp(154px,14vw,187px);top:16%;padding:4px;border-radius:10px}
 @media(min-width:741px) and (min-height:530px){
  .emb header{top:5%}.emb footer{bottom:6%;gap:12px}
@@ -45,7 +45,7 @@ nav,#points{padding:5px;border-radius:40px;box-shadow:0 8px 32px #0002}
  .emb .tools button{height:40px;font-size:13px}.emb .tools .round{width:40px}
 }
 /* Keep the camera controls separate from the device buttons. */
-header b{margin-right:auto}
+header>b{margin-right:auto}
 #camera,#trim-tools{display:flex;align-items:center;pointer-events:auto;gap:4px;padding:0 5px;border:1px solid var(--l);border-radius:32px;background:var(--glass);backdrop-filter:blur(16px)}
 #camera{height:42px;padding-left:13px}
 #camera button,#trim-tools button{min-height:30px;height:32px;padding:0 8px;font-size:12px}
@@ -78,7 +78,7 @@ body>canvas.moving{cursor:move}
 }
 @media(max-width:550px){
  header,.emb header{left:1%;right:1%;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
- header b{width:100%;margin:0;justify-content:center}
+ header>b{width:100%;margin:0;justify-content:center}
  #zoom{width:clamp(55px,calc(94vw - 251px),120px)}
  #trim-tools{font-size:11px;padding:3px 4px 3px 10px;gap:0}
  #trim-tools button{font-size:11px;padding:0 6px}
@@ -94,9 +94,77 @@ body>canvas.moving{cursor:move}
  .tools,.emb .tools{gap:2px}
  #camera #fit{width:37px}
 }
+/* R4 reader and its projected switches. */
+#monitor{display:flex;align-items:center;gap:5px;width:clamp(176px,17.5vw,270px);padding:8px;top:15%}
+.emb #monitor{width:clamp(172px,17.5vw,248px);top:14%}
+#monitor canvas,.enlarged canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:2;min-width:0;flex:1;mask-image:none;image-rendering:pixelated;border-radius:0}
+.enlarged canvas{cursor:default}
+.light-dot{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 7px var(--led)}
+#monitor:hover{border-color:#579bff}
+@media(min-aspect-ratio:6/5){
+ body:has(#home[aria-pressed=true]) #monitor,body:not(:has(nav [aria-pressed=true])) #monitor{left:4%;transform:none}
+}
+[data-sw]{touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none}
+.tools button[data-sw]{gap:7px;padding:0 11px}
+[data-sw] b,.key-pair button{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:600 14px/1 Arial;color:white;background:#262731;box-shadow:inset 0 1px 2px #fff5,0 1px 3px #0004}
+[data-sw="1"] b,.key-pair button[data-sw="1"]{background:#104eb9}
+.tools [data-sw].pressed,.key-pair [data-sw].pressed{box-shadow:0 0 0 2px #649aff;transform:scale(.94)}
+#projected{position:fixed;inset:0;pointer-events:none}
+#projected button{position:absolute;transform:translate(-50%,-50%);min-height:0;min-width:0;padding:0;border:0;border-radius:50%;color:transparent;background:transparent}
+#projected button:hover,#projected .pressed{box-shadow:0 0 0 2px #9ec8ffbd,0 0 12px #2974ff65}
+#projected .pressed{background:#a7c6ff31}
+#projected #device-screen{border-radius:18%;cursor:zoom-in}
+body:has(>canvas.moving) #projected{display:none}
+#reader-panel{width:min(450px,94vw);max-height:94dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:24px;border:1px solid var(--l);background:#1b1c20;color:var(--ink);padding:16px 22px;box-shadow:0 16px 64px #0004}
+.light #reader-panel{background:#fff}
+#reader-panel::backdrop{background:#02051080;backdrop-filter:blur(10px)}
+.reader-title,.reader-actions,.threshold{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.reader-title{font-size:17px;letter-spacing:-.02em;margin-bottom:14px}
+#close-reader{padding:0;min-height:32px;width:32px;height:32px;border-radius:50%;background:var(--l)}
+.enlarged{display:flex;align-items:center;gap:4%;border-radius:17px;background:#101116;padding:6% 4%}
+.key-pair{display:grid;gap:12px}
+.key-pair button{height:clamp(38px,10vw,50px);width:clamp(38px,10vw,50px);min-height:0;padding:0;font-size:19px}
+.enlarged .light-dot{width:8px;height:8px}
+#key-legend{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;font-size:13px;margin:16px 0;line-height:1.25}
+#key-legend span:first-child,#key-legend span:nth-child(3n+1){color:var(--muted)}
+.reader-actions button{background:var(--l);flex:1;padding:5px 8px;min-height:36px;font-size:13px}
+.threshold{font-size:13px;margin-top:16px}
+.threshold input{flex:1;min-width:36px;width:40%;accent-color:#3676df}
+.threshold output{text-align:right;font-variant-numeric:tabular-nums;min-width:56px}
+#reader-note{color:var(--muted);font-size:12px;line-height:1.45;margin:14px 0 0}
+#reader-help{font-size:13px;text-align:center;line-height:1.35;max-width:90vw;color:var(--muted)}
+#points button{position:relative}
+#points button[data-load]:after{content:"";height:3px;border-radius:2px;background:var(--a);position:absolute;bottom:5px;width:var(--bar)}
+#points button[aria-pressed=true]:after{background:white}
+@media(max-width:875px),(max-height:530px){
+ .tools button[data-sw]{padding:0;gap:0}
+}
+@media(max-width:550px){
+ #monitor{top:max(22%,118px)}
+ .emb #monitor{top:15%;width:min(60vw,218px)}
+ #reader-panel{padding:15px}
+ #key-legend{font-size:12px;gap:9px}
+ #reader-help{font-size:12px}
+}
+@media(max-height:610px){
+ #monitor,.emb #monitor{top:max(44px,15%);width:clamp(104px,29vh,170px);padding:4px}
+ #reader-help{font-size:11px}
+}
+@media(max-height:390px){
+ #reader-help{display:none}
+ #monitor,.emb #monitor{width:102px;top:42px}
+ .enlarged{max-width:260px;padding:10px;margin:auto}
+ .key-pair{gap:6px}
+ .key-pair button{width:36px;height:36px}
+}
 </style></head>
 <body><div id="bg"></div><img id="poster" alt="PerfuBand with eight sensors" src="tide.webp?v=r4">
 <canvas aria-label="PerfuBand 3D model. Drag to rotate. Tap the buttons or a sensor."></canvas>
+<div id="projected">
+  <button id="device-sw1" data-sw="1" hidden></button>
+  <button id="device-sw2" data-sw="2" hidden></button>
+  <button id="device-screen" aria-haspopup="dialog" hidden></button>
+</div>
 <svg id="stroke" aria-hidden="true"><polyline stroke-linecap="round" stroke-linejoin="round"/></svg>
 <header><b><svg viewBox="0 0 38 32" aria-hidden="true">
   <path d="M2 18c8 0 7-14 16-14 8 0 8 14 17 14"/>
@@ -108,12 +176,36 @@ body>canvas.moving{cursor:move}
   <button id="pan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6c0 5-2.5 8-7 8-3.5 0-5.2-1.5-7-4l-3-5a1.7 1.7 0 0 1 2.7-2l2.3 2.6Z"/></svg></button>
 </div>
 <div class="tools">
-<button id="power" title="Toggle device power"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Power</span></button>
-<button id="mode" title="Switch OLED display mode"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Mode</span></button>
+<button id="sw1" data-sw="1"><b>1</b><span>SW1</span></button>
+<button id="sw2" data-sw="2"><b>2</b><span>SW2</span></button>
 <button id="reset" class="round" title="Reset model" aria-label="Reset model"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
 <button id="full" class="round" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div></header>
-<button id="monitor" hidden title="Inspect display" aria-label="Inspect display"></button><footer>
-<div id="hint" aria-live="polite">Drag to rotate · Tap a button or sensing point</div>
+<button id="monitor" hidden aria-haspopup="dialog">
+  <canvas width="128" height="64" aria-hidden="true"></canvas><i class="light-dot"></i>
+</button>
+<dialog id="reader-panel" aria-labelledby="reader-title">
+  <div class="reader-title">
+    <strong id="reader-title">PerfuBand · v0.2</strong>
+    <button id="close-reader"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+  </div>
+  <div class="enlarged">
+    <div class="key-pair">
+      <button data-sw="1" aria-label="SW1">1</button>
+      <button data-sw="2" aria-label="SW2">2</button>
+    </div>
+    <canvas width="128" height="64"></canvas>
+    <i class="light-dot"></i>
+  </div>
+  <div id="key-legend"></div>
+  <div class="reader-actions">
+    <button id="turn-display"></button>
+    <button id="rescan"></button>
+  </div>
+  <label class="threshold"><span></span><input type="range" min="1" max="150" value="20" id="limit"><output for="limit"></output></label>
+  <p id="reader-note"></p>
+</dialog>
+<footer>
+<div id="reader-help" role="status"></div>
 <div id="trim-tools" hidden>
   <span id="trim-status" role="status"></span>
   <button id="undo">Undo</button>
@@ -129,12 +221,14 @@ body>canvas.moving{cursor:move}
 </nav>
 </footer>
 <script>const embedded=window!==window.parent;document.documentElement.classList.toggle('emb',embedded);if(embedded && location.hash==='#light')document.documentElement.classList.add('light');</script>
-<script src="inspection.js?v=inspect1"></script>
-<script src="../live.js?v=boot02"></script>
+<script src="reader.js?v=r4sim02"></script>
+<script src="reader-panel.js?v=r4sim02"></script>
+<script src="inspection.js?v=r4sim02"></script>
+<script src="../live.js?v=r4sim02"></script>
 <script>
 (async()=>{
 'use strict'
-const $=s=>document.querySelector(s),{min,max,sin}=Math,pi=Math.PI;
+const $=s=>document.querySelector(s),{min,max}=Math,pi=Math.PI;
 const smooth=(a,b,x)=>{let u=min(1,max(0,(x-a)/(b-a)));return u*u*u*(10-15*u+6*u*u)},mix=(a,b,f)=>a+(b-a)*f
 let cn=$('canvas'),render
 try{render=await window.createPerfuBand(cn)}catch(error){console.warn(error.message)}
@@ -143,94 +237,40 @@ if(!render){
  cn.replaceWith(view);cn=view
  cn.tabIndex=0
  render=await planInspection(cn)
- $('#explode').hidden=$('#connect').hidden=true
+ $('#explode').hidden=true
 }
-const glass={image:document.createElement('canvas')}
-glass.image.width=512;glass.image.height=256
-const oled='#a2eaff'
 const cuts=[null]
 const mask=()=>cuts.at(-1)
-const orbiting=()=>render.flat&&state.view==='home'&&state.power&&!mask()
+const orbiting=()=>render.flat&&state.view==='home'&&state.link&&!mask()
 const enabled=i=>i>=0 && i<8 && (!mask()||mask().sensors[i])
 const connected=()=>levels.flatMap((_,i)=>enabled(i)?[i]:[])
 const pointName=i=>String(i+1).padStart(2,'0')
-// R4 v0.2 OLED.__init__: 3 vertical pages of BRAND and the 8x8 'v 0.2' glyphs.
-// Draw once at native resolution. The overlay and the 3D screen share this bitmap.
-const splash=document.createElement('canvas')
-splash.width=128;splash.height=64
-{
- const ctx=splash.getContext('2d')
- ctx.fillStyle='#020c10';ctx.fillRect(0,0,128,64)
- ctx.fillStyle=oled
- function stamp(data,x,y){
-  const bytes=atob(data)
-  for(let i=0;i<bytes.length;i++)
-   for(let bit=0;bit<8;bit++)
-    if(bytes.charCodeAt(i)&(1<<bit))ctx.fillRect(x+i%128,y+8*Math.floor(i/128)+bit,1,1)
- }
- stamp('AAAAAAAAAAAAAAAAgMDg8HA4ODhwcODggAAAAAAAAAAAAAAAAMDAwMDAwMCAAAAAAAAAAAAAAAAAAAAAAAAAAMDg4GBgAAAAAAAAAAAAAADAwMDAwMDAgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg4OAAAAAAAAAAAAAAAAAAAADA4ODweD4fz+P4fBwODhw8+fPvnzx48ODgwMAAAAAA////MDAwPx8PAPj8vjY2Prw4AP7+/gYGBgYG////BgYA/v7+AAD+/v4AAP///xgYGP/34wCA5OZ2Nr7+/AAA/v7+BAYO/vzgAPz8jgYGjP///wAAAAAAAAAAAAAAAAAAAAAYOBwcHg8HAwAAAAAAAAAAAQMHDx4cHBg4GAAAAAADAwMAAAAAAAAAAQEDAwMDAwAAAwMDAAAAAAADAwMAAAABAwMDAwMDAwAAAwMDAwMDAwMBAAADAwMDAQMDAAADAwMAAAADAwMAAQMDAwMBAwMDAAAAAAAAAAAA',0,16)
- stamp('ABw8YGA8HAAAAAAAAAAAAAA+f0lFfz4AAAAAYGAAAAAAYnNRSU9GAA==',80,42)
-}
-let lit=false,starting=false,bootTimer
-function showSplash(on){
- if(lit!==on){
-  lit=starting=on
-  clearTimeout(bootTimer)
-  if(on)bootTimer=setTimeout(()=>{starting=false;redraw()},500)
- }
- return starting
-}
-function screen(heat,on){
- const c=glass.image.getContext('2d'), color=oled
- c.fillStyle='#020c10';c.fillRect(0,0,512,256)
- c.globalAlpha=on;c.fillStyle=c.strokeStyle=color
- const count=state.link?connected().length:0
- c.imageSmoothingEnabled=false
- if(showSplash(on>.5)){
-   c.globalAlpha=1
-   c.drawImage(splash,0,0,512,256)
-   return
- }
- c.drawImage(splash,0,16,128,24,0,0,384,72)
- c.font='bold 49px monospace';c.fillText(count+'/8',395,60)
- if(!count){
-   c.font='bold 55px Arial';c.fillText(state.link?'NO POINTS':'NO BAND',26,184)
- }else if(state.mode===0){
-   c.font='bold 31px monospace'
-   for(let i=0;i<8;i++){
-     const x=24+i*59
-     if(!enabled(i)){c.fillRect(x,186,40,3);continue}
-     const h=10+heat[i]*103
-     c.fillStyle=state.view==='sense'&&state.index===i?'#579bff':color
-     c.fillRect(x,191-h,40,h)
-     c.fillStyle=color
-     c.fillText(pointName(i),x,231)
-   }
- }else if(state.mode===1){
-   c.font='bold 71px Arial';c.fillText(String(count).padStart(2,'0'),27,203)
-   c.font='bold 45px Arial';c.fillText('SENSORS',148,202)
- }else{
-   c.font='bold 58px Arial';c.fillText('POINT  '+pointName(state.index),24,197)
-   for(let i=0;i<3;i++)if(i<levels[state.index])c.fillRect(340+i*48,209-i*26,32,28+i*26)
- }
- c.globalAlpha=1
-}
-// Controls directly change the assembly and readings. Only transitions request frames.
-const monitor=$('#monitor');monitor.appendChild(glass.image);monitor.onclick=()=>act('mode')
-const defaults=()=>({power:true,mode:0,link:true,open:false,index:3,view:'home',simulated:false})
-let state=defaults(),levels=[1,2,1,3,2,1,2,1]
-const points=$('#points'),hint=$('#hint'),full=$('#full')
+const defaults=()=>({link:true,open:false,view:'home'})
+// Include both edges of the default 20 kPa comparator in the load cycle.
+const millivolts=[0,900,1550,2050]
+const levels=Array(8).fill(0)
+let state=defaults()
+const points=$('#points'),hint=$('#reader-help'),full=$('#full')
 let expandedInPage=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const names=['home','explode','connect','sense','trim']
 let wasLight=location.hash==='#light',active=true,pointer=null
-let motion=null,raf=0,button=''
+let motion=null,raf=0
 const origin={home:1,explode:0,connect:0,sense:0,trim:0,module:0,open:0,pull:0,on:1,dx:0,dy:0}
 let current={...origin}
 const camera=inspectionCamera(cn,redraw)
 const stroke=$('#stroke polyline')
 const trimSpan=354*1.07,trimCentre=106
-let feedback=''
+let feedback='',lastStatus='',lastLanguage
+const reader=readerPanel(cn,()=>{
+ const m=reader.m
+ const status=[m.info,m.focus,m.count,m.pressure,m.plot,m.status,m.overall,m.compare,m.limit,...m.mv].join()
+ if(status!==lastStatus){lastStatus=status;labels()}
+ redraw()
+})
+function samplePads(){
+ reader.setInputs(levels.map((level,i)=>state.link&&!state.open&&enabled(i)?millivolts[level]:0))
+}
 function clearStroke(){
  stroke.removeAttribute('points')
  pointer=null
@@ -245,15 +285,14 @@ function cutAt(path){
 }
 function refreshStrip(message){
  feedback=message
- state.simulated=true
- if(!enabled(state.index))state.index=connected().at(-1)??-1
+ samplePads()
  labels();redraw()
 }
 $('#undo').onclick=()=>{cuts.pop();refreshStrip('undo')}
 function restoreStrip(){cuts.length=1;cuts[0]=null}
 $('#restore').onclick=()=>{restoreStrip();refreshStrip('restore')}
 function target(){
- let ret={...origin,home:0,open:+state.open,pull:+(!state.link||state.open),on:+(state.power&&!state.open)}
+ let ret={...origin,home:0,open:+state.open,pull:+(!state.link||state.open),on:+(!state.open)}
  ret[state.view]=1
  return ret
 }
@@ -263,11 +302,12 @@ for(let i=0;i<8;i++){
 }
 
 let touches=[]
-function draw(v,progress=1){
+function draw(v){
+ // Start the 500 ms splash after reassembly, not during the longer animation.
+ const powered=!state.open&&v.open<.0001
+ reader.power(powered)
  const aspect=innerWidth/Math.max(1,innerHeight),tall=1-smooth(.52,1.1,aspect)
- const tap=sin(pi*progress)
- const heat=levels.map((l,i)=>l/3*(state.link && !state.open && enabled(i)?1:0))
- screen(heat,v.on)
+ const m=reader.m
  let x=0,z=0,span=0,yaw=0,pitch=0
  function pose(weight,cx,cz,width,az,el,minHeight){
    x+=weight*cx;z+=weight*cz
@@ -283,15 +323,15 @@ function draw(v,progress=1){
  pose(v.sense,last<0?0:54.5+15*last+detached,7,last<0?160:Math.max(115,65+30*last),.01,1.25,110)
  pose(v.trim,trimCentre,7,trimSpan/1.07,0,pi/2-.000001,0)
  pose(v.module,-31,10,102,.19,1.16,97)
- if(render.flat&&v.home){x=trimCentre;span=trimSpan/1.07}
+ if(render.flat&&v.home){x=trimCentre+detached/2;span=trimSpan/1.07+detached}
  const view=render.inspect({
-   focus:[x,z],aspect,span:span*1.07,orbit:orbiting(),yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
-   bend:.94*v.home,unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:v.on>.5,
-   screen:v.home>.99&&state.link&&!state.simulated?null:glass.image,
-   selected:v.sense>.4?state.index:-1,amount:heat[state.index]||0,
-   keys:[button==='power'?tap*.65:0,button==='mode'?tap*.65:0]
+   focus:[x,z],aspect,span:span*1.07,orbit:orbiting()&&Math.abs(v.dx)>.01,yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
+   bend:.94*v.home,unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:powered,
+   screen:reader.image,rgb:m.rgb,selected:v.sense>.4&&enabled(m.focus)?m.focus:-1,
+   amount:.3+.7*levels[m.focus]/3,keys:reader.keys.keys.map(k=>k.down ? .65 : 0)
  })
- touches=view
+ reader.position(view)
+ touches=view.filter(h=>typeof h.id==='number')
 }
 function redraw(){
  if(raf||!active||document.hidden)return
@@ -306,15 +346,14 @@ function frame(now){
   for(let key of Object.keys(current))current[key]=mix(motion.from[key],motion.to[key],smooth(0,1,u))
   if(u>=1)motion=null
  }
- draw(current,u)
+ draw(current)
  if(motion)redraw()
 }
-function update(text,what='',i=-1){
- button=what
- if(!state.power||what==='reset')showSplash(false)
+function update(reset=false){
+ samplePads()
  let to=target()
  const sameView=current[state.view]===1
- if(!sameView || what==='reset'){
+ if(!sameView || reset){
    clearStroke()
    camera.reset()
  }else{
@@ -322,10 +361,9 @@ function update(text,what='',i=-1){
    to.dy=current.dy
  }
  cn.classList.toggle('drawing',state.view==='trim')
- const duration=(i>=0&&current.sense>.98)?510:(Math.abs(to.open-current.open)>.1?870:640)
+ const duration=Math.abs(to.open-current.open)>.1?870:640
  if(reduced.matches||render.flat){current=to;motion=null}
  else motion={from:{...current},to,start:performance.now(),duration}
- hint.textContent=text
  labels()
  redraw()
 }
@@ -333,29 +371,22 @@ function labels(){
  const zh=document.documentElement.lang==='zh-CN'
  const label=(en,cn)=>zh?cn:en
  camera.language(zh)
- $('#mode span').textContent=label('Mode','模式')
+ if(lastLanguage!==zh){lastLanguage=zh;reader.language(zh)}
  $('#home span').textContent=label('Overview','总览')
  $('#sense span').textContent=label('Sensors','测点')
  points.setAttribute('aria-label',label('Simulate a sensor press','模拟按压测点'))
  $('nav').setAttribute('aria-label',label('3D controls','模型控制'))
  $('#reset').title=label('Reset model','重置模型')
  full.title=document.fullscreenElement||expandedInPage?label('Exit fullscreen','退出全屏'):label('Fullscreen','全屏')
- monitor.title=label('Switch OLED display mode','切换 OLED 显示模式')
- for(const el of [$('#reset'),full,monitor])el.setAttribute('aria-label',el.title)
+ for(const el of [$('#reset'),full])el.setAttribute('aria-label',el.title)
  cn.setAttribute('aria-label',state.view==='trim'?
    label('Draw across the strip to cut. Right-drag to pan.','横跨条带划线裁切，右键平移。'):
    label('Drag to rotate or right-drag to pan. Tap a sensor or button.','左键旋转，右键平移，点按按钮或测点。'))
- $('#power').setAttribute('aria-pressed',state.power)
- $('#power span').textContent=state.power?label('On','已开机'):label('Off','已关机')
- $('#power').title=state.power?label('Turn off','关机'):label('Turn on','开机')
- $('#power').setAttribute('aria-label',$('#power').title)
- $('#mode').disabled=!state.power
- $('#mode').title=state.power?label('Switch display mode','切换显示模式'):label('Turn on first','请先开机')
  for(let id of names)$('#'+id).setAttribute('aria-pressed',id===state.view)
  $('#explode span').textContent=state.open?label('Assemble','组装'):label('Explode','拆解')
  $('#connect span').textContent=state.link&&!state.open?label('Unplug','拔出'):label('Connect','连接')
  const trimming=state.view==='trim'
- hint.hidden=trimming
+ hint.hidden=state.open
  $('#trim span').textContent=label('Trim','裁切')
  $('#trim-tools').hidden=!trimming
  $('#undo').textContent=label('Undo','撤销')
@@ -364,59 +395,58 @@ function labels(){
  $('#restore').disabled=!mask()
  const count=connected().length
  $('#trim-status').textContent=feedback==='retry'?label('Draw from edge to edge','请从一侧边缘划到另一侧'):
-   feedback?label(count+' of 8 sensors active','可用测点 '+count+' / 8'):label('Draw across the strip to cut','横跨条带划线裁切')
- monitor.hidden=state.view!=='sense'&&!trimming
+   feedback?label(count+' of 8 pads intact','完整测点 '+count+' / 8'):label('Draw across the strip to cut','横跨条带划线裁切')
+ const m=reader.m,last=connected().at(-1)
  points.hidden=state.view!=='sense'
- monitor.disabled=!state.power
- monitor.setAttribute('aria-label',monitor.title+label(' · Active sensors: ',' · 可用测点 ')+count)
+ let message=''
+ if(m.info)message=label('Simulated network · SW1 exits · SW2 switches Wi-Fi / BLE','模拟网络 · SW1 退出 · SW2 切换 Wi-Fi / 蓝牙')
+ else if(!state.link)message=label('Strip unplugged · Detected pads stay at zero','传感条已拔出，已识别测点保持零读数')
+ else if(last==null)message=label('Restore the strip to test a pad','还原条带后可继续按压测点')
+ else if(m.count>last+1)message=label('Range retained · Click the screen to rescan','识别范围已保留，点击屏幕可重新识别')
+ else if(!m.count)message=label('Press pad '+pointName(last)+' to detect the strip','按压 '+pointName(last)+' 号测点，识别传感条')
+ else if(!trimming){
+   const unit=m.pressure?' kPa':' mV'
+   const value=PerfuBandReader.reading((m.pressure?m.p:m.mv)[m.focus],m.pressure)
+   message=label('Simulation','模拟')+' · '+pointName(m.focus)+' · '+value+(value==='N/A'?'':unit)
+ }
+ if(!message)hint.hidden=true
+ if(hint.textContent!==message)hint.textContent=message
  Array.from(points.children).forEach((b,i)=>{
-  b.disabled=!enabled(i)
-  b.setAttribute('aria-pressed',state.index===i)
-  b.title=b.disabled?label('Removed','已移除'):zh?('测点 0'+(i+1)+' · '+['','低','中','高'][levels[i]]+'负载 · 点按更改'):('Sensor 0'+(i+1)+' · '+['','Low','Medium','High'][levels[i]]+' · Press to change')
-  b.setAttribute('aria-label',b.title)
+   b.disabled=!enabled(i)
+   b.setAttribute('aria-pressed',m.focus===i)
+   b.toggleAttribute('data-load',!b.disabled&&levels[i]>0)
+   b.style.setProperty('--bar',levels[i]*17+'%')
+   b.title=b.disabled?label('Removed','已移除'):label('Pad ','测点 ')+pointName(i)+' · '+millivolts[levels[i]]+label(' mV · Tap to change load',' mV · 点按更改负载')
+   b.setAttribute('aria-label',b.title)
  })
 }
-const general='Drag to rotate · Right-drag to pan · Tap a sensor or button'
 function press(i){
- if(!enabled(i))return
- state.simulated=true
- state.open=false;state.link=state.power=true
- state.index=i;state.mode=0;levels[i]=levels[i]%3+1;state.view='sense'
- update('Point 0'+(i+1)+' · '+['','Low','Medium','High'][levels[i]]+' simulated load · Tap again to change','',i)
+ if(!enabled(i)||state.open)return
+ levels[i]=(levels[i]+1)%millivolts.length
+ const approach=state.view!=='sense'&&state.view!=='trim'
+ state.link=true
+ if(approach){state.view='sense';update()}
+ else {samplePads();labels();redraw()}
 }
 function act(id){
  switch(id){
   case 'home':
-   state.open=false;state.view='home'
-   update(general);break
+   state.open=false;state.view='home';break
   case 'explode':
-   state.open=!state.open;state.view=state.open?'explode':'module'
-   if(state.open)state.power=false
-   update(state.open?'Exploded view · Drag to inspect the layers':'Assembled · Press the power button to switch on');break
+   state.open=!state.open;state.view=state.open?'explode':'module';break
   case 'connect':
-   state.link=state.open||!state.link;state.open=false;state.view='connect'
-   update(state.link?'Band connected · 10 pins aligned':'Band unplugged · Tap Connect to reattach');break
+   state.link=state.open||!state.link;state.open=false;state.view='connect';break
   case 'trim':
-   state.open=false;state.link=state.power=state.simulated=true;state.mode=0;state.view='trim'
-   feedback=''
-   clearStroke();camera.reset()
-   update('Cut preview · Draw across the strip');break
+   state.open=false;state.link=true;state.view='trim'
+   feedback='';clearStroke();camera.reset();break
   case 'sense':
-   state.open=false;state.link=state.power=state.simulated=true;state.mode=0;state.view='sense'
-   update('Tap any active point to change its simulated load');break
-  case 'power':
-   state.open=false;state.power=!state.power;state.view='module'
-   update(state.power?'Power on · Use Mode to change the display':'Power off · Press the power button to wake','power');break
-  case 'mode':
-   if(!state.power||state.open)return
-   state.mode=(state.mode+1)%3
-   if(!['sense','trim'].includes(state.view))state.view='module'
-   update(state.link?['Simulated load by point','Number of active sensors',state.index<0?'No active sensors':'Selected point · '+pointName(state.index)][state.mode]:'Connect the band to see sensor data','mode');break
+   state.open=false;state.link=true;state.view='sense';break
   case 'reset':
-   state=defaults();feedback='';restoreStrip();levels=[1,2,1,3,2,1,2,1];update(general,'reset');break
+   state=defaults();feedback='';restoreStrip();levels.fill(0);reader.reset();break
  }
+ update(id==='reset')
 }
-for(let id of [...names,'reset','mode','power'])$('#'+id).onclick=()=>act(id)
+for(let id of [...names,'reset'])$('#'+id).onclick=()=>act(id)
 
 function hit(e){
  let id=null,best=1
@@ -461,7 +491,11 @@ cn.onpointerup=e=>{
  if(pointer.path){
    const {path,x,y,drag}=pointer
    clearStroke()
-   if(!drag&&Math.hypot(e.clientX-x,e.clientY-y)<5)return
+   if(!drag&&Math.hypot(e.clientX-x,e.clientY-y)<5){
+     const pad=hit(e)
+     if(typeof pad==='number')press(pad)
+     return
+   }
    path.push([e.clientX,e.clientY])
    // Invert the top-down projection in CSS pixels, including the user's pan.
    const {zoom,panX,panY}=camera.view,mm=trimSpan/(innerWidth*zoom)
@@ -470,7 +504,7 @@ cn.onpointerup=e=>{
    return
  }
  let click=!pointer.drag;pointer=null;cn.style.cursor='grab'
- if(click){let id=hit(e);if(typeof id==='number')press(id);else if(id)act(id)}
+ if(click){let id=hit(e);if(typeof id==='number')press(id)}
 }
 cn.onlostpointercapture=cn.onpointercancel=e=>{if(pointer?.id===e.pointerId)clearStroke()}
 function resize(){clearStroke();redraw()}
@@ -504,6 +538,7 @@ full.onclick=async()=>{
 }
 document.addEventListener('fullscreenchange',syncFullscreen)
 document.addEventListener('keydown',e=>{
+ if($('#reader-panel').open||e.defaultPrevented)return
  if(orbiting()&&e.target===cn&&['ArrowLeft','ArrowRight'].includes(e.key)){
    e.preventDefault()
    current.dx+=(e.key==='ArrowRight'?-1:1)*2*pi/36
@@ -519,9 +554,9 @@ document.addEventListener('keydown',e=>{
  if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return
  let key=e.key.toLowerCase()
  if(/^[1-8]$/.test(key))press(+key-1)
- else if(['p','m','r'].includes(key))act(({p:'power',m:'mode',r:'reset'})[key])
+ else if(key==='r')act('reset')
 })
-resize();update(general);motion=null;draw(current);$('#poster').hidden=true
+reader.reset();resize();update();motion=null;draw(current);$('#poster').hidden=true
 window.ready=true
 if(embedded)parent.postMessage({kind:'pf-ready'},'*')
 })().catch(error=>{

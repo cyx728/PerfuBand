@@ -1,0 +1,265 @@
+"use strict";
+// The GL texture, magnifier and reader dialog share a single physical display.
+function readerPanel(canvas, onChange) {
+  const {Monitor, Keys, frame, reading, source, SAMPLE_MS, FRAME_MS, DOUBLE_MS, HOLD_MS} = PerfuBandReader;
+  const $ = s => document.querySelector(s);
+  const m = new Monitor(), keys = new Keys(m);
+  const monitor = $("#monitor"), panel = $("#reader-panel");
+  const image = $("#monitor canvas"), large = $(".enlarged canvas");
+  const ctx = image.getContext("2d"), copy = large.getContext("2d");
+  const bitmap = ctx.createImageData(128,64);
+  const sw = Array.from(document.querySelectorAll("[data-sw]"));
+  const held = new Map();
+  const inputs = Array(8).fill(0);
+  const targets = {sw1:$("#device-sw1"), sw2:$("#device-sw2"), screen:$("#device-screen")};
+  let zh = false, enabled = true, visible = false, sampleTimer, frameTimer;
+  let start = performance.now(), historyFrame = -1, lastFrame, lastLabel, lastRGB, boot = true, samples = 0;
+  // OLED startup is independent of the demo's measurement and history clocks.
+  const SPLASH_MS = 500;
+  let splashEnd = start + SPLASH_MS;
+  const say = (en, cn) => zh ? cn : en;
+
+  function description() {
+    if (boot) return "PerfuBand v0.2";
+    if (m.info) return (m.info === 2 ? "Bluetooth LE" : "Wi-Fi") + " · " + m.name;
+    if (!m.count) return say("Scanning · Press the last pad", "正在识别，请按压最远测点");
+    const label = reading((m.pressure ? m.p : m.mv)[m.focus], m.pressure);
+    return [String(m.focus+1).padStart(2,"0"), label + (m.pressure ? " kPa" : " mV"),
+      m.plot ? "12s" : say("Bars","条形图"), m.compare ? "CMP" : "MAP", source(m),
+      m.status === "MAP" ? "" : m.status, m.count+"/8"].filter(Boolean).join(" · ");
+  }
+  function paint(force = false) {
+    const now = performance.now(), ms = now - start;
+    boot = now < splashEnd;
+    const pixels = frame(m, ms, boot);
+    const changed = !lastFrame || pixels.some((v,i) => lastFrame[i] !== v);
+    if (changed) {
+      const d = bitmap.data;
+      for (let i=0; i<8192; ++i) {
+        const lit = pixels[i], off = i*4;
+        d[off] = lit ? 162 : 2;
+        d[off+1] = lit ? 234 : 12;
+        d[off+2] = lit ? 255 : 16;
+        d[off+3] = 255;
+      }
+      ctx.putImageData(bitmap,0,0);
+      lastFrame = pixels;
+    }
+    if ((force || changed) && panel.open) copy.drawImage(image,0,0);
+    const rgb = m.rgb.join(","), label = description();
+    if (force || changed || lastRGB !== rgb || lastLabel !== label) {
+      lastRGB = rgb; lastLabel = label;
+      const color = m.status === "NA" ? "#367fff" : "rgb("+m.rgb.map(v=>Math.round(255*v/32)).join(",")+")";
+      document.documentElement.style.setProperty("--led",color);
+      monitor.setAttribute("aria-label",say("Enlarge simulated OLED","放大模拟屏幕")+" · "+label);
+      large.setAttribute("aria-label",label);
+      onChange();
+    }
+  }
+
+  // For constant DOM inputs the ADC settles after three samples. Clock the
+  // complete 120-slot history independently, including gaps before detection.
+  function sample() {
+    m.sample(inputs);
+    paint();
+    if (--samples > 0) sampleTimer = setTimeout(sample, SAMPLE_MS);
+  }
+  function setInputs(values) {
+    values.forEach((v,i) => inputs[i] = v);
+    clearTimeout(sampleTimer);
+    samples = 3;
+    sampleTimer = setTimeout(sample, SAMPLE_MS);
+  }
+  function advance() {
+    const ms = performance.now()-start;
+    if (ms >= SPLASH_MS) {
+      m.records = Math.min(40320, Math.floor((ms-SPLASH_MS)/60000));
+      // Age the 12 s window when the viewer comes back into view. While
+      // hidden its virtual pads cannot change and no GPU work is needed.
+      const current = Math.floor((ms-SPLASH_MS)/FRAME_MS);
+      const missing = Math.min(m.history[0].length, current-historyFrame);
+      for (let i=0; i<missing; i++) m.pushHistory();
+      historyFrame = current;
+    }
+    if (boot || m.info || !m.count || m.plot) paint();
+  }
+  function running() {
+    clearInterval(frameTimer);
+    if (!visible || document.hidden || !enabled) { cancel(); return; }
+    advance();
+    frameTimer = setInterval(advance,FRAME_MS);
+  }
+  let first = true;
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[entries.length-1].isIntersecting;
+    if (visible && first) {
+      first = false;
+      start = performance.now();
+      splashEnd = start + SPLASH_MS;
+    }
+    running();
+  });
+  observer.observe(canvas);
+  document.addEventListener("visibilitychange",running);
+
+  function showPress() {
+    for (const b of sw) b.classList.toggle("pressed", keys.keys[+b.dataset.sw-1].down);
+    paint(true);
+  }
+  // Keep all key surfaces on the same clock. Neither a double tap nor a
+  // chord is allowed to leak a single-tap action on release.
+  let wake;
+  function schedule() {
+    clearTimeout(wake);
+    const now = performance.now();
+    keys.tick(now);
+    let next = Infinity;
+    for (const a of keys.keys) {
+      if (a.down && !a.held && !m.info) next = Math.min(next,a.start+HOLD_MS);
+      if (a.pending !== null) next = Math.min(next,a.pending+DOUBLE_MS+1);
+    }
+    if (Number.isFinite(next)) wake = setTimeout(schedule, Math.max(1,next-now));
+    showPress();
+  }
+  function down(id, token) {
+    if (!enabled || held.has(token) || keys.keys[id-1].down) return;
+    held.set(token,id);
+    keys.down(id,performance.now());
+    schedule();
+  }
+  function up(token, abort = false) {
+    const id = held.get(token);
+    if (!id) return;
+    held.delete(token);
+    keys.up(id,performance.now(),abort);
+    schedule();
+  }
+  function cancel() {
+    held.clear();
+    clearTimeout(wake);
+    keys.reset();
+    showPress();
+  }
+  function tap(id) {
+    const token = "click"+id;
+    down(id,token); up(token);
+  }
+  for (const b of sw) {
+    const id = +b.dataset.sw;
+    b.oncontextmenu = e => e.preventDefault();
+    b.onpointerdown = e => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      b.setPointerCapture(e.pointerId);
+      down(id,e.pointerId);
+    };
+    b.onpointerup = e => up(e.pointerId);
+    b.onlostpointercapture = b.onpointercancel = e => up(e.pointerId,true);
+    b.onclick = e => { if (e.detail === 0) tap(id); };
+  }
+  function tokenFor(e) {
+    if (e.metaKey || e.altKey || e.ctrlKey) return;
+    if (e.code === "KeyQ") return 1;
+    if (e.code === "KeyW") return 2;
+    if (["Space","Enter"].includes(e.code)) return +e.target.dataset.sw;
+  }
+  document.addEventListener("keydown", e => {
+    const id = tokenFor(e);
+    if (!id) return;
+    e.preventDefault();
+    if (!e.repeat) down(id,e.code);
+  });
+  document.addEventListener("keyup", e => {
+    if (!held.has(e.code)) return;
+    e.preventDefault();
+    up(e.code);
+  });
+  window.addEventListener("blur",cancel);
+  $("#turn-display").onclick = () => {
+    down(1,"rotate1"); down(2,"rotate2");
+    up("rotate1"); up("rotate2");
+  };
+  function rescan() {
+    m.rescan();
+    setInputs(inputs);
+    paint(true);
+  }
+  $("#rescan").onclick = () => { rescan(); panel.close(); };
+  $("#limit").oninput = e => {
+    m.limit = e.target.valueAsNumber;
+    $(".threshold output").textContent = m.limit+" kPa";
+    m.updateLight();
+    paint(true);
+  };
+  $("#close-reader").onclick = () => panel.close();
+  panel.onclick = e => {
+    if (e.target !== panel) return;
+    const b = panel.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) panel.close();
+  };
+  monitor.onclick = targets.screen.onclick = () => {
+    panel.showModal();
+    copy.drawImage(image,0,0);
+  };
+  function language(chinese) {
+    zh = chinese;
+    monitor.title = targets.screen.title = say("Enlarge screen and see controls","放大屏幕并查看按键说明");
+    targets.screen.setAttribute("aria-label",monitor.title);
+    $("#reader-title").textContent = say("Reader simulator","读出器模拟")+" · v0.2";
+    $("#close-reader").setAttribute("aria-label",say("Close","关闭"));
+    $("#turn-display").textContent = say("SW1 + SW2 · Rotate","双键旋转 90°");
+    $("#rescan").textContent = say("Rescan pads","重新识别测点");
+    $(".threshold span").textContent = say("CMP threshold","CMP 阈值");
+    $("#reader-note").textContent = say("Simulated inputs and network details. No device connection.",
+      "数值与网络信息仅用于演示，未连接真实设备。");
+    for (const b of sw) {
+      b.title = b.dataset.sw === "1" ?
+        say("SW1 · Next pad / Units / Chart · Q","SW1 · 切换测点 / 单位 / 图表 · Q") :
+        say("SW2 · Light / Source / Info · W","SW2 · 切换灯效 / 来源 / 信息页 · W");
+      b.setAttribute("aria-label",b.title);
+    }
+    const cells = zh ?
+      ["按键","SW1 · 蓝色","SW2 · 黑色","单击","下一个测点","映射 / 比较","双击","kPa / mV","单点 / 全部","长按 0.75 秒","条形图 / 曲线","网络信息","信息页","退出","Wi-Fi / 蓝牙"] :
+      ["Action","SW1 · Blue","SW2 · Black","Tap","Next pad","Map / Compare","Double tap","kPa / mV","One / All","Hold 0.75 s","Bars / Graph","Network info","In info","Exit","Wi-Fi / BLE"];
+    $("#key-legend").replaceChildren(...cells.map((s,i) => {
+      const node = document.createElement(i === 1 || i === 2 ? "b" : "span");
+      node.textContent = s;
+      return node;
+    }));
+    monitor.setAttribute("aria-label",monitor.title+" · "+description());
+  }
+  function position(hits) {
+    for (const [id,el] of Object.entries(targets)) {
+      const hit = hits.find(h => h.id === id);
+      el.hidden = !enabled || !hit;
+      if (el.hidden) continue;
+      const r = hit.r;
+      el.style.left = hit.x+"px"; el.style.top = hit.y+"px";
+      el.style.width = (id === "screen" ? r*2.25 : r*1.84)+"px";
+      el.style.height = (id === "screen" ? r*1.2 : r*1.84)+"px";
+    }
+  }
+  function power(value) {
+    if (monitor.hidden === value) monitor.hidden = !value;
+    if (enabled === value) return;
+    enabled = value;
+    for (const b of sw) b.disabled = !value;
+    if (!value) panel.close();
+    else {
+      splashEnd = performance.now() + SPLASH_MS;
+      paint(true);
+    }
+    running();
+  }
+  function reset() {
+    start = performance.now();
+    historyFrame = -1;
+    splashEnd = start + SPLASH_MS;
+    Object.assign(m,new Monitor());
+    $("#limit").value = m.limit;
+    $(".threshold output").textContent = m.limit+" kPa";
+    setInputs(Array(8).fill(0));
+    cancel();
+  }
+  return {m, image, keys, position, language, reset, setInputs, power, rescan};
+}

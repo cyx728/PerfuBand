@@ -50,14 +50,15 @@ function inspectionCamera(canvas, redraw) {
   // Only the model canvas consumes right clicks. Other buttons, links and the
   // rest of the page retain their normal context menu and touch gestures.
   canvas.oncontextmenu = e => e.preventDefault();
-  canvas.addEventListener("pointerdown", e => {
+  document.addEventListener("pointerdown", e => {
+    if (e.target !== canvas && !e.target.closest("#projected")) return;
     if (!e.isPrimary || (e.button !== 2 && !(view.moving && e.button === 0))) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, fromX: view.panX, fromY: view.panY };
     canvas.setPointerCapture(e.pointerId);
     canvas.style.cursor = "grabbing";
-  });
+  }, true);
   canvas.addEventListener("pointermove", e => {
     if (view.moving || pointer) e.stopImmediatePropagation();
     if (pointer?.id !== e.pointerId) return;
@@ -164,7 +165,7 @@ async function planInspection(canvas) {
     ctx.drawImage(negative, mask.width-1, 0, 1, mask.height, 274.9, -13.6, 3, 27.2);
     ctx.globalCompositeOperation = "source-over";
   }
-  function inspect({view, focus, span, mask, selected, amount, screen, on, orbit, yaw}) {
+  function inspect({view, focus, span, mask, selected, amount, screen, rgb, orbit, yaw, unplug}) {
     const ratio = Math.min(2, devicePixelRatio);
     const width = Math.round(innerWidth * ratio), height = Math.round(innerHeight * ratio);
     if (canvas.width !== width || canvas.height !== height) {
@@ -187,12 +188,25 @@ async function planInspection(canvas) {
     ctx.translate(-focus[0], 0);
     // R4 image registration from the centres of pads 01 and 08.
     const ppm = plan.naturalWidth/354, origin = 71*ppm;
-    ctx.drawImage(plan, -origin/ppm, -270/ppm, plan.naturalWidth/ppm, plan.naturalHeight/ppm);
-    if (mask) clipStrip(mask);
+    const h = plan.naturalHeight, w = plan.naturalWidth;
+    if (unplug) {
+      ctx.drawImage(plan, 0, 0, origin, h, -origin/ppm, -270/ppm, origin/ppm, h/ppm);
+      ctx.drawImage(plan, origin, 0, w-origin, h, unplug, -270/ppm, (w-origin)/ppm, h/ppm);
+    } else ctx.drawImage(plan, -origin/ppm, -270/ppm, w/ppm, h/ppm);
+    if (mask) {
+      ctx.save();
+      ctx.translate(unplug,0);
+      clipStrip(mask);
+      ctx.restore();
+    }
     if (screen) ctx.drawImage(screen, (251-origin)/ppm, -37/ppm, 194/ppm, 96/ppm);
+    ctx.beginPath();
+    ctx.arc(-13.34, -.16, .45, 0, Math.PI*2);
+    ctx.fillStyle = "rgb(" + rgb.map(v => Math.round(255*v/32)).join(",") + ")";
+    ctx.fill();
     if (selected >= 0) {
       ctx.beginPath();
-      ctx.arc(54.5 + 30*selected, 0, 8.7, 0, 2*Math.PI);
+      ctx.arc(54.5 + 30*selected + unplug, 0, 8.7, 0, 2*Math.PI);
       ctx.fillStyle = "rgba(20,105,255," + (.1 + .36*amount) + ")";
       ctx.strokeStyle = "#3185ff";
       ctx.lineWidth = .65;
@@ -204,10 +218,10 @@ async function planInspection(canvas) {
       hits.push({ id, x: innerWidth*(.5+panX) + (x-focus[0])*scale/ratio,
         y: innerHeight*(.5+panY) - y*scale/ratio, r: Math.max(11, 9*scale/ratio) });
     }
-    hit(-53.5, 7, "power");
-    hit(-53.5, -7, "mode");
-    hit(-31.5, -1.22, on ? "mode" : "power");
-    for (let i = 0; i < 8; ++i) if (!mask || mask.sensors[i]) hit(54.5 + 30*i, 0, i);
+    hit(-53.5, 7, "sw1");
+    hit(-53.5, -7, "sw2");
+    hit(-31.5, -1.22, "screen");
+    for (let i = 0; i < 8; ++i) if (!mask || mask.sensors[i]) hit(54.5 + 30*i + unplug, 0, i);
     return hits;
   }
   return { inspect, flat: true };

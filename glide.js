@@ -125,6 +125,7 @@
         e.altKey ||
         e.shiftKey ||
         blocked() ||
+        e.target.closest("dialog") ||
         Math.abs(e.deltaY) <= Math.abs(e.deltaX)
       )
         return;
@@ -157,7 +158,7 @@
       if (
         blocked() ||
         e.touches.length !== 1 ||
-        e.target.closest("input,select,textarea,.orbit,nav,dialog,canvas.drawing,canvas.moving")
+        e.target.closest("input,select,textarea,.orbit,nav,dialog,canvas.drawing,canvas.moving,[data-sw],#monitor,#projected")
       )
         return;
       const p = e.touches[0];
@@ -205,7 +206,7 @@
       e.ctrlKey ||
       e.altKey ||
       e.metaKey ||
-      e.target.closest("input,textarea,select,[contenteditable],[role=slider]")
+      e.target.closest("input,textarea,select,[contenteditable],[role=slider],dialog,[data-sw]")
     )
       return;
     if (e.key === " " && e.target.closest("button,a,summary")) return;

@@ -89,6 +89,7 @@ window.createPerfuBand = async (canvas) => {
   uniform vec4 colours[64];
   uniform float metal[64];
   uniform sampler2D oled, stripMask;
+  uniform vec3 indicator;
   uniform int displayMode;
   out vec4 result;
   float softbox(vec3 r,vec3 dir,float w){
@@ -127,11 +128,18 @@ window.createPerfuBand = async (canvas) => {
       vec2 b=abs(rest.xy+vec2(31.5,1.22));
       float recess=1.-smoothstep(.1,1.75,max(b.x-10.9,b.y-5.8));
       col*=1.-.50*recess;
+      // Show light at the 0.5 mm aperture even when the recessed LED itself
+      // is hidden by the side wall at an oblique viewing angle.
+      if(displayMode==2 && rest.z>16.7) {
+        float d=length(rest.xy-vec2(-13.341,.163));
+        col+=indicator*(1.-smoothstep(.25,.55,d)+.18*(1.-smoothstep(.25,1.35,d)));
+      }
     }else if(k==1||k==2||k==6){
       col=mix(vec3(.48,.65,.87),base,.52)*light+spec*.44;
       alpha=(k==1?.285:k==2?.73:.65)+rim*.28;
     }else if(k==3||k==13){
       col=displayMode==1?vec3(.02):base*1.28;
+      if(k==13 && displayMode==2) col=indicator;
     }else if(k==4||k==5){
       col=base*.7+spec*.046;
     }else if(k==7){
@@ -182,7 +190,7 @@ window.createPerfuBand = async (canvas) => {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const pull=uniform("pull"), inspection=uniform("inspection"), press=uniform("press"),
-    selection=uniform("selected"), display=uniform("displayMode");
+    selection=uniform("selected"), display=uniform("displayMode"), indicator=uniform("indicator");
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
   gl.uniform1i(uniform("stripMask"),1);
@@ -321,10 +329,11 @@ window.createPerfuBand = async (canvas) => {
 
 
   // Delegate picking to the same projection used by the interactive camera.
-  render.inspect = ({focus,yaw,pitch,span,aspect,bend,unplug,open,mask,flat,view,on,screen,selected,amount,keys})=>{
+  render.inspect = ({focus,yaw,pitch,span,aspect,bend,unplug,open,mask,flat,view,on,screen,selected,amount,keys,rgb})=>{
     bendFilm(bend);
     separate(open,unplug);
     gl.uniform2fv(press,keys);
+    gl.uniform3f(indicator,rgb[0]/32,rgb[1]/32,rgb[2]/32);
     setMask(mask);
     const {zoom,panX,panY}=view;
     gl.uniform4f(inspection,zoom-1,2*panX,-2*panY,flat);
@@ -343,9 +352,9 @@ window.createPerfuBand = async (canvas) => {
       touches.push({id,x:(.5+panX+scale*(dx*ca+y*sa))*innerWidth,
         y:(.5+panY-scale*aspect*(dz*cp-along*sp))*innerHeight,r:Math.max(11,r*scale*innerWidth)});
     }
-    hit(-53.5,7,19+open*51,6.8,"power");
-    hit(-53.5,-7,19+open*51,6.8,"mode");
-    hit(-31.5,-1.22,14+open*29,9,on?"mode":"power");
+    hit(-53.5,7,19+open*51,6.8,"sw1");
+    hit(-53.5,-7,19+open*51,6.8,"sw2");
+    hit(-31.5,-1.22,14+open*29,9,"screen");
     for(let i=0;i<8;i++){
       if(mask && !mask.sensors[i])continue;
       const u=(54.5+30*i)*.5,k=4*Math.floor(u),f=u%1;
