@@ -1,3 +1,5 @@
+/* The archive can end above the viewport edge when no sessions are saved. */
+:root[data-theme] { background-color: var(--secondary-surface); }
 .monitor [hidden] { display: none !important; }
 .monitor main {
   --soft: color-mix(in srgb, var(--fg) 7%, var(--ground));
@@ -22,7 +24,7 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  padding-block: clamp(3.6rem, 10vh, 8rem);
+  padding-block: var(--pad);
 }
 .intro { z-index: 1; }
 .monitor .kicker {
@@ -80,7 +82,7 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
 }
 .monitor .outline { border: 1px solid var(--divider); }
 .monitor .outline:enabled:hover { background: var(--soft); border-color: var(--muted); }
-#live > .frame { padding-block: clamp(2rem, 5vh, 4rem) 2rem; }
+#live > .frame { padding-block: var(--gap); }
 #device-name { overflow-wrap: anywhere; }
 #device-name::before {
   content: "";
@@ -148,8 +150,9 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   line-height: 1.55;
 }
 #archive .note { margin-top: 1rem; }
-#empty { padding: 2rem 0; }
-#sessions { list-style: none; margin-top: 1.5rem; }
+#empty { margin-top: var(--gap); }
+#sessions { list-style: none; }
+#sessions:not(:empty) { margin-top: var(--gap); }
 #sessions li { padding-block: .95rem; border-top: 1px solid var(--divider); }
 #sessions li > div { flex: 1; min-width: 10rem; overflow-wrap: anywhere; }
 #sessions small { font-size: .84rem; }
@@ -164,7 +167,7 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   background: var(--soft);
   border-radius: 1.4rem;
   padding: clamp(1rem, 3vw, 2rem);
-  scroll-margin-top: calc(var(--bar) + 3rem);
+  scroll-margin-top: var(--space);
 }
 #review h3 { font-size: clamp(1.1rem, 2.2vw, 1.45rem); overflow-wrap: anywhere; }
 #review .note { display: flex; margin-top: .35rem; }
@@ -186,20 +189,20 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   #sessions li > div { flex-basis: 100%; }
   #sessions button:first-of-type { margin-left: 0; margin-right: auto; }
 }
-@media (max-width: 760px) {
-  .monitor .chapters > section > .frame { width: 89%; }
+@media (max-width: 760px), (orientation: portrait) {
   #welcome > .frame {
     display: flex;
     flex-direction: column;
-    padding-block: 1.5rem 2.5rem;
-    min-height: 0;
     text-align: center;
   }
   .illustration { order: -1; margin-bottom: .75rem; }
-  .illustration img { height: clamp(8rem, 24svh, 14rem); }
+  .illustration img { max-width: clamp(18rem, 54vw, 30rem); }
   #connect { margin-top: 1.5rem; }
   #feedback:not(:empty) { text-align: left; }
   #offer { margin-top: .7rem; }
+}
+@media (max-width: 760px) {
+  .monitor .chapters > section > .frame { width: 89%; }
   .instruments { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-block: 1.2rem; }
   #live > .frame { padding-block: 1.35rem; }
   .monitor .outline { padding-inline: .9rem; font-size: .85rem; }
@@ -207,7 +210,6 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   #points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #points button { gap: .5em; font-size: .9rem; padding: .64em .55em; }
   .points-title { margin-bottom: .15rem; }
-  #archive > .frame { padding-block: 1.65rem 3rem; }
   #sessions li { gap: .4rem; }
   #sessions small, .monitor .note { font-size: .85rem; }
 }

@@ -637,9 +637,9 @@ nav a[aria-current] {
   box-shadow: 0 0 0 6px #3fe0ba40;
 }
 .callouts {
-  min-height: 5em;
-  max-width: 32rem;
-  margin: auto;
+  max-width: 40em;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 details {
   border-top: 1px solid var(--divider);
@@ -840,15 +840,15 @@ details p {
 .circuit {
   align-items: center;
 }
-.pipeline article {
-  min-height: 13.5rem;
+.pipeline .arrows {
+  margin-top: var(--gap);
 }
 .nodes {
   display: flex;
   justify-content: space-between;
   gap: 0.25rem;
   position: relative;
-  margin-bottom: 2.6rem;
+  margin-bottom: var(--gap);
 }
 .nodes:before {
   content: "";
@@ -1394,9 +1394,6 @@ dialog:has(.surface > img) {
   .nodes button {
     width: 1.67rem;
   }
-  .pipeline article {
-    min-height: 15rem;
-  }
   .rail {
     gap: 1rem;
   }
@@ -1498,10 +1495,6 @@ dialog:has(.surface > img) {
     width: 2rem;
     height: 2rem;
   }
-  .callouts {
-    min-height: 6.5em;
-  }
-
   .steps li + li {
     margin-top: 1.8rem;
   }
@@ -1532,9 +1525,6 @@ dialog:has(.surface > img) {
   }
   .nodes button {
     width: min(9.5vw, 2.6rem);
-  }
-  .pipeline article {
-    min-height: 12rem;
   }
   .goal {
     gap: 1.8rem;
