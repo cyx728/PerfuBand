@@ -112,7 +112,11 @@ window.createPerfuBand = async (canvas) => {
     float lift=properties.y*.25;
     part=int(properties.z);
     if(part==1){
-      float u=clamp(p.x*.5,0.,139.999);
+      // Sample the tangent once per laminated cell so the silver fingers
+      // and pressure layer stay aligned over the continuous PET curve.
+      bool cell=lift>=17. || material==59 || (material==56 && rest.x>39.);
+      float station=cell?54.5+30.*round((rest.x-54.5)/30.):rest.x;
+      float u=clamp(station*.5,0.,139.999);
       int j=int(u);
       vec4 path=mix(stations[j],stations[j+1],fract(u));
       mat2 rotation=mat2(path.z,path.w,-path.w,path.z);
@@ -122,7 +126,7 @@ window.createPerfuBand = async (canvas) => {
       if(fitting>0.){
         // Wrap the film around the 90 mm brace. Each rigid pad rotates
         // about its centre while the flexible traces follow the arc.
-        float s=lift>=17.?54.5+30.*round((rest.x-54.5)/30.):rest.x;
+        float s=station;
         float a=(s-142.)*fitting/90.;
         float radius=90./fitting-.35;
         mat2 arc=mat2(cos(a),sin(a),-sin(a),cos(a));
@@ -261,12 +265,23 @@ window.createPerfuBand = async (canvas) => {
     }else if(k==7){
       // The comb is printed silver, with directional reflections over carbon.
       col=vec3(.87,.86,.80)*(.61+.18*top)+cold*(.28*glint+.1*grain(rest.xy*.024));
-    }else if(k==8||material==17||k==9){
-      float radius=length(cap);
-      float crown=profile(radius-5.82,.4);
-      float satin=grain((rest.xy+.54*rest.z)*.038);
-      col=base*(light+.075)+spec*.18+cold*(.085*glint+.065*satin+.085*crown);
-      if(part==2||part==3)col*=.68+.32*smoothstep(17.,19.4,rest.z);
+    }else if(material==16||material==17){
+      // The two polished keycaps share a shallow optical crown. Reflections
+      // move with the view, while the printed numerals keep their own ink.
+      vec2 q=rest.xy-vec2(-53.5,part==2?7.:-7.);
+      float radius=length(q);
+      float face=smoothstep(18.8,19.4,rest.z);
+      vec3 lacquer=normalize(n+vec3(q*.026,0.)*face);
+      vec3 ray=reflect(-v,lacquer);
+      float fresnel=pow(1.-clamp(dot(lacquer,v),0.,1.),3.);
+      float window=profile(ray.x+.42*ray.y-.02,.090)*smoothstep(.0,.66,ray.z);
+      float fill=profile(ray.x-.32*ray.y+.53,.045);
+      float edge=profile(radius-5.83,.16)*face;
+      float shine=.39*window+.27*fill+.26*softbox(ray,vec3(-.4,.67,1.),.04);
+      col=base*(light+.09)*(.54+.46*smoothstep(17.,19.4,rest.z));
+      col+=cold*(.055*glint+.28*fresnel+.17*edge+min(.49,shine))+spec*.18;
+    }else if(k==9){
+      col=base*(light+.075)+spec*.18+cold*(.085*glint+.065*grain((rest.xy+.54*rest.z)*.038));
     }else if(k==11){
       col=base;
     }else if(metal[material]>.65){
@@ -393,12 +408,12 @@ window.createPerfuBand = async (canvas) => {
     fitting = uniform("fitting");
   const stations = new Float32Array(141 * 4);
   const views = [
-    [72,20,-.33,1.28,320,67,9],
+    [80,20,-.33,1.28,320,67,9],
     [142,5.8,0,.52,268,78,-4],
     [-24,9,.31,1.63,134,76,4],
     [-7,34,.36,.68,202,83,0],
   ];
-  const rise = [48,11,-1.63,1.66,236,60,2];
+  const rise = [59,11,-1.63,1.66,258,60,2];
   let opening=0;
   function separate(amount, distance) {
     opening=amount;
@@ -424,7 +439,7 @@ window.createPerfuBand = async (canvas) => {
     const aspect = tall ? 1 / 0.96 : 5 / 3;
     const w = Math.min(Math.ceil(width * Math.min(devicePixelRatio * 1.25, 2)), tall ? 1180 : 1856);
     const u = phase === 0 ? t : 1;
-    bendFilm(0.94 * (1 - u * u * (3 - 2 * u)));
+    bendFilm((tall ? .79 : 1) * (1 - smooth(u)));
     gl.uniform3f(centre, x, 0, z);
     gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
     separate(phase === 2 ? t : 0, phase === 2 ? 14 * smooth(sat(t / .32)) : 0);
@@ -435,12 +450,13 @@ window.createPerfuBand = async (canvas) => {
     if (bend === curvature) return;
     curvature = bend;
     let X = 0, Z = 6.8;
-    // The electrode and carbon layers stay coplanar. Bend the film only
-    // between successive 18 mm cells, as in the Cycles product renders.
+    // Turn continuously along the film's arc length. Keep the first 9 mm
+    // straight and ease the curvature in where the film leaves the header.
     function angle(s) {
-      const c=54.5+30*Math.floor((s-54.5)/30);
-      const d=s<45?Math.max(0,s-9)*45.5/36+9:c+30*sat((s-c-9.5)/11);
-      return bend*Math.sin(2.5*Math.PI*sat((d-9)/266));
+      const distance = Math.max(0, s - 9);
+      const u = sat(distance / 16);
+      const swept = distance - 8 * u * (2 - u);
+      return bend * .79 * Math.sin(2.36 * Math.PI * swept / 258);
     }
     for(let j=0;j<=140;j++){
       const s=j*2, a=angle(s);
@@ -469,7 +485,7 @@ window.createPerfuBand = async (canvas) => {
       const extent = Math.max(Math.abs(right * cr + up * sr), aspect * Math.abs(up * cr - right * sr));
       span = Math.max(span, 2 * extent / 0.92 + (36 / lens) * depth);
     }
-    bendFilm(0.94);
+    bendFilm(1);
     for (const y of [-21, 21]) {
       for (const x of [-63, 0]) {
         fit(x, y, 0);

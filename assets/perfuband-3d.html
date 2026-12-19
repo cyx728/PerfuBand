@@ -252,7 +252,7 @@ body:has(>canvas.moving) #projected{display:none}
 <script src="reader.js?v=chord3"></script>
 <script src="reader-panel.js?v=chord3"></script>
 <script src="inspection.js?v=autostrip1"></script>
-<script src="../live.js?v=finish1"></script>
+<script src="../live.js?v=gloss2"></script>
 <script>
 (async()=>{
 'use strict'
@@ -348,7 +348,7 @@ function draw(v){
  // Keep the camera on the retained half when the strip has been cut.
  const detached=20*v.pull
  const last=connected().at(-1)??-1,shorter=(7-last)*.125
- pose(v.home,75-85*shorter+detached*.45,22,341-143*shorter-40*tall+detached,-.28-.56*tall,.97,182)
+ pose(v.home,82-85*shorter+detached*.45,22,341-143*shorter-40*tall+detached,-.28-.56*tall,.97,182)
  pose(v.explode,-12+17*tall,36,162+32*tall,.34,.57,146)
  pose(v.connect,2+detached*.55,9,124,.34,.84,95)
  pose(v.sense,last<0?0:54.5+15*last+detached,7,last<0?160:Math.max(115,65+30*last),.01,1.25,110)
@@ -357,7 +357,7 @@ function draw(v){
  if(render.flat&&v.home){x=trimCentre+detached/2;span=trimSpan/1.07+detached}
  const view=render.inspect({
    focus:[x,z],aspect,span:span*1.07,orbit:orbiting()&&Math.abs(v.dx)>.01,yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
-   bend:.94*v.home,unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:powered,
+   bend:v.home*(1-.18*tall),unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:powered,
    screen:reader.image,rgb:m.led(performance.now()),selected:v.sense>.4&&enabled(m.focus)?m.focus:-1,
    amount:.3+.7*levels[m.focus]/3,keys:reader.keys.keys.map(k=>k.down ? .65 : 0)
  })
