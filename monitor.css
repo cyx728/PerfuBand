@@ -127,7 +127,8 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   min-height: 44px;
   font-size: .96rem;
 }
-#points button:hover { background: var(--soft); }
+#points button:disabled { cursor: default; }
+#points button:enabled:hover { background: var(--soft); }
 #points [aria-pressed=true] {
   color: var(--link);
   background: color-mix(in srgb, var(--link) 12%, transparent);

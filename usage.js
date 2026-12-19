@@ -29,7 +29,7 @@ Object.assign(translations, {
     "本设备为台架原型，压力读数是估算值。默认阈值仅供演示，请勿据此决定治疗或调整医疗器具。",
   "Blue key · SW1": "蓝色按键 · SW1",
   Tap: "单击",
-  "Next pad": "切换焦点测点",
+  "Next active pad": "切换至下一有效测点",
   "Double tap": "双击",
   "Switch between kPa and mV": "切换 kPa 与 mV",
   Hold: "长按",
@@ -50,8 +50,8 @@ Object.assign(translations, {
   "The header shows the unit, light mode and source. The highlighted number is the selected pad. Here 06 is selected, seven pads are active and 08 is unavailable.":
     "顶部显示单位、灯光模式和数据来源。反白编号是焦点，右侧是读数。示例中选中 06，七路有效，08 未接入。",
   "Single-pad graph": "单点曲线",
-  "The last 12 seconds run from left to right. Tap SW1 to follow the next pad.":
-    "从左到右显示最近 12 秒的读数。单击 SW1 查看下一个测点。",
+  "Tap SW1 to cycle through active pads. Zero is valid. N/A is skipped. The graph shows the last 12 seconds.":
+    "单击 SW1 在有效测点间循环，跳过 N/A。读数为零的有效测点仍可选。曲线显示最近 12 秒的变化。",
   "Estimated pressure or measured voltage. Double-tap SW1 to switch.":
     "分别表示估算压力和实测电压。双击 SW1 切换。",
   "The pad is active and reads zero.": "测点有效，当前读数为零。",
@@ -84,8 +84,8 @@ Object.assign(translations, {
     "长按 SW2 查看网络名、密码和地址。密码每次开机都会更换。竖屏时若内容换行，请自上而下连读，不加空格。",
   "Join the hotspot and stay connected even if there is no internet access. Open the address on the display, usually http://192.168.4.1/":
     "连接热点。即使系统提示无法访问互联网，也请保持连接。在浏览器输入屏幕上的地址，通常是 http://192.168.4.1/",
-  "Select a pad or tap 重新识别 (Rescan). Set the threshold to a whole number from 1 to 150 kPa and tap 应用 (Apply). Tap SW1 to exit and rejoin your usual network.":
-    "选择测点或点“重新识别”。输入 1 至 150 之间的整数作为压力阈值（kPa），再点“应用”。单击 SW1 退出，重新连接常用网络。",
+  "Select an active pad or tap 重新识别 (Rescan). Set the threshold to a whole number from 1 to 150 kPa and tap 应用 (Apply). Tap SW1 to exit and rejoin your usual network.":
+    "选择有效测点或点“重新识别”。输入 1 至 150 之间的整数作为压力阈值（kPa），再点“应用”。单击 SW1 退出，重新连接常用网络。",
   "Without a reader, choose Try a simulated device on the monitor page. A banner identifies simulated readings. The browser stores them separately.":
     "没有读出器时，可在实时监测页试用模拟设备。页面会标明模拟状态，浏览器会单独保存模拟记录。",
   "Record, review and export.": "记录、回看与导出。",
@@ -120,8 +120,8 @@ Object.assign(translations, {
   "Troubleshooting and care.": "故障排查与保养。",
   "If there are no readings, power off and check plug orientation and alignment. Power on, press the last pad for half a second and check each pad. If needed, inspect the wiring with the power off.":
     "没有读数时，断电检查插头方向和对齐情况。通电后按住末端测点约半秒，再逐点检查。必要时断电检查接线。",
-  "If the light is blue, tap SW1 to select an active pad or double-tap SW2 to use all active pads.":
-    "若亮蓝灯，单击 SW1 选择有效测点，或双击 SW2 使用全部有效测点。",
+  "A steady blue light means there is no valid reading. Press the last connected pad and check the display.":
+    "蓝灯常亮表示当前没有可用读数。请按压已接入的最远测点，查看屏幕变化。",
   "No reading or a blue light": "没有读数或指示灯亮蓝色",
   "Look for Ready or Advertising. Disconnect other phones or tabs and check Bluetooth permissions.":
     "确认显示 Ready 或 Advertising。断开其他手机或标签页的连接，并检查蓝牙权限。",

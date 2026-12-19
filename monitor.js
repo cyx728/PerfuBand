@@ -90,7 +90,7 @@
     }
     store.append(row);
     if (!recent.length) history();
-    if (row[2] && !(row[2] & (1 << selected)) && recent.at(-1)?.[2] !== row[2])
+    if (row[3][selected] == null)
       selected = row[3].findIndex(v => v !== null);
     recent.push(row);
     while (recent.length > 350 || recent[0][0] < row[0] - 30000) recent.shift();
@@ -185,16 +185,17 @@
     const values = last[3].map(value);
     el("waiting").hidden = !!last[2];
     set(el("count"), values.filter(n => n !== null).length + " / 8");
-    set(el("point"), channel(selected));
-    set(el("current"), format(values[selected]));
+    set(el("point"), selected < 0 ? "—" : channel(selected));
+    set(el("current"), format(values[selected] ?? null));
     set(el("unit"), voltage ? "mV" : "kPa");
     points.forEach((button, i) => {
+      button.disabled = values[i] === null;
       button.setAttribute("aria-pressed", i === selected);
       button.classList.toggle("idle", values[i] === null);
       set(button.lastElementChild, format(values[i]));
       button.style.setProperty("--amount", 100 * (values[i] || 0) / (voltage ? 3300 : 154.8) + "%");
     });
-    const series = recent.map(r => value(r[3][selected]));
+    const series = recent.map(r => value(r[3][selected] ?? null));
     const step = voltage ? 500 : 5;
     const max = Math.max(step, Math.ceil(Math.max(...series) * 1.08 / step) * step);
     draw(series, max);

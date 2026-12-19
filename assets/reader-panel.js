@@ -241,13 +241,13 @@ function readerPanel(canvas, onChange, onRescan) {
       "数值与网络信息仅用于演示，未连接真实设备。");
     for (const b of sw) {
       b.title = b.dataset.sw === "1" ?
-        say("SW1 · Next pad / Units / Chart · Q","SW1 · 切换测点 / 单位 / 图表 · Q") :
+        say("SW1 · Next active pad / Units / Chart · Q","SW1 · 切换有效测点 / 单位 / 图表 · Q") :
         say("SW2 · Light / Source / Info · W","SW2 · 切换灯效 / 来源 / 信息页 · W");
       b.setAttribute("aria-label",b.title);
     }
     const cells = zh ?
-      ["按键","SW1 · 蓝色","SW2 · 黑色","单击","下一个测点","映射 / 比较","双击","kPa / mV","单点 / 全部","长按 0.75 秒","条形图 / 曲线","网络信息","信息页","退出","Wi-Fi / 蓝牙"] :
-      ["Action","SW1 · Blue","SW2 · Black","Tap","Next pad","Map / Compare","Double tap","kPa / mV","One / All","Hold 0.75 s","Bars / Graph","Network info","In info","Exit","Wi-Fi / BLE"];
+      ["按键","SW1 · 蓝色","SW2 · 黑色","单击","下一有效测点","映射 / 比较","双击","kPa / mV","单点 / 全部","长按 0.75 秒","条形图 / 曲线","网络信息","信息页","退出","Wi-Fi / 蓝牙"] :
+      ["Action","SW1 · Blue","SW2 · Black","Tap","Next active pad","Map / Compare","Double tap","kPa / mV","One / All","Hold 0.75 s","Bars / Graph","Network info","In info","Exit","Wi-Fi / BLE"];
     $("#key-legend").replaceChildren(...cells.map((s,i) => {
       const node = document.createElement(i === 1 || i === 2 ? "b" : "span");
       node.textContent = s;

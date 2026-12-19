@@ -26,7 +26,7 @@ Object.assign(translations, {
   "Reader firmware": "读出器固件",
   "For ESP32-S3 with MicroPython 1.25. Tap both buttons to rotate, or hold both for 3 seconds to rescan. Includes source, compiled module and startup file.":
     "适用于已安装 MicroPython 1.25 的 ESP32-S3 读出器。双键短按旋转，长按 3 秒重新识别。压缩包包含源码、预编译模块和启动文件。",
-  "Download ZIP · 45 KB": "下载 ZIP · 45 KB",
+  "Download ZIP · 46 KB": "下载 ZIP · 46 KB",
   "GitHub repository ↗": "GitHub 仓库 ↗",
 });
 
@@ -35,14 +35,14 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2456111, 5295121, 5322326],
-    "EN-BW-A5": [154506, 426240, 452521],
-    "ZH-Color-A5": [2520428, 5389232, 5452029],
-    "ZH-BW-A5": [218663, 520206, 582176],
-    "EN-Color-A4-Booklet": [2451467, 5287596, 5302274],
-    "EN-BW-A4-Booklet": [149892, 418747, 432465],
-    "ZH-Color-A4-Booklet": [2516233, 5382668, 5433066],
-    "ZH-BW-A4-Booklet": [214498, 513674, 563209],
+    "EN-Color-A5": [2456095, 5295201, 5322382],
+    "EN-BW-A5": [154490, 426272, 452593],
+    "ZH-Color-A5": [2520492, 5389696, 5452077],
+    "ZH-BW-A5": [218727, 520622, 582224],
+    "EN-Color-A4-Booklet": [2451451, 5287676, 5302330],
+    "EN-BW-A4-Booklet": [149876, 418779, 432537],
+    "ZH-Color-A4-Booklet": [2516297, 5383132, 5433114],
+    "ZH-BW-A4-Booklet": [214562, 514090, 563257],
   };
   function refresh() {
     const { edition, ink, paper } = form.elements;

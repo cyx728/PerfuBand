@@ -250,7 +250,7 @@ body:has(>canvas.moving) #projected{display:none}
 </footer>
 <script>const embedded=window!==window.parent;document.documentElement.classList.toggle('emb',embedded);if(embedded && location.hash==='#light')document.documentElement.classList.add('light');</script>
 <script src="reader.js?v=chord3"></script>
-<script src="reader-panel.js?v=chord3"></script>
+<script src="reader-panel.js?v=active02"></script>
 <script src="inspection.js?v=autostrip1"></script>
 <script src="../live.js?v=gloss2"></script>
 <script>
@@ -358,7 +358,7 @@ function draw(v){
  const view=render.inspect({
    focus:[x,z],aspect,span:span*1.07,orbit:orbiting()&&Math.abs(v.dx)>.01,yaw:orbiting()?v.dx:yaw+v.dx,pitch:min(pi/2-.000001,max(.09,pitch+v.dy)),
    bend:v.home*(1-.18*tall),unplug:detached,open:v.open,mask:mask(),flat:v.trim,view:camera.view,on:powered,
-   screen:reader.image,rgb:m.led(performance.now()),selected:v.sense>.4&&enabled(m.focus)?m.focus:-1,
+   screen:reader.image,rgb:m.led(performance.now()),selected:v.sense>.4&&m.mv[m.focus]!=null?m.focus:-1,
    amount:.3+.7*levels[m.focus]/3,keys:reader.keys.keys.map(k=>k.down ? .65 : 0)
  })
  reader.position(view)
@@ -443,7 +443,7 @@ function labels(){
  if(hint.textContent!==message)hint.textContent=message
  Array.from(points.children).forEach((b,i)=>{
    b.disabled=!enabled(i)
-   b.setAttribute('aria-pressed',m.focus===i)
+   b.setAttribute('aria-pressed',m.focus===i&&m.mv[i]!=null)
    b.toggleAttribute('data-load',!b.disabled&&levels[i]>0)
    b.style.setProperty('--bar',levels[i]*17+'%')
    b.title=b.disabled?label('Removed','已移除'):label('Pad ','测点 ')+pointName(i)+' · '+millivolts[levels[i]]+label(' mV · Tap to change load',' mV · 点按更改负载')

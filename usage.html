@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="pressure.css?v=heat1" />
     <script src="site.js?v=r4" defer></script>
     <script src="language.js?v=gallery1" defer></script>
-    <script src="usage.js?v=chord4" defer></script>
+    <script src="usage.js?v=active02" defer></script>
     <script src="pressure.js?v=heat1" defer></script>
     <script src="preferences.js?v=r4" defer></script>
   </head>
@@ -190,7 +190,7 @@
                 <dl class="um-terms">
                   <div>
                     <dt>Tap</dt>
-                    <dd>Next pad</dd>
+                    <dd>Next active pad</dd>
                   </div>
                   <div>
                     <dt>Double tap</dt>
@@ -247,7 +247,7 @@
               <img loading="lazy" alt="" width="512" height="272" src="assets/manuals/trace0.png" />
               <div>
                 <h3>Single-pad graph</h3>
-                <p>The last 12 seconds run from left to right. Tap SW1 to follow the next pad.</p>
+                <p>Tap SW1 to cycle through active pads. Zero is valid. N/A is skipped. The graph shows the last 12 seconds.</p>
               </div>
             </div>
           </div>
@@ -352,7 +352,7 @@
                 the display, usually http://192.168.4.1/
               </p>
               <p>
-                Select a pad or tap 重新识别 (Rescan). Set the threshold to a whole number from 1 to 150 kPa
+                Select an active pad or tap 重新识别 (Rescan). Set the threshold to a whole number from 1 to 150 kPa
                 and tap 应用 (Apply). Tap SW1 to exit and rejoin your usual network.
               </p>
             </div>
@@ -496,8 +496,7 @@
                 power off.
               </p>
               <p>
-                If the light is blue, tap SW1 to select an active pad or double-tap SW2 to use all active
-                pads.
+                A steady blue light means there is no valid reading. Press the last connected pad and check the display.
               </p>
             </div>
           </details>
