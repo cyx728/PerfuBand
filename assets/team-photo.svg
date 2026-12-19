@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2=".4" y2="1">
+      <stop stop-color="#eff7ff"/><stop offset=".52" stop-color="#c1dbff"/><stop offset="1" stop-color="#84b5f8"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".29" cy=".17" r=".89">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#e0f0ff"/><stop offset="1" stop-color="#80afe8"/>
+    </radialGradient>
+    <radialGradient id="azure" cx=".28" cy=".16" r=".89">
+      <stop stop-color="#aadaff"/><stop offset=".6" stop-color="#529bf5"/><stop offset="1" stop-color="#1761c7"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".27" cy=".16" r=".9">
+      <stop stop-color="#6daaff"/><stop offset=".57" stop-color="#2669dc"/><stop offset="1" stop-color="#093692"/>
+    </radialGradient>
+    <radialGradient id="navy" cx=".27" cy=".16" r=".9">
+      <stop stop-color="#5089de"/><stop offset=".54" stop-color="#104eb9"/><stop offset="1" stop-color="#061f5d"/>
+    </radialGradient>
+    <g id="person">
+      <circle r="144"/>
+      <ellipse cy="519" rx="283" ry="330"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <use href="#person" transform="translate(593 243)" fill="url(#blue)"/>
+  <use href="#person" transform="translate(1056 279)" fill="url(#pearl)"/>
+  <use href="#person" transform="translate(190 455) scale(1.07)" fill="url(#azure)"/>
+  <use href="#person" transform="translate(1410 426) scale(1.07)" fill="url(#navy)"/>
+  <path fill="#fff" opacity=".09" d="M0 968Q350 815 759 924T1600 890V1000H0Z"/>
+</svg>

@@ -1,0 +1,110 @@
+.team-photo figcaption,
+.team-photo .expand svg {
+  position: absolute;
+  bottom: 1rem;
+  background: #08132dba;
+  color: white;
+  backdrop-filter: blur(14px);
+  border-radius: 1.5rem;
+}
+.team-photo figcaption {
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+.team-photo .expand {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.6rem;
+  background: transparent;
+  backdrop-filter: none;
+  cursor: zoom-in;
+}
+.team-photo .expand svg {
+  right: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.58rem;
+}
+.team-photo .expand:is(:hover, :focus-visible) svg {
+  background: white;
+  color: var(--brand-blue);
+}
+.team-notes,
+.members-grid {
+  margin-top: var(--gap);
+}
+.team-notes summary {
+  padding-right: 0.35rem;
+}
+.team-notes summary svg {
+  flex: none;
+}
+.team-notes p {
+  padding: 0 0 var(--space);
+  max-width: 54em;
+  margin: 0;
+}
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  text-align: center;
+}
+.member-photo {
+  position: relative;
+  width: min(82%, 12rem);
+  aspect-ratio: 1;
+  margin: 0 auto var(--space);
+  border-radius: 50%;
+  overflow: hidden;
+  object-fit: cover;
+  background: linear-gradient(155deg, #eff7ff, #adcefb);
+}
+#member-01 {
+  --portrait: #aadaff, #529bf5 60%, #1761c7;
+}
+#member-02 {
+  --portrait: #6daaff, #2669dc 57%, #093692;
+}
+#member-03 {
+  --portrait: #fff, #e0f0ff 50%, #80afe8;
+}
+#member-04 {
+  --portrait: #5089de, #104eb9 54%, #061f5d;
+}
+.member-photo::before,
+.member-photo::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 90% 90% at 28% 16%, var(--portrait));
+}
+.member-photo::before {
+  inset: 15% 31% 47%;
+}
+.member-photo::after {
+  inset: 59% 13% -35%;
+}
+.members-grid h3 {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+}
+.member-bio:empty {
+  display: none;
+}
+.members-grid .member-bio {
+  margin-top: 0.65rem;
+  text-align: start;
+}
+@media (max-width: 45rem) {
+  .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+  .members-grid:has(.member-bio:not(:empty)) {
+    grid-template-columns: 1fr;
+  }
+}

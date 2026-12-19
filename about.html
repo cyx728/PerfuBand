@@ -29,9 +29,10 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
-    <link rel="stylesheet" href="experience.css?v=r4" />
+    <link rel="stylesheet" href="experience.css?v=team1" />
+    <link rel="stylesheet" href="team.css?v=1" />
     <script src="site.js?v=r4" defer></script>
-    <script src="language.js?v=r4" defer></script>
+    <script src="language.js?v=team1" defer></script>
     <script src="preferences.js?v=r4" defer></script>
   </head>
   <body class="about paper" id="top">
@@ -54,10 +55,10 @@
           >PerfuBand</a
         >
         <nav id="pages" aria-label="Main">
-          <a href="index.html">Overview</a><a href="product.html">Design</a
-          ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
-          ><a href="validation.html">Validation</a><a href="business.html">Business</a
-          ><a href="about.html" aria-current="page">Team</a><a href="monitor.html">Monitor</a>
+          <a href="index.html">Overview</a><a href="product.html">Design</a><a href="usage.html">How to Use</a
+          ><a href="technology.html">Technology</a><a href="validation.html">Validation</a
+          ><a href="business.html">Business</a><a href="about.html" aria-current="page">Team</a
+          ><a href="monitor.html">Monitor</a>
         </nav>
         <div class="navtools">
           <button id="language" aria-label="切换到中文" lang="zh-CN">中文</button>
@@ -84,54 +85,33 @@
       </div>
     </header>
     <main id="main" class="chapters">
-      <section>
+      <section id="team">
         <div class="story frame pad">
           <h1>We’re the team<br />behind PerfuBand.</h1>
           <p class="lead">
             We’re a student team in the Conrad Challenge’s Health &amp; Nutrition category. We want wearers
             and fitters to be able to point to the same spot inside a socket or brace.
           </p>
-          <figure class="art landscape">
+          <figure class="art landscape team-photo">
+            <!-- Replace the illustration with the group photo and update the alt text. -->
             <img
-              src="assets/trim.webp?v=r4"
-              alt="A cut guide between sensors 05 and 06 on the clear strip"
+              src="assets/team-photo.svg"
+              width="1600"
+              height="1000"
+              alt="Team photo placeholder for the four members of PerfuBand"
               draggable="false"
               fetchpriority="high"
-            /><button
-              class="expand"
-              aria-label="Enlarge cutting guides between numbered sensors on a clear strip"
-              data-image="trim"
-            >
+            /><button class="expand" aria-label="Enlarge the team photo" data-image="team">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
                 <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
               </svg>
             </button>
+            <figcaption>Team photo</figcaption>
           </figure>
         </div>
       </section>
-      <section class="mist">
-        <div class="frame article pad">
-          <h2>Why we numbered<br />the sensors.</h2>
-          <div>
-            <p>
-              A socket or brace needs to support the body and stay in place. Posture, anatomy and changes in
-              residual limb volume can shift pressure. Sustained pressure in one spot can irritate the skin or
-              injure tissue.
-            </p>
-            <p>
-              Clinicians draw on experience, skin checks and the wearer’s feedback. These observations can
-              miss changes between visits. Pressure sensors can fill in some of the gaps, but their thickness
-              and placement can also change the fit being measured. <a href="#ref1">[1]</a>
-              <a href="#ref2">[2]</a>
-            </p>
-            <p>
-              A number gives the wearer and fitter a place to start. They can compare adjacent points and
-              return to the same spot after an adjustment.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section>
+
+      <section id="principles" class="mist">
         <div class="frame pad">
           <h2>Our design principles.</h2>
           <div class="values">
@@ -151,28 +131,100 @@
               <p>Distinguish measured points from gaps and test results from design goals.</p>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="essay mist">
-        <div class="frame pad">
-          <h2>What we want to ask wearers.</h2>
-          <div>
-            <p>
-              When is a sore spot hardest to describe? Does it appear as soon as the brace goes on, or only
-              after a particular movement? We want to hear how wearers describe that difference in their own
-              words.
-            </p>
-            <p>
-              We would bring the same questions to fitters. What do they write down now, and what helps them
-              find a spot again? Their answers would shape the spacing of the points and the information
-              shown beside a reading.
-            </p>
+
+          <div class="team-notes">
+            <details>
+              <summary>
+                Why we numbered the sensors.<svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                A socket or brace needs to support the body and stay in place. Posture, anatomy and changes in
+                residual limb volume can shift pressure. Sustained pressure in one spot can irritate the skin
+                or injure tissue.
+              </p>
+              <p>
+                Clinicians draw on experience, skin checks and the wearer’s feedback. These observations can
+                miss changes between visits. Pressure sensors can fill in some of the gaps, but their
+                thickness and placement can also change the fit being measured. <a href="#ref1">[1]</a>
+                <a href="#ref2">[2]</a>
+              </p>
+              <p>
+                A number gives the wearer and fitter a place to start. They can compare adjacent points and
+                return to the same spot after an adjustment.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What we want to ask wearers.<svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  aria-hidden="true"
+                  class="i i-plus"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </summary>
+              <p>
+                When is a sore spot hardest to describe? Does it appear as soon as the brace goes on, or only
+                after a particular movement? We want to hear how wearers describe that difference in their own
+                words.
+              </p>
+              <p>
+                We would bring the same questions to fitters. What do they write down now, and what helps them
+                find a spot again? Their answers would shape the spacing of the points and the information
+                shown beside a reading.
+              </p>
+            </details>
           </div>
         </div>
       </section>
-      <section id="references">
+      <section id="members">
         <div class="frame pad">
-          <h2>References.</h2>
+          <h2>Team members.</h2>
+          <p class="lead">Individual profiles are coming soon.</p>
+          <div class="members-grid">
+            <!-- Each article reserves a portrait, a name and a short biography. -->
+
+            <article id="member-01">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3>Member 01</h3>
+              <p class="member-bio"></p>
+            </article>
+            <article id="member-02">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3>Member 02</h3>
+              <p class="member-bio"></p>
+            </article>
+            <article id="member-03">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3>Member 03</h3>
+              <p class="member-bio"></p>
+            </article>
+            <article id="member-04">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3>Member 04</h3>
+              <p class="member-bio"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="references" class="mist">
+        <div class="frame pad">
+          <h2>References and acknowledgments.</h2>
+          <p class="lead">
+            We thank the authors and organizations listed below. Though they are outside our team, their
+            published work helped us understand the challenges of measuring pressure and informed the design
+            of PerfuBand.
+          </p>
           <ol>
             <li id="ref1">
               <a href="https://doi.org/10.1080/17434440.2023.2244418"
@@ -211,11 +263,12 @@
               <a href="index.html">Overview</a><a href="product.html">Design</a
               ><a href="usage.html">How to Use</a><a href="technology.html">Technology</a
               ><a href="validation.html">Validation</a><a href="business.html">Business</a
-              ><a href="about.html" aria-current="page">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
+              ><a href="about.html" aria-current="page">Team</a><a href="monitor.html">Monitor</a
+              ><a href="about.html#references">References</a>
             </div>
             <p>
-              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-              yet to be evaluated.
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance
+              has yet to be evaluated.
             </p>
             <div class="signoff">
               <a class="brand" href="index.html"
