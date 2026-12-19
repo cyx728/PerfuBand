@@ -78,7 +78,7 @@
   function labels() {
     const light = root.dataset.theme === "light";
     const closeup = document.querySelector(".macro img");
-    if (closeup) closeup.src = light ? "assets/tour/frame-049.webp" : "assets/cell.webp";
+    if (closeup) closeup.src = light ? "assets/tour/frame-049.webp?v=r4" : "assets/cell.webp?v=r4";
     meta.content = light ? "#ffffff" : "#000000";
     language.lang = chinese() ? "en" : "zh-CN";
     language.textContent = chinese() ? "EN" : "中文";

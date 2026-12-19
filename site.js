@@ -55,14 +55,14 @@ function frame(index) {
   index = ((index % 36) + 36) % 36;
   if (!cache.has(index)) {
     const image = new Image();
-    image.src = "assets/spin/reader-" + num(index + 1) + ".webp";
+    image.src = "assets/spin/reader-" + num(index + 1) + ".webp?v=r4";
     cache.set(index, image);
   }
   return cache.get(index);
 }
 function turntable(host) {
   host.innerHTML = `<div class="spinner"><div class="orbit" role="slider" tabindex="0" aria-label="Reader rotation" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">
-    <img width="1120" height="850" alt="Rotatable 63 mm reader" draggable="false" src="assets/spin/reader-01.webp">
+    <img width="1120" height="850" alt="Rotatable 63 mm reader" draggable="false" src="assets/spin/reader-01.webp?v=r4">
     </div><div class="spin-control"><button aria-label="Rotate left">${icon("prev")}</button><span>${icon("orbit")} Drag to rotate</span><button aria-label="Rotate right">${icon("next")}</button></div></div>`;
   const target = $(".orbit", host),
     picture = $("img", host);
@@ -181,7 +181,7 @@ function showroom() {
     views.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
     const [label, file, desc] = scenes[i];
     if (file === "spin") turntable(box);
-    else box.innerHTML = '<img src="assets/' + file + '.webp" alt="' + label + '">';
+    else box.innerHTML = '<img src="assets/' + file + '.webp?v=r4" alt="' + label + '">';
     $(".viewer p").textContent = desc;
   }
   views.forEach((b, i) => (b.onclick = () => show(i)));
@@ -227,7 +227,7 @@ const qs = Number(new URLSearchParams(location.search).get("points"));
 let count = Number.isInteger(qs) && qs >= 1 && qs <= 8 ? qs : 8;
 function trim(host) {
   host.innerHTML = `<div class="trimmer"><output aria-live="polite"></output>
-  <div class="strip"><img src="assets/demo.webp" width="3120" height="540" alt="Top view of the reader and strip">
+  <div class="strip"><img src="assets/demo.webp?v=r4" width="3120" height="540" alt="Top view of the reader and strip">
   <div class="points" role="group" aria-label="Last point to retain">${Array.from({ length: 8 }, (_, i) => '<button aria-label="Keep through point ' + num(i + 1) + '"><span>' + num(i + 1) + "</span></button>").join("")}</div></div>
   <div class="trim-control"><button aria-label="Remove one point">${icon("minus")}</button><input type="range" min="1" max="8" step="1" aria-label="Points to keep"><button aria-label="Add one point">${icon("plus")}</button></div>
   <button class="reset">Reset</button></div>`;
@@ -241,8 +241,8 @@ function trim(host) {
 }
 function setCount(n) {
   count = Math.max(1, Math.min(n, 8));
-  // R2's 260 mm orthographic frame starts at -181. Point 01 is nearest the reader on the right.
-  const stop = count === 8 ? 0 : (181 - 23.7 - (count - 0.5) * 19.5) / 2.6;
+  // R4 preview guide is at x = 185 mm after sensor 05. The reader is on the left.
+  const stop = count === 8 ? 100 : (71 + 35 + count * 30) / 3.54;
   $$(".trimmer").forEach((el) => {
     $(".strip", el).style.setProperty("--cut", stop + "%");
     const label = count + " of 8 points retained";
@@ -266,7 +266,7 @@ async function createContactRenderer() {
   if (!window.createPerfuBand && window.WebGL2RenderingContext && window.DecompressionStream) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = "live.js";
+      script.src = "live.js?v=r4";
       script.onload = script.onerror = resolve;
       document.head.append(script);
     });
@@ -280,7 +280,7 @@ async function createContactRenderer() {
 
   // A single on-demand sheet of the same assembly for browsers without WebGL 2.
   const sheet = new Image();
-  sheet.src = "assets/assembly-orbit.webp";
+  sheet.src = "assets/assembly-orbit.webp?v=r4";
   await sheet.decode();
   const view = document.createElement("canvas");
   const ctx = view.getContext("2d");
@@ -301,7 +301,7 @@ function mountContactModel() {
   const target = $(".contact-orbit", surface);
   const controls = $(".spin-control", surface);
   const [left, reset, right] = $$("button", controls);
-  const initial = Math.atan2(0.85, Math.hypot(0.36, 1));
+  const initial = Math.atan2(1.28, Math.hypot(0.33, 1));
   const step = Math.PI / 9;
   let yaw = 0, pitch = initial, drag, frameId, renderer;
 
@@ -395,8 +395,8 @@ $(".nav-contact").onclick = () => {
   openSheet(`<div class="contact">
     <h2 id="dialog-title">Contact us</h2>
     <div class="contact-orbit" tabindex="0" role="group" aria-label="PerfuBand 3D model" aria-describedby="orbit-hint">
-      <img src="assets/tide.webp" width="3000" height="1200" draggable="false"
-        alt="A flexible eight-point strip curves to the left of the sea-green PerfuBand reader">
+      <img src="assets/tide.webp?v=r4" width="3000" height="1200" draggable="false"
+        alt="A flexible eight-point strip curves to the right of the black PerfuBand reader">
     </div>
     <div class="spin-control">
       <button type="button" aria-label="Rotate left">${icon("prev")}</button>

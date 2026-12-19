@@ -6,7 +6,7 @@
     <title>PerfuBand — Design</title>
     <meta name="description" content="Inspect the eight sensors, marked cut lines and reusable reader." />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="assets/mark.svg" />
+    <link rel="icon" href="assets/mark.svg?v=r4" />
     <script>
       (() => {
         const root = document.documentElement;
@@ -25,11 +25,11 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css?v=flow1" />
-    <link rel="stylesheet" href="experience.css?v=flow1" />
-    <script src="site.js" defer></script>
-    <script src="language.js?v=8" defer></script>
-    <script src="preferences.js" defer></script>
+    <link rel="stylesheet" href="site.css?v=r4" />
+    <link rel="stylesheet" href="experience.css?v=r4" />
+    <script src="site.js?v=r4" defer></script>
+    <script src="language.js?v=r4" defer></script>
+    <script src="preferences.js?v=r4" defer></script>
   </head>
   <body class="product paper" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -89,7 +89,7 @@
           </p>
           <div class="diagram">
             <img
-              src="assets/demo.webp"
+              src="assets/demo.webp?v=r4"
               alt="Top view of the controller and all eight sensors"
               draggable="false"
               fetchpriority="high"
@@ -118,7 +118,7 @@
               <b>Cut marks.</b> Shorten the far end at a marked gap to keep the points nearest the reader.
             </p>
             <p hidden>
-              <b>Independent sensing points.</b> Gold traces connect each contact to its own channel.
+              <b>Independent sensing points.</b> Each sensor has a dedicated signal wire.
             </p>
           </div>
         </div>
@@ -128,7 +128,7 @@
           <h2>Inside the reader.</h2>
           <p class="lead">
             The 63 × 40 mm reader has an OLED screen and two buttons. Its circuit board and battery sit
-            inside the sea-green case.
+            inside the black case.
           </p>
           <div class="spin-host"></div>
         </div>
@@ -138,7 +138,7 @@
           <h2>Layer by layer.</h2>
           <figure class="art landscape">
             <img
-              src="assets/assembly.webp"
+              src="assets/assembly.webp?v=r4"
               alt="An exploded view of the case, battery, circuit board and sensor layers"
               draggable="false"
               loading="lazy"

@@ -93,23 +93,23 @@ const translations = {
   "Conrad Challenge · Health & Nutrition": "康莱德挑战赛 · 健康与营养",
   Main: "主导航",
   Navigation: "导航菜单",
-  "A flexible eight-point strip curves to the left of the sea-green PerfuBand reader":
-    "八点传感带从海盐绿 PerfuBand 读出器左侧呈波浪形展开",
+  "A flexible eight-point strip curves to the right of the black PerfuBand reader":
+    "八点传感带从黑色 PerfuBand 读出器右侧呈波浪形展开",
   "Previous highlight": "上一个亮点",
   "Next highlight": "下一个亮点",
   Highlights: "产品亮点",
-  "Individual sensing points and their gold traces": "独立测点及其金色走线",
+  "Numbered sensors with interlocking electrodes and colour-coded wires": "带有叉指电极和分色导线的编号测点",
   "More about Eight points. One flexible strip.": "了解八点柔性传感带",
-  "Cutting guides between numbered sensors on a clear strip": "透明传感带上相邻编号测点之间的裁切线",
+  "A cut guide between sensors 05 and 06 on the clear strip": "透明传感带上 05 与 06 号测点之间的裁切线",
   "More about A length that fits the curve.": "了解传感带如何贴合不同曲面",
-  "The sea-green reader with an OLED screen and two buttons":
-    "海盐绿读出器配有 OLED 屏幕和两枚按键",
+  "The black reader with an OLED screen and two buttons":
+    "黑色读出器配有 OLED 屏幕和两枚按键",
   "More about A reader you can reuse.": "了解可重复使用的读出器",
   "The strip fits against the inside of a curved white brace": "传感带沿白色弧形支具内壁贴合",
   "More about Same spot. Second look.": "了解如何复查同一位置",
   "Enlarge the strip fits against the inside of a curved white brace": "放大查看传感带与弧形支具的贴合方式",
-  "Copper traces connect numbered sensing points along the clear strip":
-    "铜走线沿透明传感带连接各个编号测点",
+  "Colour-coded wires run beneath the numbered sensors on the clear strip":
+    "分色导线从透明传感带的编号测点下方穿过",
   "Back to top": "回到顶部",
   Close: "关闭",
   "PerfuBand is a flexible pressure sensor strip for prosthetic sockets and braces.":
@@ -125,10 +125,10 @@ const translations = {
   "Shorten the far end at a marked gap to keep the points nearest the reader.":
     "沿标线从远端缩短传感带，保留靠近读出器的测点。",
   "Independent sensing points.": "独立测点。",
-  "Gold traces connect each contact to its own channel.": "金色走线将每个触点接入独立的信号通道。",
+  "Each sensor has a dedicated signal wire.": "每个测点都有独立的信号线。",
   "Inside the reader.": "读出器内部。",
-  "The 63 × 40 mm reader has an OLED screen and two buttons. Its circuit board and battery sit inside the sea-green case.":
-    "读出器长 63 毫米，宽 40 毫米，配有 OLED 屏幕和两枚按键。海盐绿外壳内是电路板和电池。",
+  "The 63 × 40 mm reader has an OLED screen and two buttons. Its circuit board and battery sit inside the black case.":
+    "读出器长 63 毫米，宽 40 毫米，配有 OLED 屏幕和两枚按键。黑色外壳内是电路板和电池。",
   "Layer by layer.": "逐层展开。",
   "The strip can be replaced separately. The reader stays in use.": "传感带可以单独更换，读出器继续使用。",
   "Sensor layout": "测点布局",
@@ -381,8 +381,8 @@ const translations = {
   "The student team behind the PerfuBand concept, our design principles and research sources.":
     "了解提出 PerfuBand 概念的学生团队、设计原则和研究资料。",
   "Eight points. One strip.": "八个测点，一条传感带。",
-  "Each point has a separate signal path. The marks in between show where the strip can be shortened.":
-    "每个测点都有独立的信号线。循着测点之间的标线，可以按需缩短传感带。",
+  "Each point has a separate signal path. The model previews cuts between sensing points.":
+    "每个测点都有独立的信号线。模型可预览测点之间的裁切位置。",
   "One reusable reader.": "一台读出器，多次使用。",
   "The 63 mm reader sits outside the pressure area. A 10-pin connector links it to the strip.":
     "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",

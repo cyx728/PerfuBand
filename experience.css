@@ -3,7 +3,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-55-Regular-zh.woff") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-55-Regular-zh.woff?v=r4") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -11,7 +11,7 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-65-Medium-zh.woff") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-65-Medium-zh.woff?v=r4") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -19,7 +19,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-75-SemiBold-zh.woff") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-75-SemiBold-zh.woff?v=r4") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 @font-face {
@@ -27,7 +27,7 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/AlibabaPuHuiTi-3-85-Bold-zh.woff") format("woff");
+  src: url("assets/fonts/AlibabaPuHuiTi-3-85-Bold-zh.woff?v=r4") format("woff");
   unicode-range: U+3000-9FFF, U+FF00-FFEF;
 }
 /* Shared surfaces. The translucent product and the type use the same polarity. */
@@ -48,22 +48,22 @@
 }
 html[data-theme="dark"] :is(body, .night, .paper, .charcoal, .mist, .viewer, dialog, footer) {
   --ground: #000;
-  --studio-light: radial-gradient(ellipse 48% 40%, #05282b, transparent);
+  --studio-light: radial-gradient(ellipse 48% 40%, #0b1c40, transparent);
   --fg: #f5f5f7;
   --muted: #b1b2b8;
   --contrast: #29292d;
   --divider: #343438;
-  --link: #80f7e6;
+  --link: var(--blue-light);
   color-scheme: dark;
 }
 html[data-theme="light"] :is(body, .night, .paper, .charcoal, .mist, .viewer, dialog, footer) {
   --ground: #fff;
-  --studio-light: radial-gradient(ellipse 48% 40%, #c3f0ea87, transparent);
+  --studio-light: radial-gradient(ellipse 48% 40%, #c9dfff87, transparent);
   --fg: #18191c;
   --muted: #54555d;
   --contrast: #e7e8ec;
   --divider: #d6d6d9;
-  --link: #006c66;
+  --link: var(--brand-blue);
   color-scheme: light;
 }
 html[data-theme] :is(.mist, .charcoal, footer) {
@@ -82,11 +82,12 @@ html[data-theme="light"] nav a:is(:hover, [aria-current]) {
 }
 html[data-theme="light"] .nav-contact,
 html[data-theme="light"] .cta {
-  background: #006b65;
+  background: var(--brand-blue);
   color: white;
 }
-html[data-theme="light"] :is(.nav-contact, .cta):hover {
-  background: #00544d;
+html[data-theme="light"] :is(.nav-contact, .cta):is(:hover, :active),
+html[data-theme="light"] .lens:is(:hover, :active) span {
+  background: var(--brand-pressed);
 }
 .brand svg,
 .values h3,
@@ -94,30 +95,30 @@ html[data-theme="light"] :is(.nav-contact, .cta):hover {
   color: var(--link);
 }
 html[data-theme="light"] :is(.goal h2, .launch h1) {
-  background-image: linear-gradient(175deg, #102527 22%, #015a5b 67%, #66b9ba);
+  background-image: linear-gradient(175deg, #09152f 22%, #104eb9 67%, #689dff);
   background-clip: text;
 }
 html[data-theme="light"] .lens {
-  background: #e9eeeeaa;
-  border-color: #00272715;
+  background: #e9eefaaa;
+  border-color: #071f5815;
   color: #111;
   backdrop-filter: blur(15px);
 }
 html[data-theme="light"] .lens span {
-  background: #006c66;
+  background: var(--brand-blue);
   color: white;
 }
 html[data-theme="light"] .sweep:before {
-  background: radial-gradient(ellipse 50% 47%, #bbefea98, transparent 90%);
+  background: radial-gradient(ellipse 50% 47%, #c8ddff98, transparent 90%);
 }
 html[data-theme="light"] .sweep:after {
-  background: radial-gradient(ellipse, #00666638, transparent 68%);
+  background: radial-gradient(ellipse, #104eb938, transparent 68%);
 }
 html[data-theme="dark"] .quote {
   background: #202023;
 }
 html[data-theme="dark"] #references li:target {
-  background: #08312f;
+  background: #0e2a5e;
 }
 footer {
   background: var(--ground);

@@ -1,79 +1,10 @@
 "use strict";
-// A single packed copy of the source assembly. Coordinates use Blender's mm units.
-// The film follows an arc-length parameterized centre line. No image deformation.
-// The home tour and contact dialog have separate cameras but share the download
-// and decompression, even if both are opened before the geometry is ready.
+// Scene 03 of PerfuBand-Visual-R4.blend. Coordinates are in mm, with the
+// display upright. Every camera uses this mesh, including the standalone viewer.
+const assemblyURL = new URL("assets/band-mesh.js?v=r4", document.currentScript.src || document.baseURI).href;
 let assemblyData;
-
-// Both renderers use the same display-space palette and softbox lighting.
-// OLED slots 13 and 14 share an emitter colour, even at peak pressure.
-window.PerfuBandFinish = {
-  // Mesh slot order from R2: 18 reader materials, then 12 strip materials.
-  colours: [
-    "49a68d","a5e6cd","153a33","7b988c","098161","ffbb52","041012","b9d7cc","83ad9c",
-    "213d38","37b18d","36bd94","001822","7fffce","7fffce","8dffca","f3fff9","036853",
-    "c7e7df","ecf8ef","f5fff9","eba254","023832","99d5ba","075347","fa7441","051214",
-    "037452","123c32","b7dcd2",
-  ],
-  shader: `
-  float softbox(vec3 r,vec3 dir,float width){
-    vec3 d=r-normalize(dir);
-    return exp(-dot(d,d)/width);
-  }
-  vec4 shadePart(int m, vec3 N, vec3 P, vec3 V, vec3 rest, float split){
-    vec3 n=normalize(N);
-    vec3 v=normalize(V);
-    if(dot(n,v)<0.) n=-n;
-    vec3 r=reflect(-v,n);
-    float rim=pow(1.-max(dot(n,v),0.),3.);
-    vec3 base=colours[m];
-    float top=max(0.,dot(n,normalize(vec3(-.45,-.5,1.))));
-    float side=max(0.,dot(n,normalize(vec3(.72,-.5,.25))));
-    float bounce=max(0.,dot(n,normalize(vec3(-.32,.9,.4))));
-    vec3 light=vec3(.39)+top*vec3(.57,.62,.64)+side*.18+bounce*vec3(.11,.21,.24);
-    float silk=softbox(r,vec3(-.4,.65,1.),.17);
-    float key=softbox(r,vec3(.4,-.68,.6),.05);
-    float band=exp(-pow(abs((r.x+.31*r.y-.38+.0016*P.x)/.116),2.));
-    float edge=exp(-pow(abs((r.z-.32)/.066),2.));
-    vec3 spec=vec3(.91,.99,1.)*(.52*silk+.49*key+.52*band+.46*edge+.47*rim);
-    vec3 col=base*light+spec*.23;
-    float alpha=1.;
-    if(m==10 || m==11 || m==0){
-      // Satin sea-salt housing, with contact shadows around the screen and caps.
-      float glint=exp(-pow(abs((rest.x+rest.y*.65-19.)/23.),2.));
-      col=base*light*(.94+.12*glint)+spec*.18+vec3(.11,.18,.16)*rim;
-      vec2 q=abs(rest.xy-vec2(36.5,0.))-vec2(12.6,8.4);
-      float screen=length(max(q,vec2(0.)));
-      float cap=length(vec2(rest.x-58.5,abs(rest.y)-6.65));
-      if(rest.z>16.) col*=1.-.25*exp(-screen*1.5)-.29*exp(-max(0.,cap-6.)*1.75)*(1.-split);
-      if(m==0) col*=.84+.16*smoothstep(0.,4.,rest.z);
-      if(m==10) alpha=.81+.13*rim;
-      if(m==11) alpha=.57+.25*rim;
-    }else if(m==1||m==3||m==7||m==8||m==23||m==29||m==5){
-      col=base*(.38+.44*top+.23*side+.23*bounce)+spec*.62;
-      if(m==23||m==5)col=vec3(1.,.7,.3)*(.66+.31*top)+spec*.32;
-    }else if(m==12){
-      col=base*.44+vec3(.045,.07,.085)*silk+spec*.035;
-    }else if(m==13||m==15||m==14||m==16||m==20||m==25){
-      col=base*(.98+.04*top);
-    }else if(m==18 || m==19){
-      col=vec3(.20,.56,.54)*(.7+.3*top)+spec*.58+vec3(.11,.25,.29)*rim;
-      alpha=(m==18?.76:.39)+.38*rim+.11*silk;
-      float pad=clamp(round((-rest.x-23.7)/19.5),0.,7.);
-      vec2 q=vec2(-rest.x-23.7-19.5*pad,rest.y-3.3);
-      col*=1.-(1.-split)*.48*(1.-smoothstep(5.1,6.85,length(q)));
-    }else if(m==22 || m==24 || m==9 || m==17 || m==2 || m==6){
-      col=base*(.48+.45*top+.32*side)+spec*.105+vec3(.04,.14,.13)*rim;
-    }else if(m==21){
-      col=base*(.9+.17*top)+vec3(1.,.93,.84)*(.13+.26*band+.35*rim);
-    }
-    return vec4(col,clamp(alpha,0.,1.));
-  }
-  `,
-};
-
 async function loadAssembly() {
-  const [layout, packed] = await new Promise((resolve, reject) => {
+  const [layout, packed, palette] = await new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.onload = () => {
       resolve(window.PerfuBandGeometry);
@@ -84,14 +15,14 @@ async function loadAssembly() {
       script.remove();
       reject(new Error("Assembly loading failed"));
     };
-    script.src = "assets/band-mesh.js";
+    script.src = assemblyURL;
     document.head.append(script);
   });
   const bin = atob(packed);
   const compressed = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; ++i) compressed[i] = bin.charCodeAt(i);
   const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return { layout, bytes: await new Response(stream).arrayBuffer() };
+  return { layout, palette, bytes: await new Response(stream).arrayBuffer() };
 }
 
 window.createPerfuBand = async (canvas) => {
@@ -109,56 +40,105 @@ window.createPerfuBand = async (canvas) => {
   layout(location=0) in vec3 coord;
   layout(location=1) in vec3 normal;
   layout(location=2) in vec3 properties;
-  uniform vec4 stations[109];
+  uniform vec4 stations[141];
   uniform vec3 centre, camera;
   uniform vec4 projection;
-  uniform float split;
+  uniform float split, pull;
+  uniform vec2 press;
   out vec3 N, P, V, rest;
-  flat out int material;
+  flat out int material, part;
   void main(){
-    vec3 p = coord / vec3(256.,1024.,3072.) - vec3(176.,24.,1.);
+    vec3 p=coord/vec3(192.,1024.,3072.)-vec3(65.,24.,1.);
     rest=p;
     vec3 n=normal;
     material=int(properties.x);
-    float lift=properties.y*.2;
-    float delay=(1.-lift/41.)*.36;
-    if(properties.z>0.5){
-      // The R2 connector sits on the left edge of the reader. Follow the
-      // neutral axis toward -X, keeping the pin header perfectly straight.
-      // A sensing pad, its rim and printed digits share one rigid tangent.
-      float station=lift>=18. ? 23.7+19.5*round((-p.x-23.7)/19.5) : -p.x;
-      float u=clamp(station*.5,0.,107.999);
+    float lift=properties.y*.25;
+    part=int(properties.z);
+    if(part==1){
+      float u=clamp(p.x*.5,0.,139.999);
       int j=int(u);
       vec4 path=mix(stations[j],stations[j+1],fract(u));
-      mat2 rotation=mat2(path.z,-path.w,path.w,path.z);
-      p.xz=path.xy+rotation*vec2(p.x+2.*u,p.z-6.25);
+      mat2 rotation=mat2(path.z,path.w,-path.w,path.z);
+      p.xz=path.xy+rotation*vec2(p.x-u*2.,p.z-6.8);
       n.xz=rotation*n.xz;
-      p.x-=12.*smoothstep(0.,.32,split);
+      p.x+=pull;
     }
-    p.z+=lift*smoothstep(delay,delay+.64,split);
-    vec3 z=normalize(camera);
-    vec3 x=normalize(cross(vec3(0.,0.,1.),z));
-    vec3 y=cross(z,x);
+    if(part==2)p.z-=press.x;
+    if(part==3)p.z-=press.y;
+    float delay=(1.-lift/59.)*.28;
+    p.z+=lift*smoothstep(delay,delay+.72,split);
+    vec3 z=normalize(camera),x=normalize(cross(vec3(0.,0.,1.),z)),y=cross(z,x);
     vec3 delta=p-centre;
     float depth=projection.x-dot(z,delta);
     vec2 screen=vec2(dot(delta,x),dot(delta,y));
     float a=projection.z;
     screen=mat2(cos(a),-sin(a),sin(a),cos(a))*screen;
-    gl_Position=vec4(screen*vec2(1.,projection.w)*projection.y,depth*1.08333333-83.3333333,depth);
-    N=n;
-    V=z*projection.x-delta;
-    P=p;
+    gl_Position=vec4(screen*vec2(1.,projection.w)*projection.y,depth*1.0210526-60.63158,depth);
+    N=n;V=z*projection.x-delta;P=p;
   }`;
   const fragment = `#version 300 es
   precision highp float;
   in vec3 N, P, V, rest;
-  flat in int material;
-  uniform float split;
-  uniform vec3 colours[30];
+  flat in int material,part;
+  uniform float split,cut;
+  uniform vec2 selected;
+  uniform vec4 colours[64];
+  uniform float metal[64];
+  uniform sampler2D oled;
+  uniform int displayMode;
   out vec4 result;
-  ${window.PerfuBandFinish.shader}
+  float softbox(vec3 r,vec3 dir,float w){
+    vec3 d=r-normalize(dir);
+    return exp(-dot(d,d)/w);
+  }
   void main(){
-    result=shadePart(material,N,P,V,rest,split);
+    if(part==1 && rest.x>cut)discard;
+    if(part==4 && displayMode!=0)discard;
+    vec3 n=normalize(N), v=normalize(V);
+    if(dot(n,v)<0.)n=-n;
+    vec3 r=reflect(-v,n);
+    float rim=pow(1.-max(dot(n,v),0.),3.);
+    vec3 base=colours[material].rgb;
+    int k=int(colours[material].a);
+    float top=max(0.,dot(n,normalize(vec3(-.55,-.45,1.))));
+    float side=max(0.,dot(n,normalize(vec3(.88,-.35,.22))));
+    float bounce=max(0.,dot(n,normalize(vec3(.1,.96,.52))));
+    vec3 light=vec3(.39)+top*vec3(.59,.62,.68)+side*.20+bounce*vec3(.11,.18,.30);
+    float silk=softbox(r,vec3(-.46,.75,1.),.19);
+    float key=softbox(r,vec3(.44,-.72,.5),.07);
+    float stripe=exp(-pow(abs((r.x+.15*r.y-.34+.0017*P.x)/.145),2.));
+    vec3 spec=vec3(.72,.84,1.)*(.38*silk+.36*key+.32*stripe+.34*rim);
+    vec3 col=base*light+spec*(.09+.63*metal[material]);
+    float alpha=1.;
+    if(k==0){
+      float seam=1.-smoothstep(.06,.35,abs(rest.z-10.35));
+      col+=vec3(.077,.087,.10)*(.88*top+.22*side+.4*bounce)+spec*.19;
+      col*=1.-.55*seam*(1.-split);
+      vec2 b=abs(rest.xy+vec2(31.5,1.22));
+      float recess=1.-smoothstep(.1,1.75,max(b.x-10.9,b.y-5.8));
+      col*=1.-.50*recess;
+    }else if(k==1||k==2||k==6){
+      col=mix(vec3(.48,.65,.87),base,.52)*light+spec*.44;
+      alpha=(k==1?.285:k==2?.73:.65)+rim*.28;
+    }else if(k==3||k==13){
+      col=displayMode==1?vec3(.02):base*1.28;
+    }else if(k==4||k==5){
+      col=base*.7+spec*.046;
+    }else if(k==7){
+      col=vec3(.96,.93,.84)*(.78+.21*top)+spec*.16;
+    }else if(k==8||k==9){
+      col=base*(light+.19)+spec*.22+vec3(.016,.044,.076);
+    }else if(k==11)col=base;
+    if(part==5 && displayMode==2){
+      vec2 uv=(rest.xy+vec2(31.5,1.22))/vec2(21.74,-10.86)+.5;
+      col=texture(oled,uv).rgb;
+    }
+    if(part==1 && selected.x>0.){
+      float d=length(vec2(rest.x-selected.x,rest.y));
+      col=mix(col,vec3(.14,.56,1.),(.22+.64*smoothstep(6.,8.,d))*selected.y*(1.-smoothstep(8.8,9.1,d)));
+    }
+    if(part==1 && abs(rest.x-cut)<.55)col=vec3(.15,.56,1.);
+    result=vec4(col,clamp(alpha,0.,1.));
   }`;
   const program = gl.createProgram();
   for (const [kind, src] of [
@@ -175,16 +155,23 @@ window.createPerfuBand = async (canvas) => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform = (name) => gl.getUniformLocation(program, name);
-  const { colours } = window.PerfuBandFinish;
-  gl.uniform3fv(
-    uniform("colours"),
-    new Float32Array(colours.flatMap((hex) => hex.match(/../g).map((k) => parseInt(k, 16) / 255))),
-  );
   assemblyData ??= loadAssembly().catch((error) => {
     assemblyData = null;
     throw error;
   });
-  const { layout, bytes } = await assemblyData;
+  const { layout, bytes, palette } = await assemblyData;
+  gl.uniform4fv(uniform("colours"), new Float32Array(palette.flatMap(([hex,kind]) =>
+    [...hex.match(/../g).map(k=>parseInt(k,16)/255),kind])));
+  gl.uniform1fv(uniform("metal"), new Float32Array(palette.map(row=>row[2])));
+  const screenTexture=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,screenTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const pull=uniform("pull"), cut=uniform("cut"), press=uniform("press"),
+    selection=uniform("selected"), display=uniform("displayMode");
+  gl.uniform1f(cut, 300);
   let offset = 0;
   const draws = layout.map(([material, num, count]) => {
     const vao = gl.createVertexArray();
@@ -211,14 +198,20 @@ window.createPerfuBand = async (canvas) => {
     camera = uniform("camera"),
     projection = uniform("projection"),
     split = uniform("split");
-  const stations = new Float32Array(109 * 4);
+  const stations = new Float32Array(141 * 4);
   const views = [
-    [-29, 12, 0.36, 0.85, 231, 63, -5],
-    [-57, 6, -0.27, 2.14, 104, 74, 4],
-    [27, 9, -0.36, 1.35, 119, 76, -3],
-    [11, 29, -0.28, 0.64, 176, 83, 1],
+    [72,20,-.33,1.28,320,67,9],
+    [103,7,.14,2.14,133,74,-6],
+    [-24,9,.31,1.63,134,76,4],
+    [-7,34,.36,.68,202,83,0],
   ];
-  const rise = [-18, 3, 1.54, 1.34, 176, 54, -1];
+  const rise = [48,11,-1.63,1.66,236,60,2];
+  let opening=0;
+  function separate(amount, distance) {
+    opening=amount;
+    gl.uniform1f(split,amount);
+    gl.uniform1f(pull,distance);
+  }
   let curvature = -1;
   const sat = (x) => Math.min(1, Math.max(0, x));
   function render(progress, tall, width, tiltX = 0, tiltY = 0) {
@@ -234,32 +227,33 @@ window.createPerfuBand = async (canvas) => {
     const aspect = tall ? 1 / 0.96 : 5 / 3;
     const w = Math.min(Math.ceil(width * Math.min(devicePixelRatio * 1.25, 2)), tall ? 1180 : 1856);
     const u = phase === 0 ? t : 1;
-    bendFilm(0.93 * (1 - u * u * (3 - 2 * u)));
+    bendFilm(0.94 * (1 - u * u * (3 - 2 * u)));
     gl.uniform3f(centre, x, 0, z);
     gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
-    gl.uniform1f(split, phase === 2 ? t : 0);
+    separate(phase === 2 ? t : 0, phase === 2 ? 14 * smooth(sat(t / .32)) : 0);
     draw(w, aspect, span, lens, roll);
   }
+  function smooth(t){return t*t*(3-2*t)}
   function bendFilm(bend) {
     if (bend === curvature) return;
     curvature = bend;
-    let X = 0,
-      Z = 6.25;
-    const angle = (s) => bend * Math.sin(2.5 * Math.PI * sat((s - 4) / 166));
-    for (let j = 0; j < 109; j++) {
-      const s = j * 2,
-        a = angle(s);
-      stations[j * 4] = X;
-      stations[j * 4 + 1] = Z;
-      stations[j * 4 + 2] = Math.cos(a);
-      stations[j * 4 + 3] = Math.sin(a);
-      const mid = angle(s + 1);
-      X -= 2 * Math.cos(mid);
-      Z += 2 * Math.sin(mid);
+    let X = 0, Z = 6.8;
+    // The electrode and carbon layers stay coplanar. Bend the film only
+    // between successive 18 mm cells, as in the Cycles product renders.
+    function angle(s) {
+      const c=54.5+30*Math.floor((s-54.5)/30);
+      const d=s<45?Math.max(0,s-9)*45.5/36+9:c+30*sat((s-c-9.5)/11);
+      return bend*Math.sin(2.5*Math.PI*sat((d-9)/266));
     }
-    gl.uniform4fv(st, stations);
+    for(let j=0;j<=140;j++){
+      const s=j*2, a=angle(s);
+      stations.set([X,Z,Math.cos(a),Math.sin(a)],4*j);
+      const mid=angle(s+1);
+      X+=2*Math.cos(mid);
+      Z+=2*Math.sin(mid);
+    }
+    gl.uniform4fv(st,stations);
   }
-
   // Orbit the complete curved assembly. Keep the reader corners and both edges
   // of the film in frame when the long axis turns towards the viewer.
   render.orbit = (yaw, elevation, width, height) => {
@@ -278,23 +272,54 @@ window.createPerfuBand = async (canvas) => {
       const extent = Math.max(Math.abs(right * cr + up * sr), aspect * Math.abs(up * cr - right * sr));
       span = Math.max(span, 2 * extent / 0.92 + (36 / lens) * depth);
     }
-    bendFilm(0.93);
+    bendFilm(0.94);
     for (const y of [-21, 21]) {
-      for (const x of [4, 68]) {
+      for (const x of [-63, 0]) {
         fit(x, y, 0);
         fit(x, y, 20);
       }
     }
-    for (let i = 0; i <= 85; i++) {
+    for (let i = 0; i <= 138; i++) {
       fit(stations[4 * i], 14, stations[4 * i + 1]);
       fit(stations[4 * i], -14, stations[4 * i + 1]);
     }
     gl.uniform3f(centre, cx, 0, cz);
     gl.uniform3f(camera, sa * cp, -ca * cp, sp);
-    gl.uniform1f(split, 0);
+    separate(0,0);
     draw(Math.min(1440, Math.ceil(width * Math.min(2.5, devicePixelRatio * 1.5))), aspect, span, lens, roll);
   };
 
+
+  // Delegate picking to the same projection used by the interactive camera.
+  render.inspect = ({focus,yaw,pitch,span,aspect,bend,unplug,open,trim,on,screen,selected,amount,keys})=>{
+    bendFilm(bend);
+    separate(open,unplug);
+    gl.uniform2fv(press,keys);
+    gl.uniform1f(cut,trim ? 185+(1-trim)*94 : 300);
+    gl.uniform2f(selection,selected<0 ? -1 : 54.5+30*selected,amount);
+    gl.uniform1i(display,!on ? 1 : screen ? 2 : 0);
+    if(screen)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,screen);
+    const sa=Math.sin(yaw),ca=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+    gl.uniform3f(centre,focus[0],0,focus[1]);
+    gl.uniform3f(camera,sa*cp,-ca*cp,sp);
+    const w=Math.min(2120,Math.round(innerWidth*Math.min(2.25,Math.max(1.55,devicePixelRatio))));
+    draw(w,aspect,span,74,0);
+    const touches=[];
+    function hit(x,y,z,r,id){
+      const dx=x-focus[0],dz=z-focus[1],along=dx*sa-y*ca;
+      const scale=1/(span-36/74*(along*cp+dz*sp));
+      touches.push({id,x:(.5+scale*(dx*ca+y*sa))*innerWidth,
+        y:(.5-scale*aspect*(dz*cp-along*sp))*innerHeight,r:Math.max(11,r*scale*innerWidth)});
+    }
+    hit(-53.5,7,19+open*51,6.8,"power");
+    hit(-53.5,-7,19+open*51,6.8,"mode");
+    hit(-31.5,-1.22,14+open*29,9,on?"mode":"power");
+    for(let i=0;i<(trim>.5?5:8);i++){
+      const u=(54.5+30*i)*.5,k=4*Math.floor(u),f=u%1;
+      hit(stations[k]*(1-f)+stations[k+4]*f+unplug,0,stations[k+1]*(1-f)+stations[k+5]*f+1+open*32,9,i);
+    }
+    return touches;
+  };
   function draw(w, aspect, span, lens, roll) {
     const h = Math.round(w / aspect);
     if (canvas.width !== w || canvas.height !== h) {
@@ -307,6 +332,7 @@ window.createPerfuBand = async (canvas) => {
     gl.disable(gl.BLEND);
     gl.disable(gl.CULL_FACE);
     for (const part of draws) {
+      if (part.material === -1 && !opening) continue;
       if (part.material >= 2) {
         gl.enable(gl.BLEND);
         gl.enable(gl.CULL_FACE);

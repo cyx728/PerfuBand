@@ -42,7 +42,7 @@
     "assets/tour/" +
     (tallImage.matches && index < steps ? "rise-" : "frame-") +
     String(index + 1).padStart(3, "0") +
-    ".webp";
+    ".webp?v=r4";
 
   function paintNearest() {
     let best = -1,
@@ -247,9 +247,13 @@
     const available = useGPU || (painted >= 0 && shown > 0);
     const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
-    const width = fromWidth + (toWidth - fromWidth) * zoom;
+    const layers = portrait.matches ? smooth(clamp(shown - 2)) : 0;
+    const width = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .09 * layers);
     const y = fromY + (height * 0.485 - fromY) * zoom;
-    const pan = portrait.matches ? (innerWidth - width) * 0.33 * clamp(shown - 1) : 0;
+    // The R4 reader sits on the left. Leave room on its right for the detached plug.
+    const pan = portrait.matches
+      ? Math.max(0, width - innerWidth) * (0.22 - 0.47 * layers) * clamp(shown - 1)
+      : 0;
     const current = useGPU ? live : canvas;
     current.style.transform =
       "translate(-50%,-50%) translate(" +

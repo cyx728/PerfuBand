@@ -40,7 +40,9 @@
   --page-title: clamp(1.625rem, 2.9vw, 2.75rem);
   --edge: max(6.5vw, (100vw - 70rem)/2);
   --pad: clamp(5rem, 9vw, 9rem);
-  --mint: #80f7e6;
+  --brand-blue: #104eb9;
+  --brand-pressed: #1348ad;
+  --blue-light: #90baff;
 }
 .dark,
 .night,
@@ -52,7 +54,7 @@ dialog,
   --muted: #afb0b6;
   --divider: #343436;
   --contrast: #27272a;
-  --link: #80f7e6;
+  --link: var(--blue-light);
   color-scheme: dark;
 }
 .paper,
@@ -62,7 +64,7 @@ dialog,
   --muted: #626268;
   --contrast: #e6e6eb;
   --divider: #d6d6d9;
-  --link: #006d68;
+  --link: var(--brand-blue);
   color-scheme: light;
 }
 .charcoal {
@@ -305,7 +307,7 @@ nav,
 }
 .brand svg {
   width: 1.42em;
-  color: var(--mint);
+  color: var(--blue-light);
 }
 nav {
   margin-left: auto;
@@ -326,17 +328,18 @@ nav a[aria-current] {
 }
 .nav-contact,
 .cta {
-  background: var(--mint);
-  color: #061815;
+  background: var(--brand-blue);
+  color: #fff;
   font-weight: 600;
   border-radius: 50px;
   padding: 0.48rem 1.08rem;
   font-size: 0.88rem;
   line-height: 1.35;
 }
-.nav-contact:hover,
-.cta:hover {
-  background: #b0fff3;
+.nav-contact:is(:hover, :active),
+.cta:is(:hover, :active),
+.lens:is(:hover, :active) span {
+  background: var(--brand-pressed);
 }
 #menu {
   display: none;
@@ -358,7 +361,7 @@ nav a[aria-current] {
   font-size: calc(min(11.8vw, 18svh, 12.5rem) * var(--heading-scale));
   letter-spacing: -0.026em;
   line-height: 1.12;
-  background: linear-gradient(#faffff 18%, #d7f7f4 55%, #79acac 99%);
+  background: linear-gradient(#f8fbff 18%, #c3daff 55%, #699bfa 99%);
   background-clip: text;
   color: transparent;
   padding-inline: 0.12em;
@@ -376,7 +379,7 @@ nav a[aria-current] {
   content: "";
   position: absolute;
   inset: 1% -20% -1%;
-  background: radial-gradient(ellipse 45% 46% at 49% 53%, #092e32 0, #04191e 40%, transparent 87%);
+  background: radial-gradient(ellipse 45% 46% at 49% 53%, #102957 0, #081632 40%, transparent 87%);
   z-index: -1;
 }
 .sweep:after {
@@ -386,7 +389,7 @@ nav a[aria-current] {
   right: 4%;
   width: 32%;
   height: 5%;
-  background: radial-gradient(ellipse, #4af7f63b, transparent 65%);
+  background: radial-gradient(ellipse, #4386ff3b, transparent 65%);
   filter: blur(13px);
   z-index: -1;
 }
@@ -433,8 +436,8 @@ nav a[aria-current] {
   flex-shrink: 0;
 }
 .lens span {
-  background: var(--mint);
-  color: #061f22;
+  background: var(--brand-blue);
+  color: #fff;
   width: 1.93rem;
   height: 1.93rem;
   transition: transform 0.25s;
@@ -522,7 +525,7 @@ nav a[aria-current] {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(#001918ad, transparent 55%);
+  background: linear-gradient(#031332ad, transparent 55%);
 }
 .tile h3 {
   position: relative;
@@ -624,18 +627,27 @@ nav a[aria-current] {
   transform: translate(-50%, 55%) scale(0.96);
 }
 .pins button:nth-child(1) {
-  left: 83.65%;
+  left: 11.16%;
 }
 .pins button:nth-child(2) {
-  left: 26.75%;
+  left: 72.32%;
+}
+.pins button:nth-child(2)[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: calc(50% - 1px);
+  bottom: 100%;
+  height: clamp(1.8rem, 9.4vw, 7.8rem);
+  border-left: 2px dashed var(--link);
 }
 .pins button:nth-child(3) {
-  left: 53%;
+  left: 52.40%;
 }
 .pins button[aria-pressed="true"] {
-  color: black;
-  background: var(--mint);
-  box-shadow: 0 0 0 6px #3fe0ba40;
+  color: white;
+  background: var(--brand-blue);
+  box-shadow: 0 0 0 6px #397dfc40;
 }
 .callouts {
   max-width: 40em;
@@ -768,14 +780,14 @@ details p {
 }
 .strip img {
   aspect-ratio: 3120/540;
-  mask-image: linear-gradient(90deg, #0002 var(--cut), black var(--cut));
+  mask-image: linear-gradient(90deg, black var(--cut), #0002 var(--cut));
 }
 .points {
   position: absolute;
-  inset: 0 auto 0 4.25%;
-  width: 60%;
+  /* 354 mm frame starting at -71. Sensors begin at 54.5 mm, spaced 30 mm apart. */
+  inset: 0 auto 0 31.21469%;
+  width: 67.79661%;
   display: flex;
-  flex-direction: row-reverse;
 }
 .points button {
   position: relative;
@@ -794,7 +806,7 @@ details p {
 .points button[aria-pressed="true"]:not(:last-child):after {
   content: "";
   position: absolute;
-  left: -1px;
+  left: calc(85% - 1px);
   top: 8%;
   bottom: 5%;
   width: 2px;
@@ -867,8 +879,8 @@ details p {
 }
 .nodes button[aria-pressed="true"],
 .nodes button:hover {
-  background: var(--mint);
-  color: #000;
+  background: var(--brand-blue);
+  color: #fff;
 }
 .equation {
   font-size: clamp(2.4rem, 5.5vw, 5rem);
@@ -888,7 +900,7 @@ details p {
 }
 .goal h2,
 .estimate output {
-  background: linear-gradient(155deg, white, #69ebd2);
+  background: linear-gradient(155deg, white, #84aeff);
   color: transparent;
   background-clip: text;
   font-weight: 700;
@@ -953,7 +965,7 @@ td {
 }
 .kitshot img {
   position: absolute;
-  filter: drop-shadow(0 20px 18px #163f4a18);
+  filter: drop-shadow(0 20px 18px #173b8c18);
 }
 .kitshot img:first-child {
   left: 0;
@@ -1003,7 +1015,7 @@ td {
   text-align: center;
 }
 .estimate output {
-  color: #006d68;
+  color: #104eb9;
   font-size: clamp(3rem, 6vw, 5rem);
 }
 .values {
@@ -1014,7 +1026,7 @@ td {
 }
 .values h3 {
   font-size: clamp(1.6rem, 2.25vw, 2.4rem);
-  color: var(--mint);
+  color: var(--blue-light);
 }
 #references ol {
   padding-left: 1.25rem;
@@ -1026,7 +1038,7 @@ td {
   font-size: 1.05rem;
 }
 #references li:target {
-  background: #e7fcf9;
+  background: #e3efff;
 }
 /* Navigation and sheets */
 footer {
@@ -1069,7 +1081,7 @@ footer {
   color: #eee;
 }
 .sitemap a:hover {
-  color: var(--mint);
+  color: var(--blue-light);
 }
 footer p,
 .signoff {
@@ -1166,7 +1178,7 @@ dialog:has(.contact) {
   aspect-ratio: 2;
   margin: clamp(0.5rem, 2dvh, 1.5rem) auto 0;
   border-radius: 1rem;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--mint) 13%, transparent), transparent 70%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--blue-light) 13%, transparent), transparent 70%);
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -1662,7 +1674,7 @@ dialog:has(.surface > img) {
   }
   .sweep:before {
     inset: 0 -12%;
-    background: radial-gradient(ellipse, #093033, transparent 68%);
+    background: radial-gradient(ellipse, #122c64, transparent 68%);
   }
   .sweep img {
     aspect-ratio: 1500/1440;
