@@ -6,7 +6,7 @@
     <title>PerfuBand — How to Use</title>
     <meta
       name="description"
-      content="Follow a proposed fitting review and preview how to adjust the length of the band."
+      content="Start the PerfuBand R4 reader, check the pads, connect and export records."
     />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="assets/mark.svg?v=r4" />
@@ -29,9 +29,11 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
-    <link rel="stylesheet" href="experience.css?v=r4" />
+    <link rel="stylesheet" href="experience.css?v=um02" />
+    <link rel="stylesheet" href="usage.css?v=um02" />
     <script src="site.js?v=r4" defer></script>
     <script src="language.js?v=r4" defer></script>
+    <script src="usage.js?v=um02" defer></script>
     <script src="preferences.js?v=r4" defer></script>
   </head>
   <body class="usage paper" id="top">
@@ -84,9 +86,525 @@
       </div>
     </header>
     <main id="main" class="chapters">
-      <section>
+      <section id="start">
+        <div class="frame pad">
+          <h1>Take your first reading.</h1>
+          <p class="lead">
+            The R4 reader works on its own. Pad 01 is closest to the plug and 08 is at the far end.
+          </p>
+          <div class="um-links">
+            <a href="#controls">Buttons and display</a>
+            <a href="#connection">Connect and record</a>
+            <a href="#help">Troubleshooting</a>
+            <a href="#length">Length preview</a>
+          </div>
+          <img
+            class="um-strip"
+            src="assets/demo.webp?v=r4"
+            width="3120"
+            height="540"
+            fetchpriority="high"
+            alt="The reader is on the left. Pad 01 is next to the plug and pad 08 is at the far end."
+          />
+          <div class="um-steps">
+            <div>
+              <h3>1. Plug in the strip</h3>
+              <p>
+                Disconnect power. Face the display towards you with USB-C at the top. Keep the numbers visible
+                and insert the rigid plug straight into the right socket.
+              </p>
+            </div>
+            <div>
+              <h3>2. Power up</h3>
+              <p>
+                Connect USB-C. The logo appears briefly, then the connection guide. If a pad is already under
+                load, readings may appear immediately.
+              </p>
+            </div>
+            <div>
+              <h3>3. Check the last pad</h3>
+              <p>
+                Press 08 for half a second, then release. When 8/8 appears, press pads 01 to 08 one at a time
+                and check that each bar responds.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>
+              Using a shorter strip<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                Press the last connected pad. Pressing 03 enables 01–03 and leaves the other five at N/A. The
+                range stays active after release. Press a more distant pad to extend it.
+              </p>
+              <p>
+                To shorten the range, restart or select Rescan on the local page, then press the new end pad.
+                A broken wire inside the range can read zero, so test each pad individually.
+              </p>
+            </div>
+          </details>
+          <p class="note">
+            Bench prototype. Pressure values are estimates. The default threshold is for demonstration only.
+            Do not use these readings to guide treatment or adjust medical equipment.
+          </p>
+        </div>
+      </section>
+      <section id="controls" class="mist">
+        <div class="frame pad">
+          <h2>Two buttons, six actions.</h2>
+          <p class="lead">
+            Wait 0.3 seconds after a tap. Double-tap quickly. For a hold, press for about 0.75 seconds and
+            release.
+          </p>
+          <div class="um-pair um-controls">
+            <figure class="art">
+              <img
+                src="assets/module.webp?v=r4"
+                alt="The reader and the connection to point 01"
+                draggable="false"
+                loading="lazy"
+              /><button
+                class="expand"
+                aria-label="Enlarge the reader and the connection to point 01"
+                data-image="module"
+              >
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
+                  <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
+                </svg>
+              </button>
+            </figure>
+            <div class="um-keys">
+              <div class="um-key">
+                <h3><span aria-hidden="true">1</span>Blue key · SW1</h3>
+                <dl class="um-terms">
+                  <div>
+                    <dt>Tap</dt>
+                    <dd>Next pad</dd>
+                  </div>
+                  <div>
+                    <dt>Double tap</dt>
+                    <dd>Switch between kPa and mV</dd>
+                  </div>
+                  <div>
+                    <dt>Hold</dt>
+                    <dd>Switch between bars and graph</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="um-key">
+                <h3><span aria-hidden="true">2</span>Black key · SW2</h3>
+                <dl class="um-terms">
+                  <div>
+                    <dt>Tap</dt>
+                    <dd>Switch between MAP and CMP</dd>
+                  </div>
+                  <div>
+                    <dt>Double tap</dt>
+                    <dd>One pad or all active pads</dd>
+                  </div>
+                  <div>
+                    <dt>Hold</dt>
+                    <dd>Open Wi-Fi details</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <p>
+            Press both buttons to rotate the display 90° clockwise. Release both before pressing again. Four
+            presses return to the start. Rotation leaves logging on. Restarting restores the original
+            orientation.
+          </p>
+          <p class="note">
+            On the information screens, tap SW2 to switch between Wi-Fi and Bluetooth. Tap SW1 to exit.
+          </p>
+        </div>
+      </section>
+      <section id="display">
+        <div class="frame pad">
+          <h2>Read the display and light.</h2>
+          <div class="um-pair">
+            <div class="um-screen">
+              <img loading="lazy" alt="" width="512" height="272" src="assets/manuals/bars0.png" />
+              <div>
+                <h3>Eight bars</h3>
+                <p>
+                  The header shows the unit, light mode and source. The highlighted number is the selected
+                  pad. Here 06 is selected, seven pads are active and 08 is unavailable.
+                </p>
+              </div>
+            </div>
+            <div class="um-screen">
+              <img loading="lazy" alt="" width="512" height="272" src="assets/manuals/trace0.png" />
+              <div>
+                <h3>Single-pad graph</h3>
+                <p>The last 12 seconds run from left to right. Tap SW1 to follow the next pad.</p>
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>
+              Units, zero and N/A<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <dl class="um-terms">
+                <div>
+                  <dt>kPa / mV</dt>
+                  <dd>Estimated pressure or measured voltage. Double-tap SW1 to switch.</dd>
+                </div>
+                <div>
+                  <dt>0 / 0.0</dt>
+                  <dd>The pad is active and reads zero.</dd>
+                </div>
+                <div>
+                  <dt>N/A</dt>
+                  <dd>No reading is available for this pad.</dd>
+                </div>
+                <div>
+                  <dt>154.8+</dt>
+                  <dd>The pressure estimate has reached its limit. Switch to mV to see the voltage.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+          <details>
+            <summary>
+              MAP and CMP light modes<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                The indicator is the small dot to the right of the OLED. The reader starts in MAP FOC. Tap SW2
+                to change modes and double-tap it to change the source.
+              </p>
+              <p>
+                In MAP, the light goes from green through yellow to red as pressure rises. FOC follows the
+                selected pad. AVG averages all active pads. In CMP, FOC checks one pad and MAX checks the
+                highest active reading.
+              </p>
+              <p>
+                With the default 20 kPa threshold, green (OK) is below 18 kPa, yellow (NR) is 18 to below 20
+                kPa and red (HI) is 20 kPa or higher. Blue (NA) means no valid reading in either mode.
+              </p>
+              <p>
+                Yellow begins at 90% of the threshold. The indicator uses estimated pressure even when the
+                screen shows mV.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="connection" class="mist">
+        <div class="frame pad">
+          <h2>Connect your reader.</h2>
+          <p class="lead">
+            Use Bluetooth to view and sync readings. The reader’s Wi-Fi hotspot is for settings.
+          </p>
+          <div class="um-pair">
+            <div>
+              <h3>Bluetooth</h3>
+              <p>
+                Turn on Bluetooth and open the monitor in a Web Bluetooth browser such as Chrome on Windows or
+                Android. You can stay on your usual Wi-Fi.
+              </p>
+              <p>
+                Hold SW2, release, then tap it once. When the screen says Ready or Advertising, select Connect
+                via Bluetooth and choose the name on the screen.
+              </p>
+              <p>
+                Linked or Connected confirms the connection. Wait for the minute log to sync, then select
+                Disconnect when finished.
+              </p>
+              <a href="monitor.html">Open the live Bluetooth monitor →</a>
+            </div>
+            <div>
+              <h3>Local Wi-Fi</h3>
+              <p>
+                Hold SW2 to see the network name, password and address. The password changes at startup. Read
+                wrapped lines from top to bottom without spaces.
+              </p>
+              <p>
+                Join the hotspot and stay connected even if there is no internet access. Open the address on
+                the display, usually http://192.168.4.1/
+              </p>
+              <p>
+                Select a pad or tap 重新识别 (Rescan). Set the threshold to a whole number from 1 to 150 kPa
+                and tap 应用 (Apply). Tap SW1 to exit and rejoin your usual network.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Without a reader, choose Try a simulated device on the monitor page. A banner identifies simulated
+            readings. The browser stores them separately.
+          </p>
+        </div>
+      </section>
+      <section id="records">
+        <div class="frame pad">
+          <h2>Record, review and export.</h2>
+          <p class="lead">
+            The reader saves one entry per full minute while powered, even when the screen rotates, the page
+            closes or Bluetooth disconnects. It holds 40,320 entries, about 28 days.
+          </p>
+          <p><a href="monitor.html#archive">View session history →</a></p>
+          <details>
+            <summary>
+              Set the clock and sync offline entries<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                Connect to the monitor after each startup to set the clock from the browser. If the date
+                cannot be recovered, Clock unset appears with the time since startup.
+              </p>
+              <p>
+                Log on the Bluetooth screen counts full minutes on the reader. Reconnect to import new entries
+                or resume an interrupted sync. Wait for the final full minute and sync before switching off.
+                Partial minutes are lost. Once full, the reader replaces the oldest 192 entries at a time.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Choose a recording and read the curve<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                Open Session history in the same browser profile. You can review saved sessions offline.
+                Select View curve, choose a pad and unit, then move the slider or tap the curve to inspect a
+                value.
+              </p>
+              <p>
+                Minute logs estimate pressure from each minute’s mean voltage. They show trends but cannot
+                recover the live waveform. Bluetooth sessions capture about ten frames per second. Simulated
+                recordings stay in the browser.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Export ZIP files and read the CSV columns<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                Choose ZIP for one session or Download all for the entire archive. Unzip to get one CSV per
+                recording. Back up before clearing site data. A deleted record may not sync again.
+              </p>
+              <dl class="um-terms">
+                <div>
+                  <dt>source</dt>
+                  <dd>
+                    minute for minute averages, device for live readings and simulated for generated readings.
+                  </dd>
+                </div>
+                <div>
+                  <dt>utc</dt>
+                  <dd>
+                    The page shows local time. If UTC is missing, seconds_since_boot gives elapsed seconds.
+                  </dd>
+                </div>
+                <div>
+                  <dt>sequence</dt>
+                  <dd>Minute index or live frame number. Live numbers wrap around.</dd>
+                </div>
+                <div>
+                  <dt>active_mask</dt>
+                  <dd>
+                    The lowest bit represents 01. A value of 3 means 01 and 02 are active. 255 means all
+                    eight.
+                  </dd>
+                </div>
+                <div>
+                  <dt>01_mV</dt>
+                  <dd>Voltage at pad 01 in millivolts. The same numbering applies to 02–08.</dd>
+                </div>
+                <div>
+                  <dt>01_est_kPa</dt>
+                  <dd>Estimated pressure at pad 01. Blank means unavailable. Zero is a valid reading.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="help" class="mist">
+        <div class="frame pad">
+          <h2>Troubleshooting and care.</h2>
+          <details>
+            <summary>
+              No reading or a blue light<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                If there are no readings, power off and check plug orientation and alignment. Power on, press
+                the last pad for half a second and check each pad. If needed, inspect the wiring with the
+                power off.
+              </p>
+              <p>
+                If the light is blue, tap SW1 to select an active pad or double-tap SW2 to use all active
+                pads.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Connection or sync problems<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <dl class="um-terms">
+                <div>
+                  <dt>Bluetooth</dt>
+                  <dd>
+                    Look for Ready or Advertising. Disconnect other phones or tabs and check Bluetooth
+                    permissions.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Wi-Fi</dt>
+                  <dd>
+                    Check the latest password, stay on the hotspot and use the HTTP address shown on the
+                    display.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Missing log</dt>
+                  <dd>
+                    Use the original browser profile. Check the Log count, wait a full minute and sync again.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+          <details>
+            <summary>
+              Plug orientation, cleaning and storage<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                Disconnect power first. Hold the rigid plug, align both outer pins and insert straight. Stop
+                and realign if the plug resists. To unplug, pull the plug itself.
+              </p>
+              <p>
+                With power off, wipe with a dry soft cloth. Store the strip flat. Avoid sharp bends, crushed
+                leads and pointed tools.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              R4 specifications and pinout<svg
+                aria-hidden="true"
+                class="i i-plus"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </summary>
+            <div class="um-answer">
+              <p>
+                The ESP32-S3 reader has a 128 × 64 monochrome OLED and a USB-C port for power or a computer
+                connection. The R4 enclosure measures approximately 63 × 40 × 17.5 mm. Each short-tail FSR402
+                pad has its own 6.8 kΩ pull-down resistor in the reader.
+              </p>
+              <p>
+                Power off first. With the screen facing you, USB-C at the top and the 10-pin socket on the
+                right, J1.01 is nearest USB-C. Check the pin 1 marking. Wire colours and the back of the plug
+                can be misleading.
+              </p>
+              <dl class="um-terms">
+                <div>
+                  <dt>J1.01</dt>
+                  <dd>Shared 3.3 V supply for all eight pads.</dd>
+                </div>
+                <div>
+                  <dt>J1.02</dt>
+                  <dd>Ground on the reader, unconnected on the strip.</dd>
+                </div>
+                <div>
+                  <dt>J1.03–J1.10</dt>
+                  <dd>Pads 01–08 connect to GPIO 1, 2, 4, 5, 6, 7, 9 and 8, in that order.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="fitting">
         <div class="fit-opening frame pad">
-          <h1>Start where <br />it hurts.</h1>
+          <h2>Start where <br />it hurts.</h2>
           <p class="lead">
             A proposed fitting review begins with the wearer’s own description. This walkthrough uses a brace
             model.
@@ -97,7 +615,7 @@
                 src="assets/fitting.webp?v=r4"
                 alt="The strip fits against the inside of a curved white brace"
                 draggable="false"
-                fetchpriority="high"
+                loading="lazy"
               /><button
                 class="expand"
                 aria-label="Enlarge the strip fits against the inside of a curved white brace"
@@ -144,83 +662,13 @@
           <p class="lead">Choose the last sensor to keep.</p>
           <div id="bench"></div>
           <p class="note">
-            Layout preview only. The proposed procedure calls for powering off the reader, cutting at a
-            marked line and sealing the exposed edge. Insulation and signal continuity after trimming still
-            need verification.
+            Layout preview only. The proposed procedure calls for powering off the reader, cutting at a marked
+            line and sealing the exposed edge. Insulation and signal continuity after trimming still need
+            verification.
           </p>
         </div>
       </section>
-      <section>
-        <div class="frame pad">
-          <h2>Compare fitting sessions.</h2>
-          <div class="columns">
-            <figure class="art">
-              <img
-                src="assets/module.webp?v=r4"
-                alt="The reader and the connection to point 01"
-                draggable="false"
-                loading="lazy"
-              /><button
-                class="expand"
-                aria-label="Enlarge the reader and the connection to point 01"
-                data-image="module"
-              >
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-zoom">
-                  <path d="M13 4h7v7M20 4l-6 6M11 20H4v-7m0 7 6-6" />
-                </svg>
-              </button>
-            </figure>
-            <div>
-              <p class="lead"><a href="monitor.html">Open the live Bluetooth monitor →</a></p>
-              <div class="accordion">
-                <details>
-                  <summary>
-                    Connect<svg
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                      aria-hidden="true"
-                      class="i i-plus"
-                    >
-                      <path d="M5 12h14M12 5v14" />
-                    </svg>
-                  </summary>
-                  <p>Check the reader’s status and choose the active points.</p>
-                </details>
-                <details>
-                  <summary>
-                    View<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
-                      <path d="M5 12h14M12 5v14" />
-                    </svg>
-                  </summary>
-                  <p>
-                    Follow live readings over time, compare neighboring points and flag areas of higher
-                    pressure.
-                  </p>
-                </details>
-                <details>
-                  <summary>
-                    Save and export<svg
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                      aria-hidden="true"
-                      class="i i-plus"
-                    >
-                      <path d="M5 12h14M12 5v14" />
-                    </svg>
-                  </summary>
-                  <p>
-                    Save sessions under different wearing conditions. Compare changes and export records for
-                    professional review.
-                  </p>
-                </details>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="essay mist">
+      <section class="essay">
         <div class="frame pad">
           <h2>Back to point 04.</h2>
           <div>
@@ -247,11 +695,12 @@
               <a href="index.html">Overview</a><a href="product.html">Design</a
               ><a href="usage.html" aria-current="page">How to Use</a><a href="technology.html">Technology</a
               ><a href="validation.html">Validation</a><a href="business.html">Business</a
-              ><a href="about.html">Team</a><a href="monitor.html">Monitor</a><a href="about.html#references">References</a>
+              ><a href="about.html">Team</a><a href="monitor.html">Monitor</a
+              ><a href="about.html#references">References</a>
             </div>
             <p>
-              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance has
-              yet to be evaluated.
+              PerfuBand is a student design concept. All product images are 3D renders. Clinical performance
+              has yet to be evaluated.
             </p>
             <div class="signoff">
               <a class="brand" href="index.html"
