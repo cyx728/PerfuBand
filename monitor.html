@@ -29,14 +29,14 @@
       })();
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
-    <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="monitor.css?v=active02" />
+    <link rel="stylesheet" href="experience.css?v=tones1" />
+    <link rel="stylesheet" href="monitor.css?v=tones1" />
     <script src="site.js?v=gloss3" defer></script>
-    <script src="language.js?v=gloss3" defer></script>
+    <script src="language.js?v=tones1" defer></script>
     <script src="preferences.js?v=gloss4" defer></script>
     <script src="recordings.js?v=points01" defer></script>
     <script src="minutes.js" defer></script>
-    <script src="monitor.js?v=active02" defer></script>
+    <script src="monitor.js?v=tones1" defer></script>
   </head>
   <body class="monitor paper" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -146,6 +146,19 @@
                 <span><span id="count"></span> <span>active</span></span>
               </div>
               <div id="points"></div>
+              <div class="split point-audio">
+                <button id="tones" role="switch" aria-checked="true">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span><span>Full-scale tones</span><small>154.8 kPa</small></span>
+                </button>
+                <button id="preview-tones" aria-label="Preview tones from point 01 to 08">
+                  <svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4 19 12 6 20Z" fill="currentColor"/>
+                  </svg>
+                  Preview
+                </button>
+              </div>
+              <p class="note" id="audio-status" role="status" hidden>Audio unavailable. Turn tones on to retry.</p>
             </div>
           </div>
           <p class="note">Pressure is estimated. Press the last pad to enable the range. To rescan, release the pads, hold both buttons for 3 seconds, then press the last pad after two blue flashes.</p>

@@ -22,6 +22,7 @@
   const simName = "Simulated device";
   const label = device => device.source === "simulated" ? simName : device.name;
   const units = [...el("units").children];
+  const fullScale = 154.8;
 
   // Same 6.8 kΩ divider and FSR402 approximation as the ESP32-S3.
   const curve = [[102000,27],[69600,30],[50100,40],[36900,50],[21600,70],[15400,100],
@@ -35,7 +36,99 @@
       const [r0, f0] = curve[i - 1], [r1, f1] = curve[i];
       if (r >= r1) return Math.round((f0 + (f1 - f0) * (r0 - r) / (r0 - r1)) * .77414) / 10;
     }
-    return 154.8;
+    return fullScale;
+  }
+
+  // C major, one pitch per physical pad, independent of chart selection and units.
+  const notes = [
+    ["C4", 261.626], ["D4", 293.665], ["E4", 329.628], ["F4", 349.228],
+    ["G4", 391.995], ["A4", 440], ["B4", 493.883], ["C5", 523.251],
+  ];
+  const tones = el("tones"), preview = el("preview-tones");
+  let audio, previewWave, tonesEnabled = true;
+
+  function endPreview() {
+    if (previewWave) {
+      previewWave.onended = null;
+      previewWave.stop();
+      previewWave = null;
+    }
+    preview.disabled = !tonesEnabled;
+  }
+
+  function closeAudio() {
+    endPreview();
+    const old = audio;
+    audio = null;
+    if (old && old.state !== "closed") old.close().catch(() => {});
+  }
+
+  function setTones(enabled, failed = false) {
+    tonesEnabled = enabled;
+    tones.setAttribute("aria-checked", enabled);
+    el("audio-status").hidden = !failed;
+    preview.disabled = !enabled;
+    if (enabled) openAudio();
+    else closeAudio();
+  }
+
+  // Unlock audio in the connect/simulate click, before awaiting the BLE picker.
+  // A sound failure must never interrupt the reader or its recording.
+  function openAudio() {
+    if (!tonesEnabled) return;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      const ctx = audio = new Audio();
+      if (ctx.state !== "running") ctx.resume().catch(() => {
+        if (audio === ctx) setTones(false, true);
+      });
+    } catch {
+      setTones(false, true);
+    }
+  }
+
+  function playNote(i, duration = .4) {
+    if (!audio) return;
+    try {
+      const wave = audio.createOscillator(), gain = audio.createGain();
+      const t = audio.currentTime;
+      wave.frequency.value = notes[i][1];
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(.105, t + .009);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + duration - .02);
+      wave.connect(gain).connect(audio.destination);
+      wave.start(t);
+      wave.stop(t + duration);
+      return wave;
+    } catch {
+      setTones(false, true);
+    }
+  }
+
+  tones.onclick = () => setTones(!tonesEnabled);
+  preview.onclick = () => {
+    preview.disabled = true;
+    let i = 0;
+    function next() {
+      previewWave = null;
+      if (i === notes.length || !audio) return endPreview();
+      previewWave = playNote(i++, .3);
+      if (previewWave) previewWave.onended = next;
+    }
+    next();
+  };
+
+  function checkLevels(session, readings) {
+    // Only accepted live frames can trigger notes. A held pad sounds once.
+    readings.forEach((mv, i) => {
+      const full = mv !== null && pressure(mv) >= fullScale;
+      points[i].classList.toggle("full-scale", full);
+      if (full && !session.full[i] && audio) {
+        endPreview();
+        playNote(i);
+      }
+      session.full[i] = full;
+    });
   }
 
   function decode(view) {
@@ -52,6 +145,7 @@
   function stop(message = "") {
     const previous = active;
     active = null;
+    closeAudio();
     clearInterval(historyTimer);
     if (previous) {
       previous.sync?.close();
@@ -89,6 +183,7 @@
       historyTimer = setInterval(updateTime, 1000);
     }
     store.append(row);
+    checkLevels(session, row[3]);
     if (!recent.length) history();
     if (row[3][selected] == null)
       selected = row[3].findIndex(v => v !== null);
@@ -99,7 +194,8 @@
 
   async function connect() {
     stop();
-    const session = active = { source: "device" };
+    openAudio();
+    const session = active = { source: "device", full: [] };
     el("connect").disabled = true;
     el("feedback").textContent = "Choose your PerfuBand reader in the Bluetooth window.";
     try {
@@ -157,7 +253,8 @@
 
   function simulate() {
     stop();
-    const session = active = { source: "simulated", name: simName };
+    openAudio();
+    const session = active = { source: "simulated", name: simName, full: [] };
     const start = performance.now();
     const baselines = [860, 1120, 1400, 1550, 1320, 1170, 940, 750].map(v => v + Math.random() * 120);
     const noise = baselines.map(() => 0);
@@ -193,7 +290,7 @@
       button.setAttribute("aria-pressed", i === selected);
       button.classList.toggle("idle", values[i] === null);
       set(button.lastElementChild, format(values[i]));
-      button.style.setProperty("--amount", 100 * (values[i] || 0) / (voltage ? 3300 : 154.8) + "%");
+      button.style.setProperty("--amount", 100 * (values[i] || 0) / (voltage ? 3300 : fullScale) + "%");
     });
     const series = recent.map(r => value(r[3][selected] ?? null));
     const step = voltage ? 500 : 5;
@@ -423,7 +520,7 @@
   for (let i = 0; i < 8; i++) {
     el("review-point").add(new Option(channel(i)));
     const button = document.createElement("button");
-    button.innerHTML = "<b>" + channel(i) + "</b><i></i><span></span>";
+    button.innerHTML = "<b>" + channel(i) + " <small>" + notes[i][0] + "</small></b><i></i><span></span>";
     button.onclick = () => { selected = i; render(); };
     points.push(button);
     el("points").append(button);

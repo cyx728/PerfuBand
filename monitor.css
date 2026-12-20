@@ -143,6 +143,56 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   width: var(--amount);
 }
 #points .idle { color: var(--muted); }
+#points b { display: flex; align-items: baseline; gap: .55em; }
+#points small {
+  width: 1.65em;
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+}
+#points .full-scale { background: var(--brand-blue); color: white; }
+#points .full-scale:enabled:hover { background: var(--brand-pressed); }
+#points .full-scale b, #points .full-scale small { color: inherit; }
+#points .full-scale[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--blue-light); }
+#points .full-scale i { background: #ffffff50; }
+#points .full-scale i::before { background: white; }
+.point-audio {
+  margin-top: .85rem;
+  border-top: 1px solid var(--divider);
+  padding-top: .85rem;
+  font-size: .94rem;
+}
+.point-audio button {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  text-align: left;
+  font-weight: 500;
+}
+#tones small { display: block; color: var(--muted); font-weight: 400; }
+.switch-track {
+  display: flex;
+  width: 2.5rem;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 2rem;
+}
+.switch-track::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0003;
+}
+#tones[aria-checked=true] .switch-track {
+  justify-content: flex-end;
+  background: var(--brand-blue);
+}
+#preview-tones { gap: .3rem; color: var(--link); }
+#preview-tones:disabled { color: var(--muted); cursor: default; }
+#preview-tones:enabled:hover { text-decoration: underline; }
 #archive > .frame { padding-block: var(--pad); }
 .monitor .note, #empty, #sessions small {
   display: block;
@@ -209,7 +259,8 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   .monitor .outline { padding-inline: .9rem; font-size: .85rem; }
   #chart { flex: none; height: clamp(7rem, 19svh, 13rem); }
   #points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #points button { gap: .5em; font-size: .9rem; padding: .64em .55em; }
+  #points button { gap: .4em; font-size: .9rem; padding: .64em .55em; grid-template-columns: auto 1fr 3.1em; }
+  #points b { gap: .3em; }
   .points-title { margin-bottom: .15rem; }
   #sessions li { gap: .4rem; }
   #sessions small, .monitor .note { font-size: .85rem; }
