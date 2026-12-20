@@ -21,6 +21,18 @@ Object.assign(translations, {
   "Use the controls, connect over Bluetooth and export sessions.": "了解按键操作、蓝牙连接与记录导出。",
   "Trace the wiring, decode Bluetooth data and build the firmware.": "查阅硬件接线、蓝牙协议与固件编译步骤。",
   "Download PDF": "下载 PDF",
+  "Preview": "在线预览",
+  "Open PDF to print": "打开 PDF 原件打印",
+  "Open to print ↗": "打开原件打印 ↗",
+  "Previous page": "上一页",
+  "Next page": "下一页",
+  "Page number": "页码",
+  "Zoom out": "缩小",
+  "Zoom in": "放大",
+  "Fit page": "适合页面",
+  "Loading preview…": "正在加载预览…",
+  "Preview unavailable.": "暂时无法预览。",
+  "Open PDF ↗": "打开 PDF 原件 ↗",
   "8 pages": "8 页", "16 pages": "16 页", "24 pages": "24 页",
   "2 sheets": "2 张纸", "4 sheets": "4 张纸", "6 sheets": "6 张纸",
   "Reader firmware": "读出器固件",
@@ -52,11 +64,12 @@ Object.assign(translations, {
     document.querySelector("#printing").hidden = !print;
     books.forEach((book, i) => {
       const stem = "assets/manuals/v0.2/" + book.dataset.stem + "-" + variant;
-      const link = book.querySelector("a");
+      const link = book.querySelector(".book-action a");
       const img = book.querySelector("img");
       const cover = stem + "-A5.png";
       if (img.getAttribute("src") !== cover) img.src = cover;
       link.href = stem + "-" + paper.value + ".pdf";
+      book.querySelector(".jacket").href = link.href;
       link.hreflang = edition.value === "ZH" ? "zh-CN" : "en";
       book.querySelector("[data-length]").textContent = print ? (i+1)*2+" sheets" : (i+1)*8+" pages";
       book.querySelector("[data-size]").textContent = (bytes[i] / 1e6).toFixed(2) + " MB";
@@ -76,4 +89,167 @@ Object.assign(translations, {
   new MutationObserver(followLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   followLanguage();
   window.addEventListener("pageshow", refresh);
+})();
+
+(() => {
+  const preview = $("#manual-preview");
+  const stage = $(".manual-stage", preview);
+  const status = $("#manual-status");
+  const canvas = $("canvas", stage);
+  const field = $("#manual-count input");
+  const prev = $("#manual-prev");
+  const next = $("#manual-next");
+  const minus = $("#manual-minus");
+  const plus = $("#manual-plus");
+  const fit = $("#manual-fit");
+  const zooms = [1, 1.25, 1.5, 2, 2.5, 3];
+  for (const name of ["prev", "next", "minus", "plus"]) {
+    $("#manual-" + name).innerHTML = icon(name);
+  }
+
+  let loading, pdf, rendering, page, zoom, revision = 0;
+  function controls() {
+    field.value = pdf ? page : "";
+    field.disabled = !pdf;
+    $("#manual-count span").textContent = pdf ? pdf.numPages : "–";
+    prev.disabled = !pdf || page === 1;
+    next.disabled = !pdf || page === pdf.numPages;
+    fit.disabled = !pdf;
+    minus.disabled = !pdf || zoom === 0;
+    plus.disabled = !pdf || zoom === zooms.length - 1;
+    fit.textContent = zooms[zoom] * 100 + "%";
+  }
+
+  function unavailable() {
+    canvas.hidden = true;
+    status.hidden = false;
+    status.textContent = "Preview unavailable.";
+    const link = $("#manual-print").cloneNode(false);
+    link.removeAttribute("id");
+    link.removeAttribute("aria-label");
+    link.textContent = "Open PDF ↗";
+    status.append(link);
+  }
+
+  // Ignore stale results if the reader turns a page, resizes or closes mid-render.
+  async function draw() {
+    if (!pdf || !preview.open) return;
+    const current = ++revision;
+    rendering?.cancel();
+    controls();
+    try {
+      const sheet = await pdf.getPage(page);
+      if (current !== revision) return;
+      const size = sheet.getViewport({ scale: 1 });
+      const inset = 2 * parseFloat(getComputedStyle(stage).paddingLeft);
+      const scale = zooms[zoom] * Math.min(
+        (stage.clientWidth - inset) / size.width,
+        (stage.clientHeight - inset) / size.height
+      );
+      const width = Math.floor(size.width * scale);
+      const height = Math.floor(size.height * scale);
+      // Bound the backing store on high-DPI phones and large displays.
+      const density = Math.min(Math.max(devicePixelRatio, 1.5), 3, 4096 / Math.max(width, height));
+      const viewport = sheet.getViewport({ scale: scale * density });
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      rendering = sheet.render({ canvas, viewport });
+      await rendering.promise;
+      if (current !== revision) return;
+      status.hidden = true;
+      canvas.hidden = false;
+    } catch {
+      if (current === revision) unavailable();
+    }
+  }
+
+  async function openManual(cover) {
+    const book = cover.closest("article");
+    $("#manual-title").textContent = $("h2", book).textContent;
+    $("#manual-edition").textContent = $$("#editions input:checked + span").map(el => el.textContent).join(" · ");
+    $("#manual-download").href = $("#manual-print").href = cover.href;
+    canvas.lang = $(".book-action a", book).hreflang;
+    page = 1;
+    zoom = 0;
+    controls();
+    status.textContent = "Loading preview…";
+    status.hidden = false;
+    preview.showModal();
+    const current = ++revision;
+    try {
+      const reader = await import("./assets/pdfjs/pdf.min.mjs");
+      if (current !== revision) return;
+      reader.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.mjs";
+      loading = reader.getDocument({ url: cover.href });
+      const doc = await loading.promise;
+      if (current !== revision) return;
+      pdf = doc;
+      draw();
+    } catch {
+      if (current === revision) unavailable();
+    }
+  }
+
+  for (const cover of $$(".shelf .jacket")) {
+    cover.addEventListener("click", event => {
+      // Keep the direct PDF link for local file browsing and opening in another tab.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          location.protocol === "file:" || !preview.showModal) return;
+      event.preventDefault();
+      openManual(cover);
+    });
+  }
+  function go(value) {
+    if (!pdf) return;
+    if (!Number.isInteger(value) || value < 1 || value > pdf.numPages || value === page) {
+      field.value = page;
+      return;
+    }
+    page = value;
+    stage.scrollTo(0, 0);
+    draw();
+  }
+  prev.onclick = () => go(page - 1);
+  next.onclick = () => go(page + 1);
+  field.onfocus = () => field.select();
+  field.onchange = () => go(Number(field.value));
+  // Leave touch gestures to the browser when panning a magnified page.
+  let start;
+  stage.addEventListener("touchstart", event => {
+    start = zoom === 0 && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener("touchend", event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(50, 2 * Math.abs(dy))) go(page + (dx < 0 ? 1 : -1));
+  });
+  document.addEventListener("keydown", event => {
+    if (!preview.open) return;
+    if (event.target === field) {
+      if (event.key === "Enter") stage.focus();
+      return;
+    }
+    if (event.altKey || event.metaKey || event.ctrlKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    go(page + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  minus.onclick = () => { zoom--; draw(); };
+  plus.onclick = () => { zoom++; draw(); };
+  fit.onclick = () => { zoom = 0; draw(); };
+  new ResizeObserver(draw).observe(stage);
+  $("#manual-close").onclick = () => preview.close();
+  preview.onclick = event => { if (event.target === preview) preview.close(); };
+  preview.onclose = () => {
+    revision++;
+    rendering?.cancel();
+    loading?.destroy();
+    rendering = loading = pdf = null;
+    canvas.hidden = true;
+    canvas.width = canvas.height = 0;
+  };
 })();

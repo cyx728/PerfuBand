@@ -30,10 +30,10 @@
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
     <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="downloads.css?v=1" />
+    <link rel="stylesheet" href="downloads.css?v=preview1" />
     <script src="site.js?v=shared1" defer></script>
     <script src="language.js?v=shared1" defer></script>
-    <script src="downloads.js?v=active02" defer></script>
+    <script src="downloads.js?v=preview1" defer></script>
     <script src="preferences.js?v=r4" defer></script>
   </head>
   <body class="downloads paper" id="top">
@@ -118,9 +118,15 @@
           <p id="printing" hidden>Print at 100% on landscape A4, double-sided. Flip on the short edge, then nest and fold the sheets.</p>
           <div class="shelf" aria-live="polite">
             <article data-stem="PerfuBand-QSG">
-              <div class="jacket">
-                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-QSG-EN-Color-A5.png" alt="" width="630" height="893" /></div>
-              </div>
+              <a class="jacket" href="assets/manuals/v0.2/PerfuBand-QSG-EN-Color-A5.pdf" target="_blank" rel="noopener"
+                 aria-haspopup="dialog" aria-labelledby="quick-preview quick-title">
+                <span class="book"><img src="assets/manuals/v0.2/PerfuBand-QSG-EN-Color-A5.png" alt="" width="630" height="893" /></span>
+                <span class="peek" id="quick-preview">
+                  <svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>Preview
+                </span>
+              </a>
               <h2 id="quick-title">Quick Start Guide</h2>
               <p>Connect the strip and take your first reading.</p>
               <div class="book-action">
@@ -133,9 +139,15 @@
               </div>
             </article>
             <article data-stem="PerfuBand">
-              <div class="jacket">
-                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-EN-Color-A5.png" alt="" width="630" height="893" /></div>
-              </div>
+              <a class="jacket" href="assets/manuals/v0.2/PerfuBand-EN-Color-A5.pdf" target="_blank" rel="noopener"
+                 aria-haspopup="dialog" aria-labelledby="user-preview user-title">
+                <span class="book"><img src="assets/manuals/v0.2/PerfuBand-EN-Color-A5.png" alt="" width="630" height="893" /></span>
+                <span class="peek" id="user-preview">
+                  <svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>Preview
+                </span>
+              </a>
               <h2 id="user-title">User Manual</h2>
               <p>Use the controls, connect over Bluetooth and export sessions.</p>
               <div class="book-action">
@@ -148,9 +160,15 @@
               </div>
             </article>
             <article data-stem="PerfuBand-TM">
-              <div class="jacket">
-                <div class="book"><img src="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.png" alt="" width="630" height="893" /></div>
-              </div>
+              <a class="jacket" href="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.pdf" target="_blank" rel="noopener"
+                 aria-haspopup="dialog" aria-labelledby="tech-preview tech-title">
+                <span class="book"><img src="assets/manuals/v0.2/PerfuBand-TM-EN-Color-A5.png" alt="" width="630" height="893" /></span>
+                <span class="peek" id="tech-preview">
+                  <svg class="i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>Preview
+                </span>
+              </a>
               <h2 id="tech-title">Technical Manual</h2>
               <p>Trace the wiring, decode Bluetooth data and build the firmware.</p>
               <div class="book-action">
@@ -238,6 +256,43 @@
           </svg>
         </button>
         <div class="surface"></div>
+      </div>
+    </dialog>
+    <dialog id="manual-preview" aria-labelledby="manual-title">
+      <div class="manual-head">
+        <div>
+          <h2 id="manual-title"></h2>
+          <div id="manual-edition"></div>
+        </div>
+        <a id="manual-print" target="_blank" rel="noopener" aria-label="Open PDF to print">
+          <svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>
+          </svg><span>Open to print ↗</span>
+        </a>
+        <a id="manual-download" download aria-label="Download PDF">
+          <svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg><span>Download PDF</span>
+        </a>
+        <button id="manual-close" aria-label="Close" autofocus>
+          <svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="manual-stage" tabindex="0">
+        <div id="manual-status" role="status"></div>
+        <canvas hidden role="img" aria-labelledby="manual-title manual-count"></canvas>
+      </div>
+      <div class="manual-tools">
+        <button id="manual-prev" aria-label="Previous page"></button>
+        <label id="manual-count">
+          <input aria-label="Page number" inputmode="numeric" size="2" maxlength="2" autocomplete="off" />
+          / <span></span>
+        </label>
+        <button id="manual-next" aria-label="Next page"></button>
+        <span class="tool-divider"></span>
+        <button id="manual-minus" aria-label="Zoom out"></button>
+        <button id="manual-fit" aria-label="Fit page">100%</button>
+        <button id="manual-plus" aria-label="Zoom in"></button>
       </div>
     </dialog>
     <template id="symbols"
