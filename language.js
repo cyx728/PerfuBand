@@ -486,6 +486,18 @@ const translations = {
     "在 PerfuBand 之外，我还在纽约科学院 Junior Academy 项目中担任所在团队的创意总监。我曾担任一部国际获奖短片的编剧、导演和制片人，还创立了 Blintensil 项目，利用人工智能开发辅助设备，帮助视障人士更独立地用餐。",
   "I aspire to bridge engineering and storytelling, making meaningful innovations understood, trusted, and accessible to those who need them most.":
     "我希望把工程与叙事结合起来，让最需要这些创新成果的人能够理解它们、信任它们，并真正用上它们。",
+  "I’m Vivian Zhang, a student at Beijing 101 High School. I want to use math and business sense to help good technology get off the ground. When people ask what a technology can do, I start by asking where the money will come from and where it should go.":
+    "我是 Vivian Zhang，就读于北京一零一中学，想做的就是用数学和商业逻辑把技术托住。别人问技术能做什么，我总先问另一件事。钱从哪来，又该花到哪去？",
+  "How do we keep promising technology from getting stuck at the prototype stage because the money runs out?":
+    "我们如何让一项好技术，不因为钱而停在原型阶段？",
+  "As PerfuBand’s CFO, I raise funds and manage our budget. I estimate what each component will cost at every stage, from our first prototype to mass production. I use those figures to build budgets and cash flow models, then plan our fundraising in stages so the team knows what to fund next and how much we still need.":
+    "在 PerfuBand，我是 CFO，管筹资，也管整张钱的表。从原型到量产，我把成本一路拆到元器件，做成预算和现金流模型，再排成分阶段的筹资方案——团队永远知道下一笔钱该去哪、还差多少。",
+  "I reach out to sponsors and nonprofit organizations on and off campus, write pitches in Chinese and English, and use regression and time series models to forecast when funds will come in and how many prospects will become sponsors. I also use AI to research potential funders and refine our pitches. I work out our pricing, too. If we say PerfuBand is affordable, I want to be able to show it in a spreadsheet.":
+    "我对接校内外赞助和公益资源、写双语 pitch，用回归和时序模型预测筹款节奏与赞助转化，也让 AI 帮我做资助方画像、一轮轮改材料。定价同样是我算的。所谓“用得起”，得能落到一张表里，而不是一句漂亮话。",
+  "Math has consequences beyond the page. It helps decide who gets the resources they need. I give my teammates informal lessons in financial modeling and Python, translating complicated spreadsheets into plain language. On my own, I study valuation, portfolio theory, and how large language models work. I’ve won several national awards in radio engineering, mathematical modeling, and quantitative research. At the whiteboard or out on the court, I’m the same slightly unreasonable optimist.":
+    "我信数学不只写在纸上，它决定资源流向谁。所以我给队友开财务模型和 Python 的小灶，把复杂的表拆成人话。我也自己琢磨估值框架、投资组合理论和大语言模型的底层机制，从无线电工程到数学建模、量化研究，国家级奖项拿过不少。白板前和球场上，我大概都是同一种人——带着点不讲道理的乐观。",
+  "I hope that one day, a good idea’s chances of survival will depend entirely on its merits, regardless of who can afford it.":
+    "我期待有一天，一个好想法能不能活下来，只取决于它够不够好，而不是谁付得起。",
   "References and acknowledgments.": "参考资料与致谢。",
   "We thank the authors and organizations listed below. Though they are outside our team, their published work helped us understand the challenges of measuring pressure and informed the design of PerfuBand.": "感谢以下资料的作者和相关机构。虽然他们并非团队成员，但他们公开的研究和资料帮助我们理解了压力测量中的难点，为 PerfuBand 的设计提供了参考。",
   "PerfuBand — Team": "PerfuBand — 团队",
