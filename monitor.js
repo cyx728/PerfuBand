@@ -45,6 +45,8 @@
     ["G4", 391.995], ["A4", 440], ["B4", 493.883], ["C5", 523.251],
   ];
   const tones = el("tones"), preview = el("preview-tones");
+  const voices = new Map();
+  const noteGain = .30;
   let audio, previewWave, tonesEnabled = true;
 
   function endPreview() {
@@ -58,6 +60,7 @@
 
   function closeAudio() {
     endPreview();
+    voices.clear();
     const old = audio;
     audio = null;
     if (old && old.state !== "closed") old.close().catch(() => {});
@@ -68,8 +71,10 @@
     tones.setAttribute("aria-checked", enabled);
     el("audio-status").hidden = !failed;
     preview.disabled = !enabled;
-    if (enabled) openAudio();
-    else closeAudio();
+    if (enabled) {
+      openAudio();
+      if (active) syncVoices(active.full);
+    } else closeAudio();
   }
 
   // Unlock audio in the connect/simulate click, before awaiting the BLE picker.
@@ -87,48 +92,77 @@
     }
   }
 
-  function playNote(i, duration = .4) {
+  function startNote(i, level, duration) {
+    const wave = audio.createOscillator(), gain = audio.createGain();
+    const t = audio.currentTime;
+    wave.frequency.value = notes[i][1];
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.setTargetAtTime(level, t, .005);
+    wave.connect(gain).connect(audio.destination);
+    wave.start(t);
+    if (duration) {
+      gain.gain.setTargetAtTime(0, t + duration - .05, .006);
+      wave.stop(t + duration);
+    }
+    return { wave, gain };
+  }
+
+  function syncVoices(full) {
     if (!audio) return;
     try {
-      const wave = audio.createOscillator(), gain = audio.createGain();
+      const count = full.filter(Boolean).length;
+      if (count && previewWave) endPreview();
+      preview.disabled = !!previewWave || count > 0;
+      // Keep the mixed peak below full scale even when all eight pads sound.
+      const level = Math.min(noteGain, .9 / Math.max(1, count));
       const t = audio.currentTime;
-      wave.frequency.value = notes[i][1];
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(.105, t + .009);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + duration - .02);
-      wave.connect(gain).connect(audio.destination);
-      wave.start(t);
-      wave.stop(t + duration);
-      return wave;
+      full.forEach((held, i) => {
+        const voice = voices.get(i);
+        if (voice) {
+          voice.gain.gain.setTargetAtTime(held ? level : 0, t, .005);
+          if (!held) {
+            voice.wave.stop(t + .04);
+            voices.delete(i);
+          }
+        } else if (held) {
+          voices.set(i, startNote(i, level));
+        }
+      });
     } catch {
       setTones(false, true);
     }
   }
 
-  tones.onclick = () => setTones(!tonesEnabled);
+  try {
+    if (localStorage.getItem("pb.tones") === "off") setTones(false);
+  } catch {}
+  tones.onclick = () => {
+    setTones(!tonesEnabled);
+    try { localStorage.setItem("pb.tones", tonesEnabled ? "on" : "off"); } catch {}
+  };
   preview.onclick = () => {
     preview.disabled = true;
     let i = 0;
     function next() {
       previewWave = null;
       if (i === notes.length || !audio) return endPreview();
-      previewWave = playNote(i++, .3);
-      if (previewWave) previewWave.onended = next;
+      try {
+        previewWave = startNote(i++, noteGain, .3).wave;
+        previewWave.onended = next;
+      } catch {
+        setTones(false, true);
+      }
     }
     next();
   };
 
   function checkLevels(session, readings) {
-    // Only accepted live frames can trigger notes. A held pad sounds once.
-    readings.forEach((mv, i) => {
-      const full = mv !== null && pressure(mv) >= fullScale;
-      points[i].classList.toggle("full-scale", full);
-      if (full && !session.full[i] && audio) {
-        endPreview();
-        playNote(i);
-      }
-      session.full[i] = full;
-    });
+    // Only a change in held pads updates the mix. Repeated frames sustain the same voices.
+    const full = readings.map(mv => mv !== null && pressure(mv) >= fullScale);
+    if (full.every((held, i) => held === session.full[i])) return;
+    session.full = full;
+    full.forEach((held, i) => points[i].classList.toggle("full-scale", held));
+    syncVoices(full);
   }
 
   function decode(view) {
