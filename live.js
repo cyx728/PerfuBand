@@ -1,5 +1,5 @@
 "use strict";
-// Scene 03 of PerfuBand-Visual-R4.blend. Coordinates are in mm, with the
+// Scene 03 of PerfuBand-Visual.blend (Gloss). Coordinates are in mm, with the
 // display upright. Every camera uses this mesh, including the standalone viewer.
 const assemblyURL = new URL("assets/band-mesh.js?v=gloss3", document.currentScript.src || document.baseURI).href;
 let assemblyData;
