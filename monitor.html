@@ -30,13 +30,13 @@
     </script>
     <link rel="stylesheet" href="site.css?v=r4" />
     <link rel="stylesheet" href="experience.css?v=tones1" />
-    <link rel="stylesheet" href="monitor.css?v=tones1" />
+    <link rel="stylesheet" href="monitor.css?v=channels1" />
     <script src="site.js?v=gloss3" defer></script>
-    <script src="language.js?v=tones1" defer></script>
+    <script src="language.js?v=channels1" defer></script>
     <script src="preferences.js?v=gloss4" defer></script>
     <script src="recordings.js?v=points01" defer></script>
     <script src="minutes.js" defer></script>
-    <script src="monitor.js?v=tones2" defer></script>
+    <script src="monitor.js?v=channels1" defer></script>
   </head>
   <body class="monitor paper" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -129,14 +129,20 @@
           </div>
           <div class="instruments">
             <div class="plot">
-              <div class="split">
-                <p class="kicker"><span>Point</span> <span id="point"></span></p>
-                <div id="units">
+              <div class="split chart-tools">
+                <div id="live-mode" class="chart-tabs" role="group" aria-label="Chart mode">
+                  <button aria-pressed="true">Single</button>
+                  <button aria-pressed="false">Multi</button>
+                </div>
+                <div id="units" class="chart-tabs" role="group" aria-label="Unit">
                   <button aria-pressed="true">kPa</button>
                   <button aria-pressed="false">mV</button>
                 </div>
               </div>
-              <div class="reading"><span id="current"></span> <small id="unit"></small></div>
+              <div class="split chart-summary">
+                <div class="reading"><span id="current"></span> <small id="unit"></small></div>
+                <p class="kicker"><span>Point</span> <span id="point"></span></p>
+              </div>
               <canvas id="chart" role="img" aria-label="Selected point over the last 30 seconds"></canvas>
               <div class="split axis"><span>−30 s</span><span>−15 s</span><span>Now</span></div>
             </div>
@@ -184,12 +190,17 @@
             </div>
             <div id="review-meta" class="note"></div>
             <div class="split review-controls">
-              <div>
+              <div id="review-mode" class="chart-tabs" role="group" aria-label="Chart mode">
+                <button aria-pressed="true">Single</button>
+                <button aria-pressed="false">Multi</button>
+              </div>
+              <div class="review-selects">
                 <select id="review-point" aria-label="Sensor points"></select>
                 <select id="review-unit" aria-label="Unit"><option>kPa</option><option>mV</option></select>
               </div>
               <strong id="review-value"></strong>
             </div>
+            <div id="review-legend" role="group" aria-label="Sensor points" hidden></div>
             <canvas id="past" role="img" aria-label="Recorded values"></canvas>
             <div class="split axis"><span id="begin"></span><span id="until"></span></div>
             <input id="scrub" type="range" min="0" value="0" aria-label="Sample time" />

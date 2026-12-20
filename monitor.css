@@ -100,9 +100,32 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
   margin-block: 2.5rem 1.5rem;
 }
 .plot { display: flex; flex-direction: column; }
-#units { display: flex; padding: 3px; border-radius: 2rem; background: var(--soft); }
-#units button { border-radius: 2rem; min-width: 4rem; height: 38px; font-weight: 600; }
-#units [aria-pressed=true] { background: var(--fg); color: var(--ground); }
+.monitor .chart-tools, .monitor .review-controls { gap: .5rem; }
+.chart-tabs { display: flex; padding: 3px; border-radius: 2rem; background: var(--soft); }
+.chart-tabs button {
+  border-radius: 2rem;
+  padding: 0 .9rem;
+  min-width: 4rem;
+  height: 38px;
+  font-weight: 600;
+  font-size: .94rem;
+}
+.chart-tabs [aria-pressed=true] { background: var(--fg); color: var(--ground); }
+.chart-summary .kicker { display: flex; align-items: center; gap: .3rem; }
+.multi .chart-summary .kicker { color: var(--fg); }
+.multi .chart-summary .kicker::before,
+.multi #points b::before,
+#review-legend b::before {
+  content: "";
+  display: inline-block;
+  width: .63rem;
+  height: .63rem;
+  border-radius: 50%;
+  background: var(--wire);
+  align-self: center;
+}
+.multi #points .full-scale b::before { box-shadow: 0 0 0 1px white; }
+.multi #points button:not(.full-scale) i::before { background: var(--wire); }
 .reading {
   font-weight: 600;
   letter-spacing: -.055em;
@@ -223,6 +246,29 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
 #review h3 { font-size: clamp(1.1rem, 2.2vw, 1.45rem); overflow-wrap: anywhere; }
 #review .note { display: flex; margin-top: .35rem; }
 .review-controls { margin: 1.4rem 0 1rem; }
+.review-selects { display: flex; gap: .4rem; }
+#review-legend {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: .35rem;
+  margin-bottom: 1rem;
+}
+#review-legend button {
+  display: grid;
+  justify-items: center;
+  gap: .1rem;
+  padding: .45rem .1rem;
+  font-size: .9rem;
+  color: var(--muted);
+  border-radius: .75rem;
+}
+#review-legend b { display: flex; gap: .35rem; }
+#review-legend button[aria-pressed=true] {
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1.5px var(--wire);
+  color: var(--fg);
+}
+#review-legend button:enabled:hover { background: var(--ground); }
 #review select {
   font: inherit;
   font-weight: 600;
@@ -236,6 +282,15 @@ html:has(#demo-strip:not([hidden])) { --notice: 2.25rem; }
 #review-value { color: var(--link); font-size: clamp(1.15rem, 3vw, 1.7rem); }
 #past { display: block; width: 100%; height: clamp(9rem, 25vh, 18rem); cursor: crosshair; }
 #scrub { width: 100%; accent-color: var(--link); height: 36px; margin: .4rem 0 0; }
+@media (max-width: 820px) {
+  #review-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .chart-tabs button { padding: 0 .65rem; min-width: 3.25rem; font-size: .88rem; }
+  #review-value { margin-left: auto; }
+  .review-controls .review-selects { margin-left: auto; }
+  #review select { padding-inline: .4rem; font-size: .9rem; }
+}
 @media (max-width: 550px) {
   #sessions li > div { flex-basis: 100%; }
   #sessions button:first-of-type { margin-left: 0; margin-right: auto; }

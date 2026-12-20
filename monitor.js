@@ -23,6 +23,15 @@
   const label = device => device.source === "simulated" ? simName : device.name;
   const units = [...el("units").children];
   const fullScale = 154.8;
+  let liveMulti = false, reviewMulti = false;
+  // FSR signal wires 01–08, in connector order. Adjust contrast for each background.
+  const wires = {
+    dark:  ["#ff903d", "#f5cf39", "#37d68b", "#2bcddb", "#539bff", "#b084ff", "#ff70ad", "#b5bcc7"],
+    light: ["#d55c0a", "#ac8500", "#06875c", "#008c9d", "#295cce", "#8459be", "#ce347b", "#515863"],
+  };
+  const channels = wires.dark.map((_, i) => i);
+  const wire = i => wires[document.documentElement.dataset.theme][i];
+  const legend = [];
 
   // Same 6.8 kΩ divider and FSR402 approximation as the ESP32-S3.
   const curve = [[102000,27],[69600,30],[50100,40],[36900,50],[21600,70],[15400,100],
@@ -326,13 +335,29 @@
       set(button.lastElementChild, format(values[i]));
       button.style.setProperty("--amount", 100 * (values[i] || 0) / (voltage ? 3300 : fullScale) + "%");
     });
-    const series = recent.map(r => value(r[3][selected] ?? null));
-    const step = voltage ? 500 : 5;
-    const max = Math.max(step, Math.ceil(Math.max(...series) * 1.08 / step) * step);
-    draw(series, max);
+    el("point").parentElement.style.setProperty("--wire", wire(selected) || "transparent");
+    draw(buildPlot(recent, selected, voltage, liveMulti), selected);
   }
 
-  function draw(series, max, past = false) {
+  function buildPlot(rows, focus, mv, multi) {
+    const step = mv ? 500 : 5;
+    let peak = 0;
+    const lines = (multi ? channels : [focus]).map(id => {
+      let valid = false;
+      const samples = rows.map(row => {
+        const raw = row[3][id];
+        if (raw == null) return null;
+        valid = true;
+        const v = mv ? raw : pressure(raw);
+        if (v > peak) peak = v;
+        return v;
+      });
+      return { id, samples, valid };
+    });
+    return { lines, multi, max: Math.max(step, Math.ceil(peak * 1.08 / step) * step) };
+  }
+
+  function draw(plot, focus, past = false) {
     const canvas = el(past ? "past" : "chart");
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -344,64 +369,96 @@
     ctx.clearRect(0, 0, w, h);
     const style = getComputedStyle(canvas);
     const accent = style.getPropertyValue("--link").trim();
-    ctx.font = "12px system-ui";
-    ctx.fillStyle = style.getPropertyValue("--muted");
-    ctx.strokeStyle = style.getPropertyValue("--divider");
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const y = 9 + (h - 18) * i / 4;
-      if (i % 2 === 0) ctx.fillText(max * (4 - i) / 4, 0, y + 4);
-      ctx.beginPath();
-      ctx.moveTo(38, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-    const fill = ctx.createLinearGradient(0, 0, 0, h);
-    fill.addColorStop(0, accent + "50");
-    fill.addColorStop(1, accent + "00");
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = accent;
-    let start, x, y;
-    const points = past ? review.rows : recent;
-    const base = past ? points[0][0] : recent.at(-1)[0] - 30000;
-    const duration = Math.max(1, points.at(-1)[0] - base);
+    const rows = past ? review.rows : recent;
+    const base = past ? rows[0][0] : rows.at(-1)[0] - 30000;
+    const duration = Math.max(1, rows.at(-1)[0] - base);
     const gap = past && review.meta.source === "minute" ? 90000 : 750;
-    const xpos = i => 38 + (w - 44) * (points[i][0] - base) / duration;
-    function finish() {
-      if (start === undefined) return;
-      if (x === start) ctx.lineTo(x + .8, y);
-      ctx.stroke();
-      ctx.lineTo(x, h - 9);
-      ctx.lineTo(start, h - 9);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      start = undefined;
+    const xpos = i => 38 + (w - 44) * (rows[i][0] - base) / duration;
+    const ypos = v => h - 9 - (h - 18) * v / plot.max;
+    const color = id => plot.multi ? wire(id) : accent;
+    const lines = plot.lines.filter(line => line.valid);
+    // Paint the focused trace last so coincident readings stay identifiable.
+    lines.sort((a, b) => Number(a.id === focus) - Number(b.id === focus));
+
+    function paint(surface) {
+      surface.font = "12px system-ui";
+      surface.fillStyle = style.getPropertyValue("--muted");
+      surface.strokeStyle = style.getPropertyValue("--divider");
+      surface.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = 9 + (h - 18) * i / 4;
+        if (i % 2 === 0) surface.fillText(plot.max * (4 - i) / 4, 0, y + 4);
+        surface.beginPath();
+        surface.moveTo(38, y);
+        surface.lineTo(w, y);
+        surface.stroke();
+      }
+      surface.lineJoin = "round";
+      surface.lineCap = "round";
+      for (const { id, samples } of lines) {
+        surface.strokeStyle = color(id);
+        surface.lineWidth = !plot.multi || id === focus ? 2.7 : 1.6;
+        if (!plot.multi) {
+          const fill = surface.createLinearGradient(0, 0, 0, h);
+          fill.addColorStop(0, accent + "50");
+          fill.addColorStop(1, accent + "00");
+          surface.fillStyle = fill;
+        }
+        let start, x, y;
+        function finish() {
+          if (start === undefined) return;
+          if (x === start) surface.lineTo(x + .8, y);
+          surface.stroke();
+          if (!plot.multi) {
+            surface.lineTo(x, h - 9);
+            surface.lineTo(start, h - 9);
+            surface.fill();
+          }
+          start = undefined;
+        }
+        samples.forEach((v, i) => {
+          if (v === null) return finish();
+          if (i && rows[i][0] - rows[i - 1][0] > gap) finish();
+          x = xpos(i);
+          y = ypos(v);
+          if (start === undefined) {
+            start = x;
+            surface.beginPath();
+            surface.moveTo(x, y);
+          } else surface.lineTo(x, y);
+        });
+        finish();
+      }
     }
-    series.forEach((v, i) => {
-      if (v === null) return finish();
-      if (i && points[i][0] - points[i - 1][0] > gap) finish();
-      x = xpos(i);
-      y = h - 9 - (h - 18) * v / max;
-      if (start === undefined) {
-        start = x;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-      } else ctx.lineTo(x, y);
-    });
-    finish();
-    const marker = past ? Number(el("scrub").value) : series.length - 1;
+
+    const marker = past ? Number(el("scrub").value) : rows.length - 1;
     if (past) {
+      // Scrubbing moves the cursor and dots without retracing months of minute samples.
+      const key = [w, h, dpr, focus, document.documentElement.dataset.theme].join("/");
+      if (plot.layerKey !== key) {
+        const layer = document.createElement("canvas");
+        layer.width = canvas.width;
+        layer.height = canvas.height;
+        const surface = layer.getContext("2d");
+        surface.scale(dpr, dpr);
+        paint(surface);
+        plot.layer = layer;
+        plot.layerKey = key;
+      }
+      ctx.drawImage(plot.layer, 0, 0, w, h);
       ctx.beginPath();
       ctx.lineWidth = 1;
+      ctx.strokeStyle = style.getPropertyValue("--muted");
       ctx.moveTo(xpos(marker), 9);
       ctx.lineTo(xpos(marker), h - 9);
       ctx.stroke();
-    }
-    if (series[marker] !== null) {
+    } else paint(ctx);
+
+    for (const { id, samples } of lines) {
+      if (samples[marker] === null) continue;
       ctx.beginPath();
-      ctx.arc(xpos(marker), h - 9 - (h - 18) * series[marker] / max, 4, 0, Math.PI * 2);
-      ctx.fillStyle = accent;
+      ctx.arc(xpos(marker), ypos(samples[marker]), id === focus ? 4 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = color(id);
       ctx.fill();
     }
   }
@@ -508,29 +565,35 @@
     const i = el("review-point").selectedIndex;
     const mv = el("review-unit").selectedIndex === 1;
     const index = Number(el("scrub").value);
-    const step = mv ? 500 : 5;
-    if (review.i !== i || review.mv !== mv) {
-      review.i = i;
+    if (!review.plot || review.plot.multi !== reviewMulti || review.mv !== mv || (!reviewMulti && review.i !== i)) {
+      review.plot = buildPlot(rows, i, mv, reviewMulti);
       review.mv = mv;
-      let peak = 0;
-      review.series = rows.map(r => {
-        const raw = r[3][i];
-        const v = raw === null || mv ? raw : pressure(raw);
-        if (v > peak) peak = v;
-        return v;
-      });
-      review.max = Math.max(step, Math.ceil(peak * 1.08 / step) * step);
-      review.empty = review.series.every(n => n === null);
+      review.i = i;
     }
-    const v = review.series[index];
+    const { plot } = review;
+    const current = plot.lines[reviewMulti ? i : 0];
+    const reading = v => v === null ? "N/A" : v.toFixed(mv ? 0 : 1);
     set(el("review-name"), titleFor(meta));
     describe(meta, el("review-meta"));
-    set(el("review-value"), v === null ? "N/A" : mv ? v + " mV" : v.toFixed(1) + " kPa");
+    el("review-point").hidden = el("review-value").hidden = reviewMulti;
+    el("review-legend").hidden = !reviewMulti;
+    if (reviewMulti) {
+      plot.lines.forEach(({ id, samples, valid }) => {
+        const button = legend[id];
+        button.disabled = !valid;
+        button.setAttribute("aria-pressed", id === i);
+        set(button.lastElementChild, reading(samples[index]));
+      });
+    } else {
+      const v = current.samples[index];
+      set(el("review-value"), v === null ? "N/A" : reading(v) + (mv ? " mV" : " kPa"));
+    }
     set(el("begin"), clockLabel(meta, rows[0][0]));
     set(el("until"), clockLabel(meta, rows.at(-1)[0]));
     set(el("moment"), clockLabel(meta, rows[index][0]));
-    set(el("position"), review.empty ? tr("No readings at this point", "此测点没有有效读数") : (index + 1) + " / " + rows.length);
-    draw(review.series, review.max, true);
+    set(el("position"), plot.lines.some(line => line.valid) ? (index + 1) + " / " + rows.length :
+      tr("No readings at this point", "此测点没有有效读数"));
+    draw(plot, i, true);
   }
 
   el("dismiss").onclick = closeReview;
@@ -553,12 +616,47 @@
 
   for (let i = 0; i < 8; i++) {
     el("review-point").add(new Option(channel(i)));
+    const key = document.createElement("button");
+    key.innerHTML = "<b>" + channel(i) + "</b><span></span>";
+    key.onclick = () => {
+      el("review-point").selectedIndex = i;
+      drawReview();
+    };
+    legend.push(key);
+    el("review-legend").append(key);
     const button = document.createElement("button");
     button.innerHTML = "<b>" + channel(i) + " <small>" + notes[i][0] + "</small></b><i></i><span></span>";
     button.onclick = () => { selected = i; render(); };
     points.push(button);
     el("points").append(button);
   }
+  function updateColors() {
+    channels.forEach(i => {
+      points[i].style.setProperty("--wire", wire(i));
+      legend[i].style.setProperty("--wire", wire(i));
+    });
+  }
+  updateColors();
+  function bindMode(id, apply) {
+    const buttons = [...el(id).children];
+    buttons.forEach((button, index) => {
+      button.onclick = () => {
+        buttons.forEach(b => b.setAttribute("aria-pressed", b === button));
+        apply(index === 1);
+      };
+    });
+  }
+  bindMode("live-mode", multi => {
+    liveMulti = multi;
+    el("live").classList.toggle("multi", multi);
+    el("chart").setAttribute("aria-label", multi ?
+      "All channels over the last 30 seconds" : "Selected point over the last 30 seconds");
+    render();
+  });
+  bindMode("review-mode", multi => {
+    reviewMulti = multi;
+    drawReview();
+  });
   units.forEach((button, i) => {
     button.onclick = () => {
       voltage = !!i;
@@ -571,7 +669,7 @@
   for (const button of document.querySelectorAll(".simulate")) button.onclick = simulate;
   el("download").onclick = () => download([...store.sessions.values()]);
   el("language").addEventListener("click", () => { history(); drawReview(); showSync(); });
-  el("theme").addEventListener("click", () => { render(); drawReview(); });
+  el("theme").addEventListener("click", () => { updateColors(); render(); drawReview(); });
   new ResizeObserver(render).observe(el("chart"));
   window.addEventListener("pagehide", () => stop());
   store.ready.then(history);
