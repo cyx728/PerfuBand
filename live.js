@@ -1,7 +1,7 @@
 "use strict";
 // Scene 03 of PerfuBand-Visual-R4.blend. Coordinates are in mm, with the
 // display upright. Every camera uses this mesh, including the standalone viewer.
-const assemblyURL = new URL("assets/band-mesh.js?v=r4", document.currentScript.src || document.baseURI).href;
+const assemblyURL = new URL("assets/band-mesh.js?v=gloss3", document.currentScript.src || document.baseURI).href;
 let assemblyData;
 async function loadAssembly() {
   const [layout, packed, palette] = await new Promise((resolve, reject) => {
@@ -48,36 +48,7 @@ function finishMaps(gl, uniform) {
   }
   map(2, "grainMap", grain, true);
 
-  // Screen-print on the lid. The connector's pin 01 is at the USB-C end.
-  const lid = document.createElement("canvas");
-  lid.width = 1008;
-  lid.height = 640;
-  const pen = lid.getContext("2d");
-  pen.scale(16, 16);
-  pen.translate(63, 20);
-  pen.textAlign = "center";
-  pen.textBaseline = "middle";
-  pen.fillStyle = "#bfcbd5";
-  pen.font = "bold 1.62px Arial";
-  pen.fillText("USB-C", -19, -17.2);
-  pen.save();
-  pen.translate(-3.6, 0);
-  pen.rotate(Math.PI / 2);
-  pen.fillText("J1  /  10P", 0, 0);
-  pen.restore();
-  pen.font = "bold 1.38px Arial";
-  pen.fillText("01", -3.6, -11.43);
-  pen.fillText("10", -3.6, 11.43);
-  pen.fillStyle = "#8abeff";
-  pen.beginPath();
-  pen.moveTo(-1.05, -11.43);
-  pen.lineTo(-2.2, -12.05);
-  pen.lineTo(-2.2, -10.81);
-  pen.fill();
-  for (let i = 0; i < 10; i++) {
-    pen.fillRect(-1.95, -11.5 + 2.54 * i, .64, .14);
-  }
-  map(3, "lidPrint", lid, false);
+  // Port legends are meshes in the same layer as the Gloss lid.
   gl.activeTexture(gl.TEXTURE0);
 }
 
@@ -165,7 +136,7 @@ window.createPerfuBand = async (canvas) => {
   uniform vec2 selected;
   uniform vec4 colours[64];
   uniform float metal[64];
-  uniform sampler2D oled, stripMask, grainMap, lidPrint;
+  uniform sampler2D oled, stripMask, grainMap;
   uniform vec3 indicator;
   uniform int displayMode;
   out vec4 result;
@@ -238,10 +209,6 @@ window.createPerfuBand = async (canvas) => {
       col+=cold*.045*profile(seam-.33,.11);
       col*=1.-face*(.45*profile(max(0.,aperture),.5)+
            (1.-split)*(.59*profile(max(seat,0.),.61)+.52*profile(max(keyEdge,0.),.64)));
-      if(rest.z>17.46){
-        vec4 mark=texture(lidPrint,vec2(1.+rest.x/63.,.5-rest.y/40.));
-        col=mix(col,mark.rgb,mark.a*.86);
-      }
       // Show light at the 0.5 mm aperture even when the recessed LED itself
       // is hidden by the side wall at an oblique viewing angle.
       if(displayMode==2 && rest.z>16.7) {
@@ -282,7 +249,7 @@ window.createPerfuBand = async (canvas) => {
       col+=cold*(.055*glint+.28*fresnel+.17*edge+min(.49,shine))+spec*.18;
     }else if(k==9){
       col=base*(light+.075)+spec*.18+cold*(.085*glint+.065*grain((rest.xy+.54*rest.z)*.038));
-    }else if(k==11){
+    }else if(k==11||material==61||material==62){
       col=base;
     }else if(metal[material]>.65){
       // Brushed metal, circular machining on countersunk screw heads.

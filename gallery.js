@@ -64,7 +64,7 @@
         orbitSheet.onload = () => {
           if (loupe.open && cards[current].dataset.series === "orbit") scrubFrame();
         };
-        orbitSheet.src = "assets/assembly-orbit.webp?v=r4";
+        orbitSheet.src = "assets/assembly-orbit.webp?v=gloss3";
       }
       if (!orbitSheet.naturalWidth) return;
       let canvas = stage.querySelector("canvas");
@@ -93,7 +93,7 @@
     }
     const prefix = seq === "spin" ? "spin/reader-" : seq === "rise" ? "tour/rise-" : "tour/frame-";
     stage.firstElementChild.src =
-      "assets/" + prefix + String(n).padStart(seq === "spin" ? 2 : 3, "0") + ".webp?v=r4";
+      "assets/" + prefix + String(n).padStart(seq === "spin" ? 2 : 3, "0") + ".webp?v=gloss3";
   }
   scrub.oninput = scrubFrame;
   function show(index) {

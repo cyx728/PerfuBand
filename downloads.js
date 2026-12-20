@@ -47,14 +47,14 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2456095, 5295201, 5322382],
-    "EN-BW-A5": [154490, 426272, 452593],
-    "ZH-Color-A5": [2520492, 5389696, 5452077],
-    "ZH-BW-A5": [218727, 520622, 582224],
-    "EN-Color-A4-Booklet": [2451451, 5287676, 5302330],
-    "EN-BW-A4-Booklet": [149876, 418779, 432537],
-    "ZH-Color-A4-Booklet": [2516297, 5383132, 5433114],
-    "ZH-BW-A4-Booklet": [214562, 514090, 563257],
+    "EN-Color-A5": [2437487, 5036833, 5064014],
+    "EN-BW-A5": [156794, 430848, 457169],
+    "ZH-Color-A5": [2501868, 5131312, 5193709],
+    "ZH-BW-A5": [221015, 525182, 586800],
+    "EN-Color-A4-Booklet": [2432843, 5029308, 5043962],
+    "EN-BW-A4-Booklet": [152180, 423355, 437113],
+    "ZH-Color-A4-Booklet": [2497673, 5124748, 5174746],
+    "ZH-BW-A4-Booklet": [216850, 518650, 567833],
   };
   function refresh() {
     const { edition, ink, paper } = form.elements;
@@ -66,9 +66,9 @@ Object.assign(translations, {
       const stem = "assets/manuals/v0.2/" + book.dataset.stem + "-" + variant;
       const link = book.querySelector(".book-action a");
       const img = book.querySelector("img");
-      const cover = stem + "-A5.png";
+      const cover = stem + "-A5.png?v=gloss3";
       if (img.getAttribute("src") !== cover) img.src = cover;
-      link.href = stem + "-" + paper.value + ".pdf";
+      link.href = stem + "-" + paper.value + ".pdf?v=gloss3";
       book.querySelector(".jacket").href = link.href;
       link.hreflang = edition.value === "ZH" ? "zh-CN" : "en";
       book.querySelector("[data-length]").textContent = print ? (i+1)*2+" sheets" : (i+1)*8+" pages";

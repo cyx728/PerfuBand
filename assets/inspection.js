@@ -142,8 +142,8 @@ function cutStrip(previous, path) {
 // the orthographic R4 render for operations that need an exact location.
 async function planInspection(canvas) {
   const sheet = new Image(), plan = new Image();
-  sheet.src = "assembly-orbit.webp?v=r4";
-  plan.src = "demo.webp?v=r4";
+  sheet.src = "assembly-orbit.webp?v=gloss3";
+  plan.src = "demo.webp?v=gloss3";
   await Promise.all([sheet.decode(), plan.decode()]);
   const ctx = canvas.getContext("2d");
   const negative = document.createElement("canvas");
