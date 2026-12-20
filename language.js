@@ -133,7 +133,7 @@ const translations = {
   "Copy email address": "复制邮箱地址",
   "Email address copied": "邮箱地址已复制",
   "Email address selected. Copy it manually.": "已选中邮箱地址，请手动复制。",
-  "Cut-to-fit pressure monitoring.": "按需裁切，测量接触压力。",
+  "Beyond the Brace. Beneath the Pain.": "透过支具，看见疼痛背后的压力。",
   "Take a closer look": "近看 PerfuBand",
   "The highlights.": "产品亮点",
   "Eight points.": "八个测点。",

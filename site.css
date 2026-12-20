@@ -402,6 +402,7 @@ nav a[aria-current] {
   text-align: center;
 }
 .pitch h2 {
+  padding-inline: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.025em;
 }
