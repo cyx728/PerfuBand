@@ -21,9 +21,9 @@
     connectedCallback() {
       this.innerHTML = `
         <div class="pressure-art" aria-hidden="true">
-          <img class="shell afo" src="assets/afo.webp?v=heat1" alt="" decoding="async" fetchpriority="low" />
-          <img class="shell socket" src="assets/socket.webp?v=heat1" alt="" decoding="async" fetchpriority="low" />
-          <img class="curve" src="assets/curve-r4.webp?v=heat1" alt="" decoding="async" fetchpriority="low" />
+          <img class="shell afo" src="assets/afo.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
+          <img class="shell socket" src="assets/socket.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
+          <img class="curve" src="assets/curve-r4.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
           <canvas class="heat" width="1400" height="420"></canvas>
         </div>
         <div class="pressure-switch">
