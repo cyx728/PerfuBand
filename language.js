@@ -466,19 +466,26 @@ const translations = {
     "在 PerfuBand 之外，我希望未来能致力于研发更多人用得起的医疗技术，让科学突破真正回应人们的日常需求。",
   "I envision a world where physical limitations no longer dictate a person’s freedom, opportunities, or quality of life.":
     "我期待有一天，身体上的限制不再决定一个人的自由、机遇和生活质量。",
-  "As PerfuBand’s": "作为 PerfuBand 的",
-  "Biomedical Research and Product Development Lead": "生物医学研究与产品研发负责人",
-  ", I study how human tissue responds to pressure from braces and prosthetic sockets.":
-    "，我关注支具或假肢接受腔与人体接触时，局部组织如何承受压力。",
-  "I combined principles of tissue biomechanics with flexible sensing technology to design a system for measuring and analyzing pressure at multiple points.":
-    "我将组织生物力学原理与柔性传感技术相结合，设计了多点压力监测与分析方案。",
-  "By comparing readings along the strip, wearers and fitters can identify where pressure is concentrated and see how it shifts after an adjustment.":
-    "通过比较传感带上不同测点的读数，佩戴者和适配师可以找出压力集中的位置，并观察调整后压力分布的变化。",
-  "I measured the dimensions of each component and designed the first version of the reader’s enclosure. I also helped develop and refine the 3D model used on our website and in our project video.":
-    "我测量了各个器件的尺寸，并设计了读出器的初版外壳。我还参与了官网和项目视频所用三维模型的开发与优化。",
-  "I ranked first in my region in the biology track of the National Youth Talent Program and have earned":
-    "我曾在全国中学生英才计划中取得生物学科自治区第一名，并在",
-  "multiple awards in international biology and chemistry competitions.": "国际生物学和化学竞赛中多次获奖。",
+  "Having earned multiple international awards in biology and chemistry, alongside a Global Team Silver Award in the National Economics Challenge, I have developed an interdisciplinary background spanning biomedical research, mathematical modeling, and business strategy.":
+    "我在国际生物学和化学竞赛中多次获奖，并在全美经济学挑战赛（National Economics Challenge）中获得全球团队银奖。这些经历让我积累了生物医学研究、数学建模和商业战略方面的跨学科经验。",
+  "At PerfuBand, I spearheaded biomechanical research and the development of our multi-point pressure monitoring system.":
+    "在 PerfuBand，我牵头开展生物力学研究，主导了多点压力监测系统的研发。",
+  "By integrating tissue biomechanics with flexible sensing technology, I designed our eight-point sensor configuration, developed the pressure analysis framework, and established experimental validation protocols.":
+    "我将组织生物力学与柔性传感技术相结合，设计了八个压力测点的布局，构建了压力分析框架，并制定了实验验证方案。",
+  "I also coordinated interdisciplinary collaboration, oversaw product development, and formulated our commercialization strategy, ensuring that scientific innovation remained aligned with practical feasibility and market accessibility.":
+    "我还协调跨学科合作，统筹产品开发，并制定商业化策略，确保团队在探索新技术的同时，也考虑产品能否实际应用、目标用户能否方便地获得它。",
+  "My vision is to redefine prosthetic rehabilitation through intelligent sensing technology, shifting the focus from reactive treatment to proactive prevention.":
+    "我希望用智能传感技术重新定义假肢康复，让康复的重心从问题出现后的治疗转向主动预防。",
+  "I aspire to bridge the gap between cutting-edge biomedical innovation and real-world accessibility, making precision rehabilitation affordable and accessible to millions of people worldwide.":
+    "我希望将前沿生物医学成果带入日常生活，让全球数百万人都能获得并负担得起精准康复服务。",
+  "As PerfuBand’s Branding & Creative Director, I lead our brand strategy, visual identity, and creative communication.":
+    "作为 PerfuBand 的品牌与创意总监，我负责品牌战略、视觉识别和创意传播。",
+  "I develop our brand narrative, direct our promotional video, and shape how we present our innovation to potential users and partners. My goal is to translate complex biomedical engineering into compelling stories that connect technology with real human experiences.":
+    "我构思品牌故事，执导宣传片，并策划如何向潜在用户和合作伙伴介绍我们的创新成果。我希望用引人入胜的故事讲清复杂的生物医学工程原理，让人们从真实的生活经历中理解技术的意义。",
+  "Beyond PerfuBand, I serve as Creative Director for my team at the New York Academy of Sciences’ Junior Academy and have written, directed, and produced an internationally award-winning short film. I also founded Blintensil, an AI-powered assistive device designed to help visually impaired individuals dine more independently.":
+    "在 PerfuBand 之外，我还在纽约科学院 Junior Academy 项目中担任所在团队的创意总监。我曾担任一部国际获奖短片的编剧、导演和制片人，还创立了 Blintensil 项目，利用人工智能开发辅助设备，帮助视障人士更独立地用餐。",
+  "I aspire to bridge engineering and storytelling, making meaningful innovations understood, trusted, and accessible to those who need them most.":
+    "我希望把工程与叙事结合起来，让最需要这些创新成果的人能够理解它们、信任它们，并真正用上它们。",
   "References and acknowledgments.": "参考资料与致谢。",
   "We thank the authors and organizations listed below. Though they are outside our team, their published work helped us understand the challenges of measuring pressure and informed the design of PerfuBand.": "感谢以下资料的作者和相关机构。虽然他们并非团队成员，但他们公开的研究和资料帮助我们理解了压力测量中的难点，为 PerfuBand 的设计提供了参考。",
   "PerfuBand — Team": "PerfuBand — 团队",
