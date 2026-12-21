@@ -614,3 +614,9 @@ Object.assign(translations, {
   "Side-mounted reader on an empty ankle-foot brace": "读出器侧装在未穿戴的踝足支具上",
   "Horizontal strip inside the liner, shown in section": "传感条沿内衬横卷的剖视图"
 });
+
+Object.assign(translations, {
+  "Side view of the tapered ankle and heel cup": "支具踝部收窄与后跟托的侧视图",
+  "Diagonal strap over the vented instep guard": "斜跨脚背透气护板的绑带",
+  "Rear shell wrapped around the heel": "包覆后跟的弧形支具后壳"
+});

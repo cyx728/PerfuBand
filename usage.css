@@ -246,7 +246,7 @@ summary {
   font-weight: 500;
   text-align: start;
   min-height: 44px;
-  padding: .8rem 1rem;
+  padding: .68rem 1rem;
   color: var(--muted);
   border: 1px solid var(--divider);
   border-radius: 1rem;
@@ -258,7 +258,7 @@ summary {
 .mount-views figure[hidden] { display: none; }
 .mount-views img {
   width: 100%;
-  height: clamp(20rem,33vw,29rem);
+  height: clamp(23rem,38vw,33rem);
   object-fit: contain;
   background: #e6ebf2;
   border-radius: 1.25rem;

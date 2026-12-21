@@ -161,6 +161,12 @@ Object.assign(translations, {
 });
 
 Object.assign(translations, {
+  "Ankle profile": "脚踝侧面",
+  "The calf straps sit above the narrowest part of the ankle. The reader sits between them, clear of the heel cup.": "两条小腿绑带位于脚踝收窄处上方。读出器固定在两条绑带之间，避开后跟托。",
+  "Side view of the tapered ankle and heel cup": "支具踝部收窄与后跟托的侧视图",
+  "Instep": "脚背特写",
+  "The third strap crosses the curved instep guard. Leave it in place and keep the sensor strip at calf level.": "第三条绑带斜跨脚背弧形护板。保持绑带原位，传感条在小腿处横卷。",
+  "Diagonal strap over the vented instep guard": "斜跨脚背透气护板的绑带",
   "Brace mounting": "支具安装",
   "Mount the reader on the side.": "将读出器装在支具侧面。",
   "Empty bench model only. The cradle, opening and bend radius are illustrative. Do not wear, cut or drill the brace.": "仅供未穿戴的台架模型演示。侧托、开口与弯曲半径均为示意。请勿穿戴、切割或钻孔。",
@@ -201,7 +207,7 @@ Object.assign(translations, {
   const pdf = document.querySelector("#fit-pdf");
   function syncGuide() {
     const code = document.documentElement.lang === "zh-CN" ? "ZH" : "EN";
-    pdf.href = "assets/manuals/v0.2/PerfuBand-FG-" + code + "-Color-A5.pdf";
+    pdf.href = "assets/manuals/v0.2/PerfuBand-FG-" + code + "-Color-A5.pdf?v=contour5";
   }
   new MutationObserver(syncGuide).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   syncGuide();

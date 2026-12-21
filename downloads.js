@@ -51,14 +51,14 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2437487, 5036833, 5064014, 3948948, 3157199],
-    "EN-BW-A5": [156794, 430848, 457169, 1496212, 346924],
-    "ZH-Color-A5": [2501868, 5131312, 5193709, 4007306, 3218461],
-    "ZH-BW-A5": [221015, 525182, 586800, 1554387, 407992],
-    "EN-Color-A4-Booklet": [2432843, 5029308, 5043962, 3944885, 3153130],
-    "EN-BW-A4-Booklet": [152180, 423355, 437113, 1492161, 342851],
-    "ZH-Color-A4-Booklet": [2497673, 5124748, 5174746, 4003755, 3214968],
-    "ZH-BW-A4-Booklet": [216850, 518650, 567833, 1550848, 404495],
+    "EN-Color-A5": [2437487, 5036833, 5064014, 6242080, 3157199],
+    "EN-BW-A5": [156794, 430848, 457169, 2332627, 346924],
+    "ZH-Color-A5": [2501868, 5131312, 5193709, 6300391, 3218461],
+    "ZH-BW-A5": [221015, 525182, 586800, 2390802, 407992],
+    "EN-Color-A4-Booklet": [2432843, 5029308, 5043962, 6238005, 3153130],
+    "EN-BW-A4-Booklet": [152180, 423355, 437113, 2328568, 342851],
+    "ZH-Color-A4-Booklet": [2497673, 5124748, 5174746, 6296828, 3214968],
+    "ZH-BW-A4-Booklet": [216850, 518650, 567833, 2387255, 404495],
   };
   function refresh() {
     const { edition, ink, paper } = form.elements;
@@ -70,9 +70,9 @@ Object.assign(translations, {
       const stem = "assets/manuals/v0.2/" + book.dataset.stem + "-" + variant;
       const link = book.querySelector(".book-action a");
       const img = book.querySelector("img");
-      const cover = stem + "-A5.png?v=mount4";
+      const cover = stem + "-A5.png?v=contour5";
       if (img.getAttribute("src") !== cover) img.src = cover;
-      link.href = stem + "-" + paper.value + ".pdf?v=mount4";
+      link.href = stem + "-" + paper.value + ".pdf?v=contour5";
       book.querySelector(".jacket").href = link.href;
       link.hreflang = edition.value === "ZH" ? "zh-CN" : "en";
       book.querySelector("[data-length]").textContent = print ? [2,4,6,2,2][i]+" sheets" : [8,16,24,8,8][i]+" pages";
