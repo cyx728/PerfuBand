@@ -162,7 +162,7 @@ function turntable(host) {
 if ($(".spin-host")) turntable($(".spin-host"));
 
 const scenes = [
-  ["System", "tide", "A flexible pressure strip for the inside of a prosthetic socket or brace."],
+  ["System", "tide", "A flexible pressure strip for the inside of an ankle-foot brace."],
   ["Strip", "foil", "Eight numbered points. Each has a separate signal path to the reader."],
   ["Reader", "spin", "Rotate the reader to see the OLED screen, two buttons, USB-C port and strip connector."],
   [

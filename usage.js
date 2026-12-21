@@ -159,3 +159,50 @@ Object.assign(translations, {
   "Chinese · Black & white": "中文黑白版",
   "Download Chinese · Black & white (B5 PDF)": "下载中文黑白版（B5 PDF）",
 });
+
+Object.assign(translations, {
+  "Brace mounting": "支具安装",
+  "Mount the reader on the side.": "将读出器装在支具侧面。",
+  "Empty bench model only. The cradle, opening and bend radius are illustrative. Do not wear, cut or drill the brace.": "仅供未穿戴的台架模型演示。侧托、开口与弯曲半径均为示意。请勿穿戴、切割或钻孔。",
+  "Check all eight pads": "检查八个测点",
+  "Power via USB-C. Hold 08 for half a second, then check each pad separately. Unplug before removal. Use the same liner configuration for both runs.": "通过 USB-C 供电，按住 08 约半秒，再逐点检查。拆卸前先断电。前后两次对比须保持相同的内衬覆盖状态。",
+  "Brace Fitting Guide ↗": "踝足支具安装指南 ↗",
+  "All editions →": "全部版本 →",
+  "Strip length preview.": "条带长度预览。",
+  "This simulation is separate from the full-length assembly above.": "这里单独模拟条带长度。上方的支具安装使用完整八点条带。",
+  "Side mount": "侧面安装",
+  "Place the reader in a removable cradle between the calf straps. Face the display out with USB-C up. Leave all three straps in place.": "用可拆侧托将读出器固定在两条小腿绑带之间。屏幕朝外，USB-C 朝上，三条绑带均保持原位。",
+  "Reader between the calf straps": "读出器位于两条小腿绑带之间",
+  "Cradle": "侧托",
+  "Check that the cradle stays steady and leaves both buttons and ports clear. Align J1 with an existing opening that clears the 25.4 mm strip and rigid plug.": "检查侧托是否稳固，按键与两处接口能否正常使用。将 J1 对准原有侧口，确认 25.4 mm 宽的条带与硬插头都有足够空间。",
+  "Removable cradle clear of both straps": "避开两条绑带的可拆侧托",
+  "Direct plug": "十针直插",
+  "Unplug USB-C. Feed the original plug out through the opening. Align both ends and push it straight into J1. If it cannot reach, stop. Never add an extension lead.": "拔掉 USB-C 线。将原装硬插头从侧口送出，对齐两端针脚，平直插入 J1。距离不足时停止试配，不加延长线。",
+  "Original ten-pin plug seated directly in J1": "原装十针插头直接插入 J1",
+  "Open arc": "横向卷放",
+  "Curve the original strip horizontally from 01 to 08. Leave a gap at the end. Keep the film smooth and the plug free of tension. The brace is hidden here.": "从 01 至 08 沿同一高度将原装条带横向卷成开口弧。末端留空，薄膜保持平顺，插头不受拉力。此图隐藏了支具。",
+  "The full strip forms an open arc": "完整传感条横卷成开口弧",
+  "A · Liner surface": "A · 内衬表面",
+  "Primary fit. Follow the inner face of the liner without twists or overlap. Secure only clear edges with removable bench tabs. Note the locations of 03 and 04.": "主方案。沿内衬表面横向卷放，避免扭转和重叠。用可移除的台架定位片轻扣无测点的边缘。记录 03、04 的位置。",
+  "Eight pads on the inner surface of the liner": "八个测点沿内衬表面横向排列",
+  "B · Inside sleeve": "B · 内衬夹层",
+  "Keep the same side mount. If an existing sleeve opens on the J1 side, lift the inner layer, curve the strip horizontally inside it and lay the cover flat. Keep the plug outside.": "侧装位置不变。若内衬自带夹层且入口与 J1 同侧，掀开内层，将条带横向卷入夹层再平铺覆盖。硬插头留在外侧。",
+  "The same strip covered by the inner layer": "同一条带横卷在内衬夹层中"
+});
+
+(() => {
+  const controls = document.querySelectorAll(".mount-options button");
+  controls.forEach(button => button.addEventListener("click", () => {
+    controls.forEach(option => {
+      option.setAttribute("aria-pressed", String(option === button));
+      document.getElementById(option.getAttribute("aria-controls")).hidden = option !== button;
+    });
+  }));
+  const pdf = document.querySelector("#fit-pdf");
+  function syncGuide() {
+    const code = document.documentElement.lang === "zh-CN" ? "ZH" : "EN";
+    pdf.href = "assets/manuals/v0.2/PerfuBand-FG-" + code + "-Color-A5.pdf";
+  }
+  new MutationObserver(syncGuide).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  syncGuide();
+})();

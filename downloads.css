@@ -245,3 +245,13 @@ html[data-theme="light"] .jacket {
   #manual-preview button, .manual-head a { width: 38px; }
   .tool-divider { margin-inline: .25rem; }
 }
+
+@media (min-width: 801px) {
+  .shelf { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 2.4%; }
+  .shelf h2 { font-size: clamp(1.16rem,1.62vw,1.47rem); }
+  .book-action { flex-direction: column; align-items: flex-start; gap: .8rem; }
+  .shelf .cta { font-size: .96rem; padding-inline: .8rem; }
+}
+@media (min-width: 801px) and (max-width: 1099px) {
+  .shelf { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.6rem 5%; }
+}

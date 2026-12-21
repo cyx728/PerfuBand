@@ -118,7 +118,6 @@ const translations = {
   "Back of the two wired pressure sensors": "两个已接线压力传感器的背面",
   "Full length of the eight-point strip laid flat": "八点传感带平铺全貌",
   "Heating plate on the workbench": "工作台上的加热台",
-  "Interior of the prosthetic socket": "假肢接受腔内部",
   "Inside the transparent prototype": "透明原型机内部结构",
   "Spacing between sensing pads four to seven": "第四至第七个压力测点的间距",
   "Side profile of the yellow switch": "黄色按键的侧面",
@@ -163,12 +162,12 @@ const translations = {
     "调整衬垫后，佩戴者和适配师可以对照原来的测点编号，讨论压力转移到了哪里。",
   "“It hurts": "“疼在",
   "here.": "这里。",
-  "A wearer can point to a sore patch of skin. Finding that same spot inside a prosthetic socket is harder.":
-    "佩戴者可以指出皮肤上哪里疼。要在假肢接受腔内壁找到对应的位置，却没那么容易。",
+  "A wearer can point to a sore patch of skin. Finding that same spot inside an ankle-foot brace is harder.":
+    "佩戴者可以指出皮肤上哪里疼。要在踝足支具内壁找到对应的位置，却没那么容易。",
   "Give that spot": "给这个位置",
   "a number.": "一个编号。",
-  "PerfuBand is a flexible strip designed to measure contact pressure at up to eight points inside a prosthetic socket or brace. Each number gives the wearer and fitter a shared reference.":
-    "PerfuBand 是一条柔性传感带，设计用于测量假肢接受腔或支具内最多八处的接触压力。借助编号，佩戴者和适配师就能确认彼此说的是同一个位置。",
+  "PerfuBand is a flexible strip designed to measure contact pressure at up to eight points inside an ankle-foot brace. Each number gives the wearer and fitter a shared reference.":
+    "PerfuBand 是一条柔性传感带，设计用于测量踝足支具内最多八处的接触压力。借助编号，佩戴者和适配师就能确认彼此说的是同一个位置。",
   "See how it fits": "了解适配过程",
   "What changed": "调整之后，",
   "after the adjustment?": "哪里变了？",
@@ -201,12 +200,12 @@ const translations = {
     "分色导线从透明传感带的编号测点下方穿过",
   "Back to top": "回到顶部",
   Close: "关闭",
-  "PerfuBand is a flexible pressure sensor strip for prosthetic sockets and braces.":
-    "PerfuBand 是为假肢接受腔和支具设计的柔性压力传感带。",
+  "PerfuBand is a flexible pressure sensor strip for ankle-foot braces.":
+    "PerfuBand 是为踝足支具设计的柔性压力传感带。",
   "PerfuBand — Design": "PerfuBand — 产品设计",
   "Flexible by design.": "顺着曲面，灵活贴合。",
-  "Eight sensors follow the curve of a socket. A single reader collects their signals.":
-    "八个测点沿接受腔内壁排列，由一个读出器采集信号。",
+  "Eight sensors follow the curve of a brace. A single reader collects their signals.":
+    "八个测点沿支具内壁排列，由一个读出器采集信号。",
   "Reusable reader.": "可重复使用的读出器。",
   "A separate case keeps rigid components away from high-pressure areas.":
     "硬质元件收纳在独立外壳内，便于避开受压区域。",
@@ -246,11 +245,11 @@ const translations = {
   "PerfuBand — How to Use": "PerfuBand — 使用方式",
   "Start where": "从疼的地方",
   "it hurts.": "开始。",
-  "Start with the wearer’s description. Compare nearby points inside an ankle-foot brace or a prosthetic socket.":
-    "先听佩戴者描述不适的位置，再比较踝足支具或假肢接受腔内相邻测点的压力。",
+  "Start with the wearer’s description. Compare nearby points inside an ankle-foot brace.":
+    "先听佩戴者描述不适的位置，再比较踝足支具内相邻测点的压力。",
   "Find the area": "找到对应区域",
-  "The wearer points to a sore patch. The fitter locates the corresponding section of the socket or brace.":
-    "佩戴者指出疼痛部位，适配师在接受腔或支具内找到对应区域。",
+  "The wearer points to a sore patch. The fitter locates the corresponding section of the brace.":
+    "佩戴者指出疼痛部位，适配师在支具内找到对应区域。",
   "Choose the length": "选择长度",
   "Align the strip with the model’s curve. Keep the reader outside the pressure area and choose a mark just beyond the last sensor needed.":
     "沿模型曲面放置传感带，读出器避开受压区。找到最后一个需要保留的测点，再选定它外侧的裁切线。",
@@ -295,8 +294,8 @@ const translations = {
   "Step 7, On the reader": "第 7 步，本机显示",
   "Step 8, In the browser": "第 8 步，网页读数",
   "Contact force": "接触力",
-  "Each of the eight numbered pads contains a short-tail FSR402. When a brace or socket presses harder on a pad, its electrical resistance falls.":
-    "传感带的八个编号测点各有一片短脚 FSR402 压敏电阻。支具或假肢接受腔压得越紧，对应测点的阻值就越低。",
+  "Each of the eight numbered pads contains a short-tail FSR402. When a brace presses harder on a pad, its electrical resistance falls.":
+    "传感带的八个编号测点各有一片短脚 FSR402 压敏电阻。支具压得越紧，对应测点的阻值就越低。",
   "Eight signal lines": "八路独立信号",
   "The pads share a 3.3 V supply on pin 01 of the ten-pin connector. Pins 03 through 10 return one signal per pad to the reader.":
     "十针插座的 01 脚为八个测点共用的 3.3 V 电源。每个测点各有一根信号线，依次通过 03 至 10 脚接回读出器。",
@@ -365,7 +364,7 @@ const translations = {
   "The 3D layout is complete. Next we’ll test the sensors, cut edges, wireless link and fit on simulated limbs and braces.":
     "三维布局已完成。下一步将在模拟肢体和支具上，测试传感器、裁切边缘、无线连接与贴合情况。",
   of: "/",
-  "Our target for finding a hidden load on a socket model.": "在接受腔模型上定位隐藏载荷的目标命中次数。",
+  "Our target for finding a hidden load on a brace model.": "在支具模型上定位隐藏载荷的目标命中次数。",
   "Every remaining sensor should respond after an eight-point strip is trimmed to five.":
     "八点传感带裁至五点后，剩余五个测点应全部响应。",
   "Bench targets only. We’ll also record setup time. No accuracy data or clinical outcomes are available yet.":
@@ -413,8 +412,8 @@ const translations = {
     "了解标定、裁切、反复弯折、无线传输和贴合等六项试验计划。",
   "PerfuBand — Business": "PerfuBand — 商业分析",
   "A fitting kit for clinics.": "给适配机构的一套工具。",
-  "One reusable reader, two marked strips and a channel checklist. Prosthetic and orthotic clinics could order a kit directly after a demonstration.":
-    "一台可复用读出器、两条带裁切标线的传感带，以及一份通道检查表。假肢与矫形器适配机构可以在观看演示后直接订购套装。",
+  "One reusable reader, two marked strips and a channel checklist. Orthotics clinics could order a kit directly after a demonstration.":
+    "一台可复用读出器、两条带裁切标线的传感带，以及一份通道检查表。矫形器适配机构可以在观看演示后直接订购套装。",
   "What would it cost?": "一套多少钱？",
   "Proposed prices in Chinese yuan. We’ll test them with clinics and compare them with supplier quotes and assembly costs.":
     "以下是拟议的人民币试价。我们计划向适配机构了解价格接受度，并对照供应商报价和装配成本进行核算。",
@@ -426,13 +425,13 @@ const translations = {
   "Illustrative estimate. The proposed kit includes software for viewing and saving readings. Future versions could support multiple readers.":
     "仅供估算。拟议套装包含用于查看和保存读数的软件，后续版本可考虑支持多台读出器。",
   "From bench to clinic.": "从台架走向适配机构。",
-  "A clinic could pay for a bench trial using a spare socket. Its fitter would locate a hidden load and compare the result with the known position.":
-    "适配机构可以付费使用备用接受腔进行台架评估，由适配师定位隐藏的载荷，再与已知位置对照。",
+  "A clinic could pay for a bench trial using a spare ankle-foot brace. Its fitter would locate a hidden load and compare the result with the known position.":
+    "适配机构可以付费使用备用支具进行台架评估，由适配师定位隐藏的载荷，再与已知位置对照。",
   "Rehabilitation centers and research teams could also evaluate the kit. Clinical and home use would require further testing.":
     "康复中心和研究团队也可以参与评估。临床及居家使用仍需进一步验证。",
   "Wearers and fitters": "佩戴者与适配师",
-  "The wearer describes a sore spot. A prosthetist compares nearby points on the socket wall, or an orthotist checks a brace before and after adjusting a pad.":
-    "佩戴者描述疼痛位置后，假肢师可以对照接受腔内壁的相邻测点。矫形器师也可以比较调整衬垫前后的支具压力。",
+  "The wearer describes a sore spot. An orthotist checks a brace before and after adjusting a pad.":
+    "佩戴者描述疼痛位置后，矫形器师可以比较调整衬垫前后的支具压力。",
   Demand: "需求",
   "Estimate demand from clinic visits and expected strip use. Track paid evaluations and repeat orders.":
     "根据适配机构的接诊量和传感带预计用量估算需求，跟踪付费评估和复购情况。",
@@ -445,8 +444,8 @@ const translations = {
   "One row or a full map?": "一排测点，还是整面压力图？",
   "Fitters use skin checks, touch and the wearer’s feedback. A single force sensor tests one spot at a time.":
     "适配师通常结合皮肤检查、触诊和佩戴者反馈来判断。单个力传感器一次只能检查一处。",
-  "supports broader pressure mapping and can be trimmed into fingers.":
-    "能绘制更大范围的压力分布图，也能裁成指状分支。",
+  "maps pressure across a larger area with a thin, flexible sensor.":
+    "可通过薄型柔性传感器绘制更大范围的压力分布图。",
   "PerfuBand trades surface coverage for a narrow row of numbered points. We plan to test each marked length on different curves to see how reliably a fitter can repeat a check.":
     "PerfuBand 将测点集中在一条窄带上，覆盖范围有限。我们计划在不同曲面上逐一测试各个裁切长度，评估适配师能否稳定复查相同位置。",
   "Meet the team": "认识团队",
@@ -482,8 +481,8 @@ const translations = {
     "我将组织生物力学与柔性传感技术相结合，设计了八个压力测点的布局，构建了压力分析框架，并制定了实验验证方案。",
   "I also coordinated interdisciplinary collaboration, oversaw product development, and formulated our commercialization strategy, ensuring that scientific innovation remained aligned with practical feasibility and market accessibility.":
     "我还协调跨学科合作，统筹产品开发，并制定商业化策略，确保团队在探索新技术的同时，也考虑产品能否实际应用、目标用户能否方便地获得它。",
-  "My vision is to redefine prosthetic rehabilitation through intelligent sensing technology, shifting the focus from reactive treatment to proactive prevention.":
-    "我希望用智能传感技术重新定义假肢康复，让康复的重心从问题出现后的治疗转向主动预防。",
+  "I want wearers and orthotists to see how pressure changes when a brace is adjusted.":
+    "我希望佩戴者和矫形器师都能看到调整支具后压力如何变化。",
   "I aspire to bridge the gap between cutting-edge biomedical innovation and real-world accessibility, making precision rehabilitation affordable and accessible to millions of people worldwide.":
     "我希望将前沿生物医学成果带入日常生活，让全球数百万人都能获得并负担得起精准康复服务。",
   "As PerfuBand’s Branding & Creative Director, I lead our brand strategy, visual identity, and creative communication.":
@@ -511,12 +510,12 @@ const translations = {
   "PerfuBand — Team": "PerfuBand — 团队",
   "We’re the team": "认识我们，",
   "behind PerfuBand.": "PerfuBand 团队。",
-  "We’re a student team in the Conrad Challenge’s Health & Nutrition category. We want wearers and fitters to be able to point to the same spot inside a socket or brace.":
-    "我们是参加康莱德挑战赛健康与营养赛道的学生团队。我们希望佩戴者和适配师能在接受腔或支具内找到彼此说的同一个位置。",
+  "We’re a student team in the Conrad Challenge’s Health & Nutrition category. We want wearers and fitters to be able to point to the same spot inside a brace.":
+    "我们是参加康莱德挑战赛健康与营养赛道的学生团队。我们希望佩戴者和适配师能在支具内找到彼此说的同一个位置。",
   "Why we numbered": "为什么要给测点",
   "the sensors.": "编上号码？",
-  "A socket or brace needs to support the body and stay in place. Posture, anatomy and changes in residual limb volume can shift pressure. Sustained pressure in one spot can irritate the skin or injure tissue.":
-    "接受腔或支具需要支撑身体并保持稳定。姿势、身体结构和残肢体积变化都可能引起压力转移。局部持续受压可能刺激皮肤或损伤组织。",
+  "A brace needs to support the body and stay in place. Posture and strap tension can shift pressure. Sustained pressure in one spot can irritate the skin or injure tissue.":
+    "支具需要支撑身体并保持稳定。姿势和绑带松紧变化都可能引起压力转移。局部持续受压可能刺激皮肤或损伤组织。",
   "Clinicians draw on experience, skin checks and the wearer’s feedback. These observations can miss changes between visits. Pressure sensors can fill in some of the gaps, but their thickness and placement can also change the fit being measured.":
     "临床人员会结合经验、皮肤检查和佩戴者反馈进行判断。两次复查之间发生的变化可能难以察觉。压力传感器可以补充信息，自身厚度和放置位置也可能改变原有的贴合状态。",
   "A number gives the wearer and fitter a place to start. They can compare adjacent points and return to the same spot after an adjustment.":
@@ -540,7 +539,6 @@ const translations = {
   "Pressure distribution": "压力分布",
   "Fitting examples": "适配示例",
   "Ankle-foot brace": "踝足支具",
-  "Prosthetic socket": "假肢接受腔",
   "Pause pressure demo": "暂停压力演示",
   "Play pressure demo": "播放压力演示",
   "Enlarge pressure demo": "放大压力演示",
@@ -549,8 +547,8 @@ const translations = {
   "High": "高",
   "Peak": "最高点",
   "Where does it press?": "哪里受压最重？",
-  "PerfuBand measures pressure at up to eight points inside an ankle-foot brace or a prosthetic socket.":
-    "PerfuBand 贴合踝足支具或假肢接受腔的内壁，可同时测量多达 8 个位置的压力。",
+  "PerfuBand measures pressure at up to eight points inside an ankle-foot brace.":
+    "PerfuBand 贴合踝足支具的内壁，可同时测量多达 8 个位置的压力。",
   "One reusable reader.": "一台读出器，多次使用。",
   "The 63 mm reader sits outside the pressure area. A 10-pin connector links it to the strip.":
     "63 毫米长的读出器置于受压区域之外，通过 10 针接口连接传感带。",
@@ -571,8 +569,8 @@ const translations = {
   Layers: "分层结构",
   "A closer look.": "近看 PerfuBand",
   "Choose a view": "选择视角",
-  "A flexible pressure strip for the inside of a prosthetic socket or brace.":
-    "贴合假肢接受腔或支具内壁的柔性压力传感带。",
+  "A flexible pressure strip for the inside of an ankle-foot brace.":
+    "贴合踝足支具内壁的柔性压力传感带。",
   "Eight numbered points. Each has a separate signal path to the reader.":
     "八个编号测点，各自通过独立的信号线连接读出器。",
   "Rotate the reader to see the OLED screen, two buttons, USB-C port and strip connector.":
@@ -596,8 +594,8 @@ const translations = {
   "After a pad adjustment, the fitter would line up the strip again and repeat the same movement. Did the wearer feel a change? Did the pressure move toward 03 or 05? Keeping the two answers together would help the fitter decide where to look next.":
     "调整衬垫后，适配师会重新对齐传感带，并重复相同的动作。佩戴者的感受变了吗？压力有没有向 03 或 05 号测点转移？把两个答案放在一起，有助于判断下一步应检查哪里。",
   "How would a blind test work?": "怎样做一次盲测？",
-  "One team member would place a concealed load at a randomly chosen point on a socket model. Another would use the readings to identify the point and record a choice before seeing the answer.":
-    "一名队员随机选择接受腔模型上的一个测点，在那里施加隐藏载荷。另一名队员只能根据读数判断位置，在揭晓答案前记录自己的选择。",
+  "One team member would place a concealed load at a randomly chosen point on a brace model. Another would use the readings to identify the point and record a choice before seeing the answer.":
+    "一名队员随机选择支具模型上的一个测点，在那里施加隐藏载荷。另一名队员只能根据读数判断位置，在揭晓答案前记录自己的选择。",
   "We would agree on the scoring rule in advance. An exact match would count as a hit. A neighboring point or a missing reading would count as a miss. We would keep every trial in the record, including the time it took to place the strip.":
     "评分规则会在试验前确定。只有完全对应才算命中，选中相邻测点或缺少读数都算未命中。我们会保留每一次试验记录，包括布置传感带花费的时间。",
   "Would a clinic order again?": "机构还会再次订购吗？",
@@ -611,3 +609,8 @@ const translations = {
   "We would bring the same questions to fitters. What do they write down now, and what helps them find a spot again? Their answers would shape the spacing of the points and the information shown beside a reading.":
     "我们也想了解适配师的做法。他们现在会记下什么？哪些信息能帮助他们再次找到同一个位置？这些回答将影响测点间距的设计，以及读数旁需要显示哪些信息。",
 };
+
+Object.assign(translations, {
+  "Side-mounted reader on an empty ankle-foot brace": "读出器侧装在未穿戴的踝足支具上",
+  "Horizontal strip inside the liner, shown in section": "传感条沿内衬横卷的剖视图"
+});

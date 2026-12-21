@@ -8,10 +8,8 @@
     [1571,568,44,24,0,-60], [1688,659,27,32,1,-62],
   ];
   // Illustrative relative loads only. The AFO example follows points 03 and 04.
-  const examples = [
-    [[.08,.35,.99,.62,.24,.08,.38,.15], [.21,.16,.45,.98,.68,.33,.12,.06]],
-    [[.14,.5,.22,.06,.66,.99,.36,.2], [.47,.86,.4,.18,.35,.54,.98,.32]],
-  ];
+  const [initialLoads, shiftedLoads] =
+    [[.08,.35,.99,.62,.24,.08,.38,.15], [.21,.16,.45,.98,.68,.33,.12,.06]];
   const palette = [[25,104,255],[0,213,255],[21,232,160],[255,212,40],[255,56,38]];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const duration = 7000;
@@ -22,15 +20,11 @@
       this.innerHTML = `
         <div class="pressure-art" aria-hidden="true">
           <img class="shell afo" src="assets/afo.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
-          <img class="shell socket" src="assets/socket.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
           <img class="curve" src="assets/curve-r4.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
           <canvas class="heat" width="1400" height="420"></canvas>
         </div>
         <div class="pressure-switch">
-          <div role="group" aria-label="Fitting examples">
-            <button type="button">Ankle-foot brace</button>
-            <button type="button">Prosthetic socket</button>
-          </div>
+          <span class="brace-label">Ankle-foot brace</span>
           <button type="button" class="playback"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path class="pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="play" d="M4 2l10 6-10 6z"/>
           </svg></button>
@@ -41,11 +35,9 @@
         </div>`;
       this.ctx = this.querySelector(".heat").getContext("2d");
       this.peak = this.querySelector("output");
-      this.choices = [...this.querySelectorAll('[role="group"] button')];
-      this.choices.forEach((button, i) => button.onclick = () => this.select(i));
       this.playback = this.querySelector(".playback");
       this.playback.onclick = () => this.setPaused(!this.paused);
-      this.select(this.dataset.model === "socket" ? 1 : 0);
+      this.select();
       this.setPaused(reduced.matches);
       this.observer = new IntersectionObserver(([entry]) => {
         this.visible = entry.isIntersecting;
@@ -69,11 +61,10 @@
       this.toggleAttribute("paused", value);
       this.refresh();
     }
-    select(model, blend = false) {
+    select(blend = false) {
       this.previous = blend ? this.values : null;
-      this.model = model;
-      this.dataset.model = model ? "socket" : "afo";
-      this.choices.forEach((button, i) => button.setAttribute("aria-pressed", i === model));
+
+      this.dataset.model = "afo";
       this.elapsed = 0;
       this.paint();
     }
@@ -88,14 +79,14 @@
       if (now - this.last >= 1000 / 30 - 1) {
         this.elapsed += now - this.last;
         this.last = now;
-        if (this.elapsed >= duration) this.select(1 - this.model, true);
+        if (this.elapsed >= duration) this.select(true);
         else this.paint();
       }
       this.frame = requestAnimationFrame(this.tick);
     };
     paint() {
       const c = this.ctx;
-      const [start, end] = examples[this.model];
+      const start = initialLoads, end = shiftedLoads;
       const t = this.elapsed / duration;
       const mix = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - .16) / .64)))) / 2;
       const fade = (1 - Math.cos(Math.PI * Math.min(1, this.elapsed / 850))) / 2;
@@ -142,7 +133,6 @@
       source.inert = true;
       openSheet('<h2 class="sr" id="dialog-title">Fitting examples</h2><pressure-map></pressure-map>');
       const zoom = document.querySelector("dialog pressure-map");
-      zoom.select(source.model);
       zoom.previous = source.previous;
       zoom.elapsed = source.elapsed;
       zoom.paint();

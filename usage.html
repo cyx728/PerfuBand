@@ -28,14 +28,14 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css?v=r4" />
+    <link rel="stylesheet" href="site.css?v=mount4" />
     <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="usage.css?v=um02b5" />
-    <link rel="stylesheet" href="pressure.css?v=heat1" />
-    <script src="site.js?v=gloss3" defer></script>
-    <script src="language.js?v=gloss3" defer></script>
-    <script src="usage.js?v=active02" defer></script>
-    <script src="pressure.js?v=gloss4" defer></script>
+    <link rel="stylesheet" href="usage.css?v=mount4" />
+    <link rel="stylesheet" href="pressure.css?v=mount4" />
+    <script src="site.js?v=mount4" defer></script>
+    <script src="language.js?v=mount4" defer></script>
+    <script src="usage.js?v=mount4" defer></script>
+    <script src="pressure.js?v=mount4" defer></script>
     <script src="preferences.js?v=gloss4" defer></script>
   </head>
   <body class="usage paper" id="top">
@@ -104,6 +104,7 @@
             <a href="#controls">Buttons and display</a>
             <a href="#connection">Connect and record</a>
             <a href="#help">Troubleshooting</a>
+            <a href="#brace-mount">Brace mounting</a>
             <a href="#length">Length preview</a>
             <a href="#manuals">Download manuals ↓</a>
           </div>
@@ -607,11 +608,59 @@
           </details>
         </div>
       </section>
+      <section id="brace-mount" class="mist">
+        <div class="frame pad">
+          <h2>Mount the reader on the side.</h2>
+          <p class="lead">Empty bench model only. The cradle, opening and bend radius are illustrative. Do not wear, cut or drill the brace.</p>
+          <div class="mount-study">
+            <div class="mount-options" role="group" aria-label="Brace mounting">
+              <button type="button" aria-controls="fit-outer" aria-pressed="true">Side mount</button>
+              <button type="button" aria-controls="fit-mount" aria-pressed="false">Cradle</button>
+              <button type="button" aria-controls="fit-port" aria-pressed="false">Direct plug</button>
+              <button type="button" aria-controls="fit-wrap" aria-pressed="false">Open arc</button>
+              <button type="button" aria-controls="fit-liner" aria-pressed="false">A · Liner surface</button>
+              <button type="button" aria-controls="fit-pocket" aria-pressed="false">B · Inside sleeve</button>
+            </div>
+            <div class="mount-views" aria-live="polite">
+              <figure id="fit-outer">
+                <img loading="lazy" src="assets/brace/outer.webp" alt="Reader between the calf straps" />
+                <figcaption>Place the reader in a removable cradle between the calf straps. Face the display out with USB-C up. Leave all three straps in place.</figcaption>
+              </figure>
+              <figure id="fit-mount" hidden>
+                <img loading="lazy" src="assets/brace/mount.webp" alt="Removable cradle clear of both straps" />
+                <figcaption>Check that the cradle stays steady and leaves both buttons and ports clear. Align J1 with an existing opening that clears the 25.4 mm strip and rigid plug.</figcaption>
+              </figure>
+              <figure id="fit-port" hidden>
+                <img loading="lazy" src="assets/brace/port.webp" alt="Original ten-pin plug seated directly in J1" />
+                <figcaption>Unplug USB-C. Feed the original plug out through the opening. Align both ends and push it straight into J1. If it cannot reach, stop. Never add an extension lead.</figcaption>
+              </figure>
+              <figure id="fit-wrap" hidden>
+                <img loading="lazy" src="assets/brace/wrap.webp" alt="The full strip forms an open arc" />
+                <figcaption>Curve the original strip horizontally from 01 to 08. Leave a gap at the end. Keep the film smooth and the plug free of tension. The brace is hidden here.</figcaption>
+              </figure>
+              <figure id="fit-liner" hidden>
+                <img loading="lazy" src="assets/brace/liner.webp" alt="Eight pads on the inner surface of the liner" />
+                <figcaption>Primary fit. Follow the inner face of the liner without twists or overlap. Secure only clear edges with removable bench tabs. Note the locations of 03 and 04.</figcaption>
+              </figure>
+              <figure id="fit-pocket" hidden>
+                <img loading="lazy" src="assets/brace/pocket.webp" alt="The same strip covered by the inner layer" />
+                <figcaption>Keep the same side mount. If an existing sleeve opens on the J1 side, lift the inner layer, curve the strip horizontally inside it and lay the cover flat. Keep the plug outside.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <h3>Check all eight pads</h3>
+          <p>Power via USB-C. Hold 08 for half a second, then check each pad separately. Unplug before removal. Use the same liner configuration for both runs.</p>
+          <div class="um-links">
+            <a id="fit-pdf" href="assets/manuals/v0.2/PerfuBand-FG-EN-Color-A5.pdf" target="_blank" rel="noopener">Brace Fitting Guide ↗</a>
+            <a href="downloads.html#fit-guide-title">All editions →</a>
+          </div>
+        </div>
+      </section>
       <section id="fitting">
         <div class="fit-opening frame pad">
           <h2>Start where <br />it hurts.</h2>
           <p class="lead">
-            Start with the wearer’s description. Compare nearby points inside an ankle-foot brace or a prosthetic socket.
+            Start with the wearer’s description. Compare nearby points inside an ankle-foot brace.
           </p>
           <div class="steps">
             <figure class="art">
@@ -626,8 +675,7 @@
               <li>
                 <h3>Find the area</h3>
                 <p>
-                  The wearer points to a sore patch. The fitter locates the corresponding section of the
-                  socket or brace.
+                  The wearer points to a sore patch. The fitter locates the corresponding section of the brace.
                 </p>
               </li>
               <li>
@@ -654,8 +702,8 @@
       </section>
       <section class="mist" id="length">
         <div class="frame pad">
-          <h2>Cut to fit.</h2>
-          <p class="lead">Choose the last sensor to keep.</p>
+          <h2>Strip length preview.</h2>
+          <p class="lead">This simulation is separate from the full-length assembly above.</p>
           <div id="bench"></div>
           <p class="note">
             Layout preview only. The proposed procedure calls for powering off the reader, cutting at a marked

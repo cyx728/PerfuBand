@@ -39,8 +39,7 @@ pressure-map .pressure-art img.shell {
   opacity: 0;
   transition: opacity .85s ease;
 }
-pressure-map[data-model="afo"] .shell.afo,
-pressure-map[data-model="socket"] .shell.socket { opacity: var(--model-opacity); }
+pressure-map .shell.afo { opacity: var(--model-opacity); }
 .pressure-switch, .pressure-switch [role="group"], .pressure-key, .pressure-key b {
   display: flex;
   align-items: center;

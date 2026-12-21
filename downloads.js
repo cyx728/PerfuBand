@@ -14,6 +14,10 @@ Object.assign(translations, {
   "A4 booklet": "A4 打印版",
   "Print at 100% on landscape A4, double-sided. Flip on the short edge, then nest and fold the sheets.":
     "文件已拼版。请按 100% 原始大小，用 A4 纸横向双面打印，沿短边翻转，再依次套叠对折。",
+  "Reader Assembly Guide": "读出器组装指南",
+  "Brace Fitting Guide": "踝足支具安装指南",
+  "Mount the reader on the side and curve the strip inside the liner.": "将读出器固定在支具侧面，沿内衬横向卷放传感条。",
+  "Wire the reader, fit the case and check each pad.": "连接读出器电路、安装外壳并逐路检查。",
   "Quick Start Guide": "快速入门指南",
   "User Manual": "使用说明书",
   "Technical Manual": "技术手册",
@@ -47,14 +51,14 @@ Object.assign(translations, {
   const books = document.querySelectorAll(".shelf article");
   // Bytes per edition, in shelf order. Only the selected covers are loaded.
   const sizes = {
-    "EN-Color-A5": [2437487, 5036833, 5064014],
-    "EN-BW-A5": [156794, 430848, 457169],
-    "ZH-Color-A5": [2501868, 5131312, 5193709],
-    "ZH-BW-A5": [221015, 525182, 586800],
-    "EN-Color-A4-Booklet": [2432843, 5029308, 5043962],
-    "EN-BW-A4-Booklet": [152180, 423355, 437113],
-    "ZH-Color-A4-Booklet": [2497673, 5124748, 5174746],
-    "ZH-BW-A4-Booklet": [216850, 518650, 567833],
+    "EN-Color-A5": [2437487, 5036833, 5064014, 3948948, 3157199],
+    "EN-BW-A5": [156794, 430848, 457169, 1496212, 346924],
+    "ZH-Color-A5": [2501868, 5131312, 5193709, 4007306, 3218461],
+    "ZH-BW-A5": [221015, 525182, 586800, 1554387, 407992],
+    "EN-Color-A4-Booklet": [2432843, 5029308, 5043962, 3944885, 3153130],
+    "EN-BW-A4-Booklet": [152180, 423355, 437113, 1492161, 342851],
+    "ZH-Color-A4-Booklet": [2497673, 5124748, 5174746, 4003755, 3214968],
+    "ZH-BW-A4-Booklet": [216850, 518650, 567833, 1550848, 404495],
   };
   function refresh() {
     const { edition, ink, paper } = form.elements;
@@ -66,12 +70,12 @@ Object.assign(translations, {
       const stem = "assets/manuals/v0.2/" + book.dataset.stem + "-" + variant;
       const link = book.querySelector(".book-action a");
       const img = book.querySelector("img");
-      const cover = stem + "-A5.png?v=gloss3";
+      const cover = stem + "-A5.png?v=mount4";
       if (img.getAttribute("src") !== cover) img.src = cover;
-      link.href = stem + "-" + paper.value + ".pdf?v=gloss3";
+      link.href = stem + "-" + paper.value + ".pdf?v=mount4";
       book.querySelector(".jacket").href = link.href;
       link.hreflang = edition.value === "ZH" ? "zh-CN" : "en";
-      book.querySelector("[data-length]").textContent = print ? (i+1)*2+" sheets" : (i+1)*8+" pages";
+      book.querySelector("[data-length]").textContent = print ? [2,4,6,2,2][i]+" sheets" : [8,16,24,8,8][i]+" pages";
       book.querySelector("[data-size]").textContent = (bytes[i] / 1e6).toFixed(2) + " MB";
     });
   }
