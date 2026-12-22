@@ -45,7 +45,7 @@
     "assets/tour/" +
     (tallImage.matches && index < steps ? "rise-" : "frame-") +
     String(index + 1).padStart(3, "0") +
-    ".webp?v=gloss3";
+    (index < steps ? ".webp?v=laminate1" : ".webp?v=gloss3");
 
   function paintNearest() {
     let best = -1,

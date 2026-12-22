@@ -266,7 +266,7 @@ async function createContactRenderer() {
   if (!window.createPerfuBand && window.WebGL2RenderingContext && window.DecompressionStream) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = "live.js?v=gloss3";
+      script.src = "live.js?v=laminate1";
       script.onload = script.onerror = resolve;
       document.head.append(script);
     });
@@ -280,7 +280,7 @@ async function createContactRenderer() {
 
   // A single on-demand sheet of the same assembly for browsers without WebGL 2.
   const sheet = new Image();
-  sheet.src = "assets/assembly-orbit.webp?v=gloss3";
+  sheet.src = "assets/assembly-orbit.webp?v=laminate1";
   await sheet.decode();
   const view = document.createElement("canvas");
   const ctx = view.getContext("2d");

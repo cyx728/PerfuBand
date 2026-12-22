@@ -1,7 +1,7 @@
 "use strict";
 // Scene 03 of PerfuBand-Visual.blend (Gloss). Coordinates are in mm, with the
 // display upright. Every camera uses this mesh, including the standalone viewer.
-const assemblyURL = new URL("assets/band-mesh.js?v=gloss3", document.currentScript.src || document.baseURI).href;
+const assemblyURL = new URL("assets/band-mesh.js?v=laminate1", document.currentScript.src || document.baseURI).href;
 let assemblyData;
 async function loadAssembly() {
   const [layout, packed, palette] = await new Promise((resolve, reject) => {
@@ -83,11 +83,10 @@ window.createPerfuBand = async (canvas) => {
     float lift=properties.y*.25;
     part=int(properties.z);
     if(part==1){
-      // Sample the tangent once per laminated cell so the silver fingers
-      // and pressure layer stay aligned over the continuous PET curve.
-      bool cell=lift>=17. || material==59 || (material==56 && rest.x>39.);
-      float station=cell?54.5+30.*round((rest.x-54.5)/30.):rest.x;
-      float u=clamp(station*.5,0.,139.999);
+      // The pad stack, terminals and PET share a section at each material x.
+      // Bridge the cable bed with the backing while the layers are assembled.
+      if(material==58 && p.z<6.89) p.z=mix(6.44,p.z,smoothstep(0.,.18,split));
+      float u=clamp(rest.x*.5,0.,139.999);
       int j=int(u);
       vec4 path=mix(stations[j],stations[j+1],fract(u));
       mat2 rotation=mat2(path.z,path.w,-path.w,path.z);
@@ -95,15 +94,6 @@ window.createPerfuBand = async (canvas) => {
       n.xz=rotation*n.xz;
       p.x+=pull;
       if(fitting>0.){
-        // Wrap the film around the 90 mm brace. Each rigid pad rotates
-        // about its centre while the flexible traces follow the arc.
-        float s=station;
-        float a=(s-142.)*fitting/90.;
-        float radius=90./fitting-.35;
-        mat2 arc=mat2(cos(a),sin(a),-sin(a),cos(a));
-        vec2 axis=vec2(142.,6.8+radius);
-        p.xz=axis+arc*(p.xz-vec2(s,axis.y));
-        n.xz=arc*n.xz;
         float b=1.57079633*fitting;
         mat2 stand=mat2(cos(b),sin(b),-sin(b),cos(b));
         p.yz=stand*(p.yz-vec2(0.,6.8))+vec2(39.65*fitting,6.8);
@@ -387,7 +377,7 @@ window.createPerfuBand = async (canvas) => {
     gl.uniform1f(split,amount);
     gl.uniform1f(pull,distance);
   }
-  let curvature = -1;
+  let curvature = -1, wrap = -1;
   const sat = (x) => Math.min(1, Math.max(0, x));
   function render(progress, tall, width, tiltX = 0, tiltY = 0, fit = 0) {
     const phase = Math.min(2, Math.floor(progress));
@@ -406,16 +396,17 @@ window.createPerfuBand = async (canvas) => {
     const aspect = tall ? 1 / 0.96 : 5 / 3;
     const w = Math.min(Math.ceil(width * Math.min(devicePixelRatio * 1.25, 2)), tall ? 1180 : 1856);
     const u = phase === 0 ? t : 1;
-    bendFilm((tall ? .79 : 1) * (1 - smooth(u)));
+    bendFilm((tall ? .79 : 1) * (1 - smooth(u)), fit < .001 ? 0 : fit);
     gl.uniform3f(centre, x, 0, z);
     gl.uniform3f(camera, dx + tiltX, -1, dz + (phase === 1 ? 0.5 * Math.sin(t * Math.PI) : 0) + tiltY);
     separate(phase === 2 ? t : 0, phase === 2 ? 14 * smooth(sat(t / .32)) : 0);
     draw(w, aspect, span, lens, roll);
   }
   function smooth(t){return t*t*(3-2*t)}
-  function bendFilm(bend) {
-    if (bend === curvature) return;
+  function bendFilm(bend, fit = 0) {
+    if (bend === curvature && fit === wrap) return;
     curvature = bend;
+    wrap = fit;
     let X = 0, Z = 6.8;
     // Turn continuously along the film's arc length. Keep the first 9 mm
     // straight and ease the curvature in where the film leaves the header.
@@ -427,7 +418,14 @@ window.createPerfuBand = async (canvas) => {
     }
     for(let j=0;j<=140;j++){
       const s=j*2, a=angle(s);
-      stations.set([X,Z,Math.cos(a),Math.sin(a)],4*j);
+      // Apply the brace arc before interpolation so even wide electrode faces
+      // follow the same piecewise-linear surface as the underlying film.
+      if (fit) {
+        const turn=(s-142)*fit/90, radius=90/fit-.35;
+        const c=Math.cos(turn), d=Math.sin(turn), dz=Z-6.8-radius;
+        stations.set([142+c*(X-s)-d*dz, 6.8+radius+d*(X-s)+c*dz,
+          Math.cos(a+turn),Math.sin(a+turn)],4*j);
+      } else stations.set([X,Z,Math.cos(a),Math.sin(a)],4*j);
       const mid=angle(s+1);
       X+=2*Math.cos(mid);
       Z+=2*Math.sin(mid);
@@ -499,7 +497,11 @@ window.createPerfuBand = async (canvas) => {
     for(let i=0;i<8;i++){
       if(mask && !mask.sensors[i])continue;
       const u=(54.5+30*i)*.5,k=4*Math.floor(u),f=u%1;
-      hit(stations[k]*(1-f)+stations[k+4]*f+unplug,0,stations[k+1]*(1-f)+stations[k+5]*f+1+open*32,9,i);
+      // Project the centre of the silver face along the local film normal.
+      const height=7.437-6.8;
+      const x=stations[k]*(1-f)+stations[k+4]*f, z=stations[k+1]*(1-f)+stations[k+5]*f;
+      const c=stations[k+2]*(1-f)+stations[k+6]*f, s=stations[k+3]*(1-f)+stations[k+7]*f;
+      hit(x-height*s+unplug,0,z+height*c+open*32,9,i);
     }
     return touches;
   };
