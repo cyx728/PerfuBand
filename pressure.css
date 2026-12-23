@@ -113,8 +113,31 @@ pressure-map[paused] .pause, pressure-map:not([paused]) .play { display: none; }
   height: 100%;
   transform: none;
 }
-.brace-fit .pressure-art { width: var(--fit-width); }
-.brace-fit .pressure-art img.shell { mask-image: linear-gradient(black 20%, transparent 37%); }
+.brace-profile {
+  position: absolute;
+  top: 48.5%;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.brace-profile img { width: 100%; }
+.brace-fit .pressure-art {
+  width: var(--fit-width);
+  left: calc(50% + var(--fit-x));
+  top: calc(48.5% + var(--fit-y));
+}
+.brace-fit .pressure-art img.shell { mask-image: linear-gradient(black 19%, transparent 38%); }
+.chapter-controls .tilt {
+  position: absolute;
+  top: calc(100% + 4px);
+  height: 40px;
+  color: var(--muted);
+}
+.chapter-controls .tilt[aria-pressed="true"] { color: var(--link); }
+.chapter-controls .tilt.hint:before { opacity: 1; }
+@media (max-height: 490px) {
+  .chapter-controls .tilt { top: auto; bottom: 0; right: 100%; }
+}
 .brace-fit .pressure-switch { top: 17.5%; }
 .brace-fit .pressure-key { top: 76%; }
 .index .captions section:first-child { padding-block: 4.7dvh 7dvh; }
@@ -141,9 +164,6 @@ dialog:has(.surface > pressure-map) { width: min(96vw, 68rem); }
 }
 @media (max-width: 720px) and (orientation: portrait) {
   .index .captions section:first-child { padding-block: 8dvh 9dvh; }
-  .brace-fit .pressure-switch { top: 21%; }
-  .brace-fit .pressure-key { top: 69%; }
-  .brace-fit .pressure-art img.shell { mask-image: linear-gradient(black 23%, transparent 44%); }
   .index .portrait .art > pressure-map { height: 39dvh; min-height: 280px; }
   .art .pressure-key { top: 82%; }
   .art pressure-map .pressure-art { width: min(100%, 38dvh); }
@@ -158,6 +178,11 @@ dialog:has(.surface > pressure-map) { width: min(96vw, 68rem); }
   .brace-fit .pressure-switch { top: 21%; }
   .brace-fit .pressure-key { top: 77%; }
   .index .captions section:first-child p { font-size: 12px; max-width: 46em; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .brace-fit .pressure-switch { top: 17%; }
+  .brace-fit .pressure-key { top: 75%; }
+  .brace-fit .pressure-art img.shell { mask-image: linear-gradient(black 20%, transparent 36%); }
 }
 @media (prefers-reduced-motion: reduce) {
   pressure-map .pressure-art img.shell { transition: none; }

@@ -8,9 +8,17 @@
   const wordmark = launch.querySelector("h1");
   const pitch = launch.querySelector(".pitch");
   const studio = stage.querySelector(".studio");
+  const profile = studio.querySelector(".brace-profile");
   const brace = studio.querySelector(".brace-fit");
+  const detail = brace.querySelector(".pressure-art");
   const strip = brace.querySelector(".curve");
+  const shell = brace.querySelector(".shell");
+  const tiltButton = document.querySelector(".chapter-controls .tilt");
+  const stacked = matchMedia("(max-aspect-ratio: 4/5)");
   strip.addEventListener("load", requestDraw);
+  shell.addEventListener("load", requestDraw);
+  profile.firstElementChild.addEventListener("load", measure);
+  profile.firstElementChild.addEventListener("error", measure);
   const canvas = studio.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const captions = Array.from(stage.querySelectorAll(".captions section"), (section) => ({
@@ -25,7 +33,7 @@
   const smooth = (x) => x * x * (3 - 2 * x);
   const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
   const limited = () => reduce.matches || saver;
-  let height, fromWidth, fromY, toWidth, offset;
+  let height, fromWidth, fromY, toWidth, offset, fitWidth, fitX, fitY, profileX, profileY;
   let target = 0,
     shown = 0,
     wanted = 0,
@@ -155,38 +163,97 @@
     }
   }
   live.addEventListener("webglcontextlost", fallback);
-  stage.addEventListener(
-    "pointermove",
-    (event) => {
-      if (event.pointerType !== "mouse" || !render || limited() || target > 0 || event.buttons) return;
-      aimX = (event.clientX / innerWidth - 0.5) * 0.115;
-      aimY = (0.5 - event.clientY / innerHeight) * 0.08;
-      requestDraw();
-    },
-    { passive: true },
-  );
+  // Mouse and device orientation share a bounded, screen-relative target.
+  function aim(x, y) {
+    if (Math.max(Math.abs(x - aimX), Math.abs(y - aimY)) < .012) return;
+    aimX = clamp(x, -1, 1);
+    aimY = clamp(y, -1, 1);
+    requestDraw();
+  }
+  stage.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || limited() || stage.inert || event.buttons) return;
+    aim(event.clientX * 2 / innerWidth - 1, 1 - event.clientY * 2 / innerHeight);
+  }, { passive: true });
+  const sensor = matchMedia("(pointer: coarse)").matches && window.isSecureContext && window.DeviceOrientationEvent;
+  const needsPermission = typeof sensor?.requestPermission === "function";
+  let enabled = !!sensor && !needsPermission, listening = false, neutral, hintTimer;
+  const rad = Math.PI / 180;
+  function orientation({ alpha, beta, gamma }) {
+    if (!Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+    // Project the phone's normal onto its starting screen axes. This stays
+    // continuous through the Euler angle wrap when a phone is nearly upright.
+    const a = (alpha || 0) * rad, b = beta * rad, g = gamma * rad;
+    const sa = Math.sin(a), ca = Math.cos(a), sb = Math.sin(b), cb = Math.cos(b);
+    const sg = Math.sin(g), cg = Math.cos(g);
+    if (!neutral) {
+      neutral = [[ca*cg-sa*sb*sg, sa*cg+ca*sb*sg, -cb*sg], [-sa*cb, ca*cb, sb]];
+      tiltButton.hidden = false;
+      return;
+    }
+    const dot = ([x,y,z]) => x*(ca*sg+sa*sb*cg) + y*(sa*sg-ca*sb*cg) + z*cb*cg;
+    const x = dot(neutral[0]), y = dot(neutral[1]);
+    const angle = (screen.orientation?.angle ?? window.orientation ?? 0) * rad;
+    // About 16 degrees of travel, with a small dead zone for hand tremor.
+    const axis = v => Math.sign(v) * clamp((Math.abs(v) - .012) / .27);
+    aim(axis(x*Math.cos(angle) - y*Math.sin(angle)), axis(x*Math.sin(angle) + y*Math.cos(angle)));
+  }
   function center() {
+    neutral = null;
     if (aimX || aimY) {
       aimX = aimY = 0;
       requestDraw();
     }
   }
-  stage.addEventListener("pointerleave", center);
+  function syncSensor() {
+    const active = !!sensor && !stage.inert && !limited() && !document.hidden;
+    if (listening !== (active && enabled)) {
+      listening = active && enabled;
+      if (listening) addEventListener("deviceorientation", orientation);
+      else removeEventListener("deviceorientation", orientation);
+      center();
+    }
+    tiltButton.hidden = !active || (!needsPermission && enabled && !neutral);
+    tiltButton.setAttribute("aria-pressed", enabled);
+    const zh = document.documentElement.lang === "zh-CN";
+    tiltButton.setAttribute("aria-label", zh ? "动态视差" : "Motion parallax");
+  }
+  tiltButton.onclick = async () => {
+    try {
+      if (!enabled && needsPermission && (await sensor.requestPermission()) !== "granted") {
+        throw new Error("Motion permission denied");
+      }
+      enabled = !enabled;
+      tiltButton.classList.remove("hint");
+      clearTimeout(hintTimer);
+      syncSensor();
+    } catch {
+      tiltButton.setAttribute("aria-label", document.documentElement.lang === "zh-CN"
+        ? "动态视差不可用" : "Motion access unavailable");
+      tiltButton.classList.add("hint");
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => { tiltButton.classList.remove("hint"); syncSensor(); }, 2600);
+    }
+  };
+  new MutationObserver(syncSensor).observe(document.documentElement, {attributeFilter:["lang"]});
+  stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") center(); });
   addEventListener("blur", center);
+  addEventListener("orientationchange", center);
+  screen.orientation?.addEventListener?.("change", center);
+  document.addEventListener("visibilitychange", syncSensor);
 
-  // Only the pointer is damped. Scrolling and reversing use the exact camera pose.
+  // Only the parallax is damped. Scrolling and reversing use the exact camera pose.
   function trackPointer() {
-    if (shown >= 0.55 || limited()) {
+    if (stage.inert || limited()) {
       tiltX = tiltY = aimX = aimY = lastTilt = 0;
       return;
     }
-    if (shown > 0 || (tiltX === aimX && tiltY === aimY)) return;
+    if (tiltX === aimX && tiltY === aimY) return;
     const now = performance.now();
     const dt = lastTilt ? Math.min(now - lastTilt, 48) : 16;
-    const blend = 1 - Math.exp(-dt / 52);
+    const blend = 1 - Math.exp(-dt / 86);
     tiltX += (aimX - tiltX) * blend;
     tiltY += (aimY - tiltY) * blend;
-    if (Math.max(Math.abs(aimX - tiltX), Math.abs(aimY - tiltY)) < 0.00025) {
+    if (Math.max(Math.abs(aimX - tiltX), Math.abs(aimY - tiltY)) < .003) {
       tiltX = aimX;
       tiltY = aimY;
       lastTilt = 0;
@@ -230,11 +297,12 @@
     shown = limited() ? Math.round(target) : target;
     const useGPU = render && !limited();
     const proximity = clamp(1 - Math.abs(shown - 1));
-    // The real-time strip reaches the rendered pose before the brace appears.
-    // With only the flat fallback frames, allow more time for the dissolve.
-    const fit = smooth(clamp(proximity / .78));
-    const fade = useGPU ? (proximity - .78) / .2 : (proximity - .48) / .46;
-    const seated = strip.complete && strip.naturalWidth ? smooth(clamp(fade)) : 0;
+    // First reveal the foot and heel, then dissolve at the matched strip pose.
+    // Everything is driven by scroll distance so reversing retraces the shot.
+    const context = smooth(clamp((proximity - .26) / .53));
+    const fit = smooth(clamp(proximity / .74));
+    const fade = useGPU ? (proximity - .74) / .23 : (proximity - .48) / .46;
+    const seated = strip.naturalWidth && (shell.naturalWidth || shell.complete) ? smooth(clamp(fade)) : 0;
     trackPointer();
     const step = slow ? 2 : 1;
     const index = Math.round((shown * steps) / step) * step;
@@ -244,9 +312,10 @@
       if (!useGPU && seated < 1) prime(index);
     }
     if (useGPU && seated < 1) {
-      const tilt = 1 - smooth(clamp(shown * 1.9));
+      const tilt = 1 - fit;
       try {
-        render(shown, tallImage.matches, Math.max(fromWidth, toWidth), tilt * tiltX, tilt * tiltY, fit);
+        render(shown, tallImage.matches, Math.max(fromWidth, toWidth),
+          tilt * tiltX * .09, tilt * tiltY * .075, fit);
       } catch (error) {
         fallback();
         return;
@@ -259,24 +328,32 @@
     const reveal = available ? smooth(clamp(shown / 0.4)) : 0;
     const zoom = clamp(shown);
     const layers = portrait.matches ? smooth(clamp(shown - 2)) : 0;
-    const fitWidth = Math.min(innerWidth * 1.02, height * (height < 410 ? .84 : 1.04));
-    brace.style.setProperty("--fit-width", fitWidth + "px");
-    const originalWidth = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .09 * layers);
+    const originalWidth = (fromWidth + (toWidth - fromWidth) * zoom) * (1 - .125 * layers);
     const width = originalWidth + (fitWidth - originalWidth) * fit;
-    const y = fromY + (height * 0.485 - fromY) * Math.max(zoom, fit);
-    // The R4 reader sits on the left. Leave room on its right for the detached plug.
+    const y = fromY + (height * 0.485 - fromY) * Math.max(zoom, fit) + fitY * fit;
+    // Keep the separated pad clear of the chapter controls on small screens.
     const pan = portrait.matches
-      ? Math.max(0, width - innerWidth) * (0.22 - 0.47 * layers) * clamp(shown - 1) * (1 - fit)
+      ? Math.max(0, width - innerWidth) * (.22 - .47 * layers) * clamp(shown - 1) * (1 - fit)
+        - Math.min(16, innerWidth * .04) * layers
       : 0;
     const current = useGPU ? live : canvas;
-    current.style.transform =
-      "translate(-50%,-50%) translate(" +
-      pan +
-      "px," +
-      (y - height / 2) +
-      "px) scale(" +
-      width / toWidth +
-      ")";
+    // Match the last GPU frame and the detail layer. Keep pads, strip and
+    // shell in one transform, with the smaller profile on a deeper plane.
+    const move = Math.min(innerWidth, height) * .014;
+    const shiftX = tiltX * move, shiftY = -tiltY * move;
+    const angle = amount => amount && (tiltX || tiltY)
+      ? ` perspective(1150px) rotateY(${-5 * tiltX * amount}deg) rotateX(${-4 * tiltY * amount}deg)` : "";
+    const place = (x,y) => `translate(-50%,-50%) translate3d(${x}px,${y}px,0)`;
+    current.style.transform = place(pan + fitX * fit + shiftX, y - height / 2 + shiftY) +
+      angle(useGPU ? fit : 1) + ` scale(${width / toWidth})`;
+    if (!useGPU) heroImage.style.transform = `translate(${shiftX}px,${shiftY}px)` + angle(1);
+    profile.style.opacity = context;
+    if (context) {
+      const enter = 1 - context;
+      profile.style.transform = place(profileX * (1 + .16 * enter) - shiftX * .6,
+        profileY - shiftY * .6 + 12 * enter) + angle(.55) + ` scale(${1 - .09 * enter})`;
+      detail.style.transform = place(shiftX, shiftY) + angle(1);
+    }
     current.style.setProperty("--fade", 9 * smooth(zoom) * (1 - fit) + "%");
     studio.style.setProperty("--bloom", reveal);
     present(available, useGPU, seated);
@@ -299,7 +376,12 @@
     const raw = clamp((y - offset) / height, 0, lastPose + 1);
     const page = Math.abs(raw - Math.round(raw)) * height < 1 ? Math.round(raw) : raw;
     stage.style.opacity = 1 - smooth(clamp((page - lastPose) / 0.75));
-    stage.inert = page >= lastPose + 0.5;
+    const inactive = page >= lastPose + 0.5;
+    if (stage.inert !== inactive) {
+      stage.inert = inactive;
+      center();
+      syncSensor();
+    }
     launch.inert = page >= 0.5;
     const next = Math.min(page, lastPose);
     if (next !== target) {
@@ -319,6 +401,20 @@
     fromWidth = hero.width;
     fromY = hero.top + hero.height / 2 - box.top;
     toWidth = canvas.offsetWidth;
+    const narrow = stacked.matches;
+    const full = profile.firstElementChild.naturalWidth > 0;
+    const profileHeight = narrow ? Math.min(height * .226, innerWidth * .65)
+      : Math.min(height * .55, innerWidth * .41);
+    fitWidth = Math.min(innerWidth * (narrow || !full ? .92 : .67),
+      height * (narrow && full ? .52 : height < 410 ? .76 : .93));
+    fitX = !full || narrow ? 0 : fitWidth * .2;
+    fitY = full && narrow ? height * .112 : 0;
+    profileX = narrow ? 0 : -fitWidth * .525;
+    profileY = narrow ? -height * .15 : 0;
+    profile.style.width = profileHeight * .75 + "px";
+    brace.style.setProperty("--fit-width", fitWidth + "px");
+    brace.style.setProperty("--fit-x", fitX + "px");
+    brace.style.setProperty("--fit-y", fitY + "px");
     update();
     requestDraw();
   }
@@ -334,6 +430,7 @@
   );
   addEventListener("pageshow", measure);
   reduce.addEventListener("change", () => {
+    syncSensor();
     queue = [];
     if (limited()) {
       painted = -1;
@@ -351,6 +448,7 @@
     measure();
   });
   measure();
+  syncSensor();
   prepare();
   if (!pending && !limited()) prime(0);
 })();

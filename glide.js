@@ -85,7 +85,9 @@
     root.classList.add("gliding");
     const product = pages[origin].matches(".stops > div") && pages[i].matches(".stops > div");
     const distance = Math.abs(dist) / Math.max(1, stops[1]);
-    const duration = Math.max(170, Math.min(940, (product ? 650 : 465) * Math.pow(distance, 0.46)));
+    // Let the brace profile register before the heatmap comes into focus.
+    const braceCut = (origin === 1 || i === 1) && Math.abs(i - origin) === 1;
+    const duration = Math.max(170, Math.min(940, (braceCut ? 790 : product ? 650 : 465) * Math.pow(distance, 0.46)));
     const began = performance.now();
     const tick = (now) => {
       const t = Math.min(1, Math.max(0, (now - began) / duration));

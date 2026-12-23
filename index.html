@@ -30,14 +30,14 @@
     </script>
     <link rel="stylesheet" href="site.css?v=mount4" />
     <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="pressure.css?v=brace1" />
+    <link rel="stylesheet" href="pressure.css?v=parallax1" />
     <script src="site.js?v=laminate1" defer></script>
     <script src="language.js?v=mount4" defer></script>
     <script src="pressure.js?v=rear1" defer></script>
     <script src="preferences.js?v=gloss4" defer></script>
     <script src="live.js?v=laminate1" defer></script>
-    <script src="journey.js?v=laminate1" defer></script>
-    <script src="glide.js?v=viewerhelp1" defer></script>
+    <script src="journey.js?v=parallax1" defer></script>
+    <script src="glide.js?v=parallax1" defer></script>
   </head>
   <body class="index dark" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -111,6 +111,14 @@
             <path d="m5 9 7 7 7-7" />
           </svg>
         </button>
+        <button class="tilt" type="button" aria-pressed="false" hidden>
+          <svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <g transform="rotate(25 12 12)">
+              <rect x="7" y="3" width="10" height="18" rx="2.5"/>
+              <path d="M11 18h2M4 9q-2 3 0 6m16-6q2 3 0 6"/>
+            </g>
+          </svg>
+        </button>
       </div>
       <div class="journey">
         <div class="stage">
@@ -135,6 +143,9 @@
             </div>
           </section>
           <div class="studio">
+            <div class="brace-profile" aria-hidden="true">
+              <img src="assets/afo-open.webp" alt="" width="900" height="1200" draggable="false" decoding="async" fetchpriority="low" />
+            </div>
             <canvas class="frames" width="1600" height="960"></canvas>
             <canvas class="realtime" width="1600" height="960"></canvas>
             <pressure-map class="brace-fit" inert></pressure-map>
