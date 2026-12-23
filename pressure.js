@@ -17,9 +17,10 @@
   class PressureMap extends HTMLElement {
     static observedAttributes = ["inert"];
     connectedCallback() {
+      const shell = this.classList.contains("brace-fit") ? "afo-rear.webp" : "afo.webp?v=gloss3";
       this.innerHTML = `
         <div class="pressure-art" aria-hidden="true">
-          <img class="shell afo" src="assets/afo.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
+          <img class="shell afo" src="assets/${shell}" alt="" decoding="async" fetchpriority="low" />
           <img class="curve" src="assets/curve-r4.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
           <canvas class="heat" width="1400" height="420"></canvas>
         </div>
