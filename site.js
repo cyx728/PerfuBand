@@ -191,28 +191,74 @@ $$("[data-view]").forEach((b) => (b.onclick = showroom));
 const rail = $(".rail");
 if (rail) {
   const [prev, next] = $$(".highlights .arrows button");
+  const tiles = $$(".tile", rail);
+  let activeTile;
+  function railRight() {
+    return rail.getBoundingClientRect().right - parseFloat(getComputedStyle(rail).paddingRight);
+  }
+  window.addEventListener("resize", () => {
+    if (!activeTile || activeTile.classList.contains("resizing")) return;
+    const rect = activeTile.getBoundingClientRect();
+    const left = parseFloat(getComputedStyle(rail).paddingLeft);
+    const right = railRight();
+    // Keep the detail column in view when rotating a phone.
+    if (rect.width > right - left || rect.right > right) rail.scrollLeft += rect.right - right;
+    else if (rect.left < left) rail.scrollLeft += rect.left - left;
+  });
   function update() {
     prev.disabled = rail.scrollLeft <= 2;
     next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
   }
   rail.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(rail);
+  const size = new ResizeObserver(update);
+  size.observe(rail);
   function move(dir) {
-    const tiles = $$(".tile");
-    rail.scrollBy({
-      left: dir * (tiles[1].offsetLeft - tiles[0].offsetLeft),
+    const edge = tiles[0].getBoundingClientRect().left;
+    const stops = tiles.map(tile => tile.getBoundingClientRect().left - edge);
+    const left = dir > 0
+      ? stops.find(x => x > rail.scrollLeft + 2) ?? rail.scrollWidth
+      : stops.reverse().find(x => x < rail.scrollLeft - 2) ?? 0;
+    rail.scrollTo({
+      left,
       behavior: motion.matches ? "instant" : "smooth",
     });
   }
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
-  $$(".tile", rail).forEach((tile) => {
+  tiles.forEach((tile) => {
+    size.observe(tile);
     const button = $("button", tile);
     const info = $(".tile-info", tile);
+    let frame, reveal = 0, originalLeft;
     function expand(open) {
+      cancelAnimationFrame(frame);
+      const start = reveal;
+      const startScroll = rail.scrollLeft;
+      const rect = tile.getBoundingClientRect();
+      if (!start) originalLeft = rect.left;
+      if (open) activeTile = tile;
+      else if (activeTile === tile) activeTile = null;
+      // Scroll only as far as necessary to show the new column. The photo
+      // and the next card move on the same timeline even on the last tile.
+      const shift = open
+        ? Math.max(0, info.getBoundingClientRect().right - railRight())
+        : Math.min(0, rect.left - Math.min(originalLeft, railRight() - $("img", tile).offsetWidth));
+      tile.classList.add("resizing");
       info.inert = !open;
       button.setAttribute("aria-expanded", String(open));
       if (!open) button.focus({ preventScroll: true });
+      const began = performance.now();
+      const duration = 480 * Math.abs(Number(open) - start);
+      function animate(now) {
+        const t = !duration || motion.matches ? 1 : Math.max(0, Math.min(1, (now - began) / duration));
+        const progress = t * t * (3 - 2 * t);
+        reveal = start + (Number(open) - start) * progress;
+        tile.style.setProperty("--reveal", reveal);
+        if (shift) rail.scrollLeft = startScroll + shift * progress;
+        if (t < 1) frame = requestAnimationFrame(animate);
+        else tile.classList.remove("resizing");
+      }
+      animate(began);
     }
     button.onclick = () => expand(info.inert);
     tile.addEventListener("keydown", (event) => {

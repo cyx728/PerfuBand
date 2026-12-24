@@ -757,7 +757,9 @@ html.overview:has(.model-view.expanded) {
   margin-top: 4dvh;
   /* Fade the next card before its text passes under the fixed progress dots. */
   --clearance: calc(1.2vw + 36px);
-  padding-right: max(var(--edge), var(--clearance) + 1rem);
+  --rail-end: max(var(--edge), var(--clearance) + 1rem);
+  padding-right: var(--rail-end);
+  overflow-anchor: none;
   mask-image: linear-gradient(to left, transparent var(--clearance), black calc(var(--clearance) + 1rem));
 }
 @media (max-width: 900px), (max-height: 540px) {
@@ -765,75 +767,73 @@ html.overview:has(.model-view.expanded) {
     --clearance: calc(23px + env(safe-area-inset-right, 0px));
   }
 }
+.rail:has(.tile-info:not([inert]), .resizing) {
+  scroll-snap-type: none;
+}
 .index .tile {
+  --photo: min(42vw, 59dvh, 39rem);
+  --ratio: .92;
   --tile-pad: min(3vw, 4.2dvh);
   --toggle-inset: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  container-type: size;
-  flex-basis: min(42vw, 59dvh, 39rem);
+  /* Keep the toggle on the photo reachable even on a narrow screen. */
+  --drawer: min(clamp(16rem, var(--photo), 24rem), 100vw - var(--rail-end) - 4.75rem);
+  --reveal: 0;
+  flex-basis: calc(var(--photo) + var(--drawer) * var(--reveal));
+  height: calc(var(--photo) / var(--ratio));
+  aspect-ratio: auto;
   overflow: clip;
+  container-type: size;
+}
+.index .tile img, .index .tile h3, .index .tile:before {
+  width: var(--photo);
 }
 .index .tile h3 {
   font-size: calc(clamp(1.55rem, min(3.1vw, 4.4dvh), 2.85rem) * var(--heading-scale));
   padding: var(--tile-pad);
-  z-index: 1;
 }
-.tile:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, #091323f7 15%, #10223bd9 70%, #07111ee8);
-  backdrop-filter: blur(8px);
-  pointer-events: none;
+.index .tile button {
+  bottom: var(--toggle-inset);
+  left: calc(var(--photo) - var(--toggle-inset) - 2.32rem);
+  right: auto;
 }
 .tile-info {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0 auto 0 var(--photo);
+  width: var(--drawer);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0 var(--tile-pad) var(--toggle-inset);
+  justify-content: center;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  background: linear-gradient(145deg, #182c47, #091424);
+  container-type: inline-size;
 }
 .tile-info p {
   color: #e2ebfa;
-  font-size: clamp(15px, 4.7cqw, 1.55rem);
-  line-height: 1.46;
+  font-size: clamp(15px, 6.6cqw, 1.4rem);
+  line-height: 1.48;
   overflow: auto;
 }
 .index .tile-info .go {
   flex-shrink: 0;
-  height: 2.32rem;
-  margin-top: auto;
+  transition: color .2s;
+  margin-top: 1.25em;
   color: #a5caff;
-  font-size: clamp(15px, 4.5cqw, 1.2rem);
+  font-size: clamp(15px, 6cqw, 1.2rem);
 }
-.index .tile button {
-  z-index: 2;
-  bottom: var(--toggle-inset);
-  right: var(--toggle-inset);
+.tile-info > * {
+  opacity: clamp(0, var(--reveal) * 1.35 - .35, 1);
+  transform: translateX(calc((var(--reveal) - 1) * 2rem));
 }
-.tile:after, .tile-info {
-  transform: translateX(101%);
-}
-.tile:has([aria-expanded="true"]):after, .tile-info:not([inert]) {
-  transform: translateX(0);
-}
-.tile button[aria-expanded="true"] .i {
-  transform: rotate(45deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .tile:after, .tile-info, .tile button .i {
-    transition: transform .46s cubic-bezier(.22,.74,.22,1);
-  }
+.tile button .i {
+  transform: rotate(calc(45deg * var(--reveal)));
 }
 @container (max-height: 275px) {
   .index .tile h3 { padding-block: 12px 8px; font-size: 17px; }
-  .tile-info p { font-size: 13px; line-height: 1.3; }
-  .index .tile-info .go { font-size: 14px; }
-  .tile-info, .index .tile button { --toggle-inset: 8px; }
+  .tile-info { padding: 1rem; }
+  .tile-info p { font-size: 14px; line-height: 1.35; }
+  .index .tile-info .go { margin-top: .65rem; font-size: 14px; }
+  .index .tile button { --toggle-inset: 8px; }
 }
 .index .question > .frame {
   display: grid;
@@ -892,7 +892,7 @@ html.overview:has(.model-view.expanded) {
 }
 @media (max-width: 895px) {
   .index .tile {
-    flex-basis: min(63vw, 55dvh);
+    --photo: min(63vw, 55dvh);
   }
 }
 @media (max-width: 720px) and (orientation: portrait) {
@@ -916,7 +916,8 @@ html.overview:has(.model-view.expanded) {
   }
   .index .tile {
     --tile-pad: 6.4vw;
-    flex-basis: min(80vw, 52dvh);
+    --photo: min(80vw, 52dvh);
+    --ratio: .8;
   }
   .index .tile h3 {
     font-size: calc(min(6.65vw, 3.7dvh) * var(--heading-scale));
@@ -999,8 +1000,8 @@ html.overview:has(.model-view.expanded) {
     padding: 4dvh 5vw 4dvh;
   }
   .index .tile {
-    flex-basis: min(46vw, 63dvh);
-    aspect-ratio: 1.15;
+    --photo: min(46vw, 63dvh);
+    --ratio: 1.15;
   }
   .index .tile h3 {
     font-size: 1.05rem;
