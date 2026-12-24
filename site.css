@@ -646,9 +646,7 @@ nav a[aria-current] {
   left: 52.40%;
 }
 .pins button[aria-pressed="true"] {
-  color: white;
-  background: var(--brand-blue);
-  box-shadow: 0 0 0 6px #397dfc40;
+  box-shadow: 0 0 0 2px var(--link), 0 0 0 6px #397dfc40;
 }
 .callouts {
   max-width: 40em;
