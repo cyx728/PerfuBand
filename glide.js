@@ -87,7 +87,8 @@
     const distance = Math.abs(dist) / Math.max(1, stops[1]);
     // Let the brace profile register before the heatmap comes into focus.
     const braceCut = (origin === 1 || i === 1) && Math.abs(i - origin) === 1;
-    const duration = Math.max(170, Math.min(940, (braceCut ? 790 : product ? 650 : 465) * Math.pow(distance, 0.46)));
+    const finale = i === pages.length - 1 || origin === pages.length - 1;
+    const duration = Math.max(170, Math.min(940, (braceCut ? 790 : product ? 650 : finale ? 640 : 465) * Math.pow(distance, 0.46)));
     const began = performance.now();
     const tick = (now) => {
       const t = Math.min(1, Math.max(0, (now - began) / duration));
@@ -95,8 +96,8 @@
         land(i);
         return;
       }
-      // Immediate pickup and a short, decisive arrival. No following spring.
-      const k = t * (0.72 + t * (1.56 - 1.28 * t));
+      // Ease to rest at the final product view and retrace it on the way back.
+      const k = finale ? t * t * (3 - 2 * t) : t * (0.72 + t * (1.56 - 1.28 * t));
       position(start + dist * k);
       tween = requestAnimationFrame(tick);
     };
@@ -282,7 +283,7 @@
   stage.addEventListener("pointerdown", (e) => {
     tap = null;
     if (!e.isPrimary || e.button !== 0 || tween || blocked() || stage.inert) return;
-    if (e.target.closest("a,button,input,select,textarea,[contenteditable]")) return;
+    if (e.target.closest("a,button,input,select,textarea,[contenteditable],[role=slider]")) return;
     tap = { x: e.clientX, y: e.clientY };
   });
   stage.addEventListener("pointermove", (e) => {

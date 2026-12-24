@@ -28,16 +28,16 @@
         root.lang = language === "zh-CN" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="stylesheet" href="site.css?v=mount4" />
-    <link rel="stylesheet" href="experience.css?v=shared1" />
-    <link rel="stylesheet" href="pressure.css?v=parallax1" />
-    <script src="site.js?v=laminate1" defer></script>
-    <script src="language.js?v=mount4" defer></script>
-    <script src="pressure.js?v=rear1" defer></script>
+    <link rel="stylesheet" href="site.css?v=tiles1" />
+    <link rel="stylesheet" href="experience.css?v=tiles1" />
+    <link rel="stylesheet" href="pressure.css?v=trace1" />
+    <script src="site.js?v=tiles1" defer></script>
+    <script src="language.js?v=trace1" defer></script>
+    <script src="pressure.js?v=trace1" defer></script>
     <script src="preferences.js?v=gloss4" defer></script>
     <script src="live.js?v=laminate1" defer></script>
     <script src="journey.js?v=parallax1" defer></script>
-    <script src="glide.js?v=parallax1" defer></script>
+    <script src="glide.js?v=trace1" defer></script>
   </head>
   <body class="index dark" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -216,12 +216,12 @@
               loading="lazy"
             />
             <h3>Eight points.<br />One flexible strip.</h3>
-            <button data-story="0" aria-label="More about Eight points. One flexible strip.">
+            <button aria-expanded="false" aria-controls="highlight-sensors" aria-label="More about Eight points. One flexible strip.">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
                 <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><template
-              ><p>
+              </svg></button>
+            <div class="tile-info" id="highlight-sensors" inert>
+              <p>
                 Each sensor has its own signal path. A fitter could compare a sore spot with the points on
                 either side.
               </p>
@@ -233,8 +233,8 @@
                   aria-hidden="true"
                   class="i i-next"
                 >
-                  <path d="m9 5 7 7-7 7" /></svg></a
-            ></template>
+                  <path d="m9 5 7 7-7 7" /></svg></a>
+            </div>
           </article>
           <article class="tile tile-trim">
             <img
@@ -244,12 +244,12 @@
               loading="lazy"
             />
             <h3>A length that<br />fits the curve.</h3>
-            <button data-story="1" aria-label="More about A length that fits the curve.">
+            <button aria-expanded="false" aria-controls="highlight-length" aria-label="More about A length that fits the curve.">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
                 <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><template
-              ><p>
+              </svg></button>
+            <div class="tile-info" id="highlight-length" inert>
+              <p>
                 Trim only at a marked gap. The design keeps the points closest to the reader connected.
                 Cut-edge reliability still needs testing.
               </p>
@@ -261,8 +261,8 @@
                   aria-hidden="true"
                   class="i i-next"
                 >
-                  <path d="m9 5 7 7-7 7" /></svg></a
-            ></template>
+                  <path d="m9 5 7 7-7 7" /></svg></a>
+            </div>
           </article>
           <article class="tile tile-detail">
             <img
@@ -272,14 +272,14 @@
               loading="lazy"
             />
             <h3>A reader<br />you can reuse.</h3>
-            <button data-story="2" aria-label="More about A reader you can reuse.">
+            <button aria-expanded="false" aria-controls="highlight-reader" aria-label="More about A reader you can reuse.">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
                 <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><template
-              ><p>
+              </svg></button>
+            <div class="tile-info" id="highlight-reader" inert>
+              <p>
                 The reader detaches from the strip. The proposed ESP32-S3 SuperMini would collect the signals
-            and send them over Bluetooth Low Energy.
+                and send them over Bluetooth Low Energy.
               </p>
               <a class="go" href="product.html#reader"
                 >Learn more<svg
@@ -289,8 +289,8 @@
                   aria-hidden="true"
                   class="i i-next"
                 >
-                  <path d="m9 5 7 7-7 7" /></svg></a
-            ></template>
+                  <path d="m9 5 7 7-7 7" /></svg></a>
+            </div>
           </article>
           <article class="tile tile-fitting">
             <img
@@ -300,12 +300,12 @@
               loading="lazy"
             />
             <h3>Same spot.<br />Second look.</h3>
-            <button data-story="3" aria-label="More about Same spot. Second look.">
+            <button aria-expanded="false" aria-controls="highlight-fitting" aria-label="More about Same spot. Second look.">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="i i-plus">
                 <path d="M5 12h14M12 5v14" />
-              </svg></button
-            ><template
-              ><p>
+              </svg></button>
+            <div class="tile-info" id="highlight-fitting" inert>
+              <p>
                 After a pad adjustment, the same numbered points could help the wearer and fitter discuss
                 where pressure shifted.
               </p>
@@ -317,8 +317,8 @@
                   aria-hidden="true"
                   class="i i-next"
                 >
-                  <path d="m9 5 7 7-7 7" /></svg></a
-            ></template>
+                  <path d="m9 5 7 7-7 7" /></svg></a>
+            </div>
           </article>
         </div>
       </section>
@@ -370,10 +370,13 @@
             moved.
           </p>
           <img
-            src="assets/foil.webp?v=gloss3"
+            src="assets/foil-smooth.webp"
+            width="2048"
+            height="1280"
             alt="Colour-coded wires run beneath the numbered sensors on the clear strip"
             draggable="false"
-            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
           /><a class="go" href="technology.html"
             >Explore the technology<svg
               viewBox="0 0 24 24"

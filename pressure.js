@@ -17,15 +17,17 @@
   class PressureMap extends HTMLElement {
     static observedAttributes = ["inert"];
     connectedCallback() {
-      const shell = this.classList.contains("brace-fit") ? "afo-rear.webp" : "afo.webp?v=gloss3";
+      const interactive = this.classList.contains("brace-fit");
+      const shell = interactive ? "afo-rear.webp" : "afo.webp?v=gloss3";
       this.innerHTML = `
-        <div class="pressure-art" aria-hidden="true">
+        <div class="pressure-art">
           <img class="shell afo" src="assets/${shell}" alt="" decoding="async" fetchpriority="low" />
           <img class="curve" src="assets/curve-r4.webp?v=gloss3" alt="" decoding="async" fetchpriority="low" />
           <canvas class="heat" width="1400" height="420"></canvas>
         </div>
         <div class="pressure-switch">
           <span class="brace-label">Ankle-foot brace</span>
+          ${interactive ? '<small class="pressure-hint">Slide along the strip to simulate pressure.</small>' : ""}
           <button type="button" class="playback"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path class="pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="play" d="M4 2l10 6-10 6z"/>
           </svg></button>
@@ -36,6 +38,7 @@
         </div>`;
       this.ctx = this.querySelector(".heat").getContext("2d");
       this.peak = this.querySelector("output");
+      if (interactive) this.enablePreview(this.ctx.canvas);
       this.playback = this.querySelector(".playback");
       this.playback.onclick = () => this.setPaused(!this.paused);
       this.select();
@@ -54,7 +57,52 @@
       document.removeEventListener("visibilitychange", this.refresh);
       reduced.removeEventListener("change", this.syncMotion);
     }
-    attributeChangedCallback() { this.refresh(); }
+    attributeChangedCallback() {
+      if (this.inert) this.endPreview();
+      this.refresh();
+    }
+    enablePreview(canvas) {
+      canvas.tabIndex = 0;
+      canvas.setAttribute("role", "slider");
+      canvas.setAttribute("aria-label", "Simulated pressure peak");
+      canvas.setAttribute("aria-valuemin", 1);
+      canvas.setAttribute("aria-valuemax", pads.length);
+      const follow = event => {
+        if (!event.isPrimary || this.inert) return;
+        // Local canvas coordinates follow the perspective transform of the strip.
+        const x = event.offsetX / canvas.clientWidth * 2000;
+        const nearest = pads.reduce((best, pad, i) =>
+          Math.abs(pad[0] - x) < Math.abs(pads[best][0] - x) ? i : best, 0);
+        this.preview(nearest);
+      };
+      canvas.onpointerdown = canvas.onpointermove = follow;
+      canvas.onpointerleave = canvas.onpointercancel = () => this.endPreview();
+      canvas.onpointerup = event => {
+        if (event.pointerType !== "mouse") this.endPreview();
+      };
+      canvas.onblur = () => this.endPreview();
+      canvas.onkeydown = event => {
+        const current = Number(this.peak.value) - 1;
+        const keys = { ArrowLeft: current - 1, ArrowDown: current - 1, ArrowRight: current + 1,
+          ArrowUp: current + 1, Home: 0, End: pads.length - 1 };
+        if (event.key === "Escape") return this.endPreview();
+        if (!Object.hasOwn(keys, event.key)) return;
+        event.preventDefault();
+        this.preview(Math.max(0, Math.min(pads.length - 1, keys[event.key])));
+      };
+    }
+    preview(index) {
+      if (this.previewIndex === index) return;
+      this.previewIndex = index;
+      this.refresh();
+      this.drawLoads(pads.map((_, i) => [1, .53, .22][Math.abs(i - index)] ?? .06));
+    }
+    endPreview() {
+      if (this.previewIndex == null) return;
+      this.previewIndex = null;
+      this.drawLoads(this.values);
+      this.refresh();
+    }
     syncMotion = () => this.setPaused(reduced.matches);
     setPaused(value) {
       this.paused = value;
@@ -72,7 +120,7 @@
     refresh = () => {
       cancelAnimationFrame(this.frame);
       this.last = 0;
-      if (this.visible && !this.paused && !this.inert && !document.hidden)
+      if (this.visible && !this.paused && this.previewIndex == null && !this.inert && !document.hidden)
         this.frame = requestAnimationFrame(this.tick);
     };
     tick = (now) => {
@@ -86,7 +134,6 @@
       this.frame = requestAnimationFrame(this.tick);
     };
     paint() {
-      const c = this.ctx;
       const start = initialLoads, end = shiftedLoads;
       const t = this.elapsed / duration;
       const mix = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - .16) / .64)))) / 2;
@@ -96,9 +143,15 @@
         const value = Math.min(1, Math.max(0, v + (end[i] - v) * mix + pulse));
         return this.previous ? this.previous[i] * (1 - fade) + value * fade : value;
       });
+      this.drawLoads(values);
+    }
+    drawLoads(values) {
+      const c = this.ctx;
       const peak = values.indexOf(Math.max(...values));
       const label = String(peak + 1).padStart(2, "0");
       if (this.peak.value !== label) this.peak.value = label;
+      if (c.canvas.tabIndex === 0 && c.canvas.getAttribute("aria-valuenow") !== String(peak + 1))
+        c.canvas.setAttribute("aria-valuenow", peak + 1);
       c.clearRect(0, 0, 1400, 420);
       // Project a heat spot onto each pad. The space between pads is unsampled.
       pads.forEach(([x,y,ux,uy,vx,vy], i) => {

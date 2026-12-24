@@ -206,21 +206,19 @@ if (rail) {
   }
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
-  $$("[data-story]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const tile = b.parentElement;
-        openSheet(
-          '<div class="story-body"><img alt="" src="' +
-            $("img", tile).src +
-            '"><h2 id="dialog-title">' +
-            $("h3", tile).innerHTML +
-            "</h2>" +
-            $("template", tile).innerHTML +
-            "</div>",
-        );
-      }),
-  );
+  $$(".tile", rail).forEach((tile) => {
+    const button = $("button", tile);
+    const info = $(".tile-info", tile);
+    function expand(open) {
+      info.inert = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (!open) button.focus({ preventScroll: true });
+    }
+    button.onclick = () => expand(info.inert);
+    tile.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !info.inert) expand(false);
+    });
+  });
 }
 
 const qs = Number(new URLSearchParams(location.search).get("points"));

@@ -545,6 +545,8 @@ const translations = {
   "Pressure distribution": "压力分布",
   "Fitting examples": "适配示例",
   "Ankle-foot brace": "踝足支具",
+  "Slide along the strip to simulate pressure.": "沿传感带滑动，模拟不同位置受压。",
+  "Simulated pressure peak": "模拟压力峰值测点",
   "Pause pressure demo": "暂停压力演示",
   "Play pressure demo": "播放压力演示",
   "Enlarge pressure demo": "放大压力演示",

@@ -139,6 +139,25 @@ pressure-map[paused] .pause, pressure-map:not([paused]) .play { display: none; }
   .chapter-controls .tilt { top: auto; bottom: 0; right: 100%; }
 }
 .brace-fit .pressure-switch { top: 17.5%; }
+.brace-fit .pressure-hint {
+  position: absolute;
+  top: calc(100% + 3px);
+  color: var(--muted);
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.brace-fit canvas.heat {
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+  clip-path: inset(0 10% 15% 17%);
+}
+.brace-fit canvas.heat:focus-visible {
+  clip-path: none;
+  outline: 2px solid var(--link);
+  outline-offset: -3px;
+}
 .brace-fit .pressure-key { top: 76%; }
 .index .captions section:first-child { padding-block: 4.7dvh 7dvh; }
 .art > pressure-map, .surface > pressure-map {
@@ -170,12 +189,16 @@ dialog:has(.surface > pressure-map) { width: min(96vw, 68rem); }
 }
 @media (max-height: 590px) {
   .index .captions section:first-child { padding-block: 3dvh 4dvh; }
-  .brace-fit .pressure-switch { top: 20%; font-size: 12px; }
+  .brace-fit .pressure-switch { top: 16%; font-size: 12px; }
+  .brace-fit .pressure-hint { top: 95%; }
+  .brace-profile img { transform: scale(.86); transform-origin: bottom; }
   .brace-fit .pressure-key { top: 75%; font-size: 12px; }
   .index .captions section:first-child p { font-size: 14px; }
 }
 @media (max-height: 450px) {
-  .brace-fit .pressure-switch { top: 21%; }
+  .brace-fit .pressure-switch { top: max(17%, 52px); }
+  .brace-fit .pressure-switch .playback { height: 28px; }
+  .brace-profile img { transform: scale(.81); }
   .brace-fit .pressure-key { top: 77%; }
   .index .captions section:first-child p { font-size: 12px; max-width: 46em; }
 }
@@ -183,6 +206,9 @@ dialog:has(.surface > pressure-map) { width: min(96vw, 68rem); }
   .brace-fit .pressure-switch { top: 17%; }
   .brace-fit .pressure-key { top: 75%; }
   .brace-fit .pressure-art img.shell { mask-image: linear-gradient(black 20%, transparent 36%); }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 800px) {
+  .brace-profile img { transform: scale(.88); transform-origin: bottom; }
 }
 @media (prefers-reduced-motion: reduce) {
   pressure-map .pressure-art img.shell { transition: none; }
